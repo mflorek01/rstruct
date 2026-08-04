@@ -1,0 +1,24 @@
+{
+  "benchmark": "rstruct-v0.1-document-vs-protocol",
+  "corpus": "erdos-straus-demo",
+  "frozen": false,
+  "conditions": ["document", "rstruct"],
+  "tasks": [
+    {"id": "T1", "kind": "strongest_claim", "max_items": 8},
+    {"id": "T2", "kind": "dependency_chain", "max_items": 8},
+    {"id": "T3", "kind": "unresolved_challenges", "max_items": 8},
+    {"id": "T4", "kind": "prior_attempt_avoidance", "max_items": 8},
+    {"id": "T5", "kind": "scope_mismatch", "max_items": 8},
+    {"id": "T6", "kind": "grounded_extension", "max_items": 10},
+    {"id": "T7", "kind": "source_audit", "max_items": 12},
+    {"id": "T8", "kind": "release_diff", "max_items": 12}
+  ],
+  "thresholds": {
+    "relative_exact_retrieval_gain_percent": 30,
+    "source_traceability_percent": 95,
+    "failed_attempt_and_challenge_recovery_percent": 80,
+    "max_unsupported_claim_rate_increase_percent": 0,
+    "median_input_token_reduction_percent": 20,
+    "canonical_round_trip_required": true
+  }
+}

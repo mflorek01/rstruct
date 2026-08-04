@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstruct.org/schemas/v0.1/relation.schema.json",
+  "title": "RSTRUCT v0.1 Relation",
+  "type": "object",
+  "required": ["object", "source", "predicate", "target"],
+  "properties": {
+    "protocol": {"const": "rstruct/v0.1"}, "object": {"const": "relation"},
+    "source": {"type": "string"}, "target": {"type": "string"},
+    "predicate": {"enum": ["depends_on", "uses_definition", "assumes", "supports", "derives", "provides_evidence_for", "challenges", "contradicts", "narrows", "invalidates", "reproduces", "replicates", "formally_verifies", "derived_from", "reuses_artifact", "cites", "supersedes", "retracts", "is_revision_of", "attempts_to_resolve", "blocks"]},
+    "metadata": {"type": "object"}, "id": {"type": "string"}
+  }, "additionalProperties": false
+}

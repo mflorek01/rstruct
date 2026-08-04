@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstruct.org/schemas/v0.1/release.schema.json",
+  "title": "RSTRUCT v0.1 Release",
+  "type": "object", "required": ["object", "name", "nodes", "relations", "attestations"],
+  "properties": {"protocol": {"const": "rstruct/v0.1"}, "object": {"const": "release"}, "name": {"type": "string"}, "nodes": {"type": "array", "items": {"type": "string"}}, "relations": {"type": "array", "items": {"type": "string"}}, "attestations": {"type": "array", "items": {"type": "string"}}, "metadata": {"type": "object"}, "release_id": {"type": "string"}}, "additionalProperties": false
+}

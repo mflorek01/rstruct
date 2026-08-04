@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstruct.org/schemas/v0.1/node.schema.json",
+  "title": "RSTRUCT v0.1 Node",
+  "type": "object",
+  "required": ["logical_id", "kind", "title"],
+  "properties": {
+    "protocol": {"const": "rstruct/v0.1"},
+    "object": {"const": "node"},
+    "logical_id": {"type": "string", "pattern": "^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$"},
+    "kind": {"enum": ["question", "definition", "assumption", "claim", "derivation", "attempt", "artifact", "challenge", "task", "agent", "run"]},
+    "title": {"type": "string", "minLength": 1},
+    "content": {}, "tags": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}, "version_id": {"type": "string"}
+  },
+  "additionalProperties": false
+}

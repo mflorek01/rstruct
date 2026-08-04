@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>RSTRUCT - Research Structure</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="RSTRUCT home"><span class="mark">R</span><span>RSTRUCT</span><small>research structure</small></a>
+      <div id="status" class="status">connecting...</div>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">LOCAL RESEARCH COMMONS</p>
+        <h1>Research, at the level<br>of its <em>structure.</em></h1>
+        <p class="lede">Explore claims, attempts, challenges, evidence, and provenance&mdash;not just documents.</p>
+        <form id="context-form" class="context-form">
+          <input id="question" name="question" autocomplete="off" placeholder="Ask the research graph a question..." aria-label="Research question">
+          <button type="submit">Resolve context <span>&#8599;</span></button>
+        </form>
+      </section>
+
+      <section class="metrics" aria-label="Repository summary">
+        <div><b id="metric-objects">--</b><span>objects</span></div>
+        <div><b id="metric-claims">--</b><span>claims</span></div>
+        <div><b id="metric-evidence">--</b><span>evidence records</span></div>
+        <div><b id="metric-frontier">--</b><span>frontier items</span></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="sidebar">
+          <div class="side-heading"><span>Research objects</span><button id="clear-filter" title="Clear filters">Reset</button></div>
+          <label class="search"><span>Q</span><input id="search" placeholder="Filter this repository"></label>
+          <div id="type-filters" class="type-filters" aria-label="Filter by object type"></div>
+          <div class="side-heading frontier-heading"><span>Open frontier</span><span id="frontier-count" class="count">0</span></div>
+          <div id="frontier" class="frontier"></div>
+        </aside>
+
+        <section class="canvas">
+          <div class="section-heading"><div><p class="eyebrow">REPOSITORY VIEW</p><h2 id="view-title">All research objects</h2></div><p id="result-count" class="result-count">Loading...</p></div>
+          <div id="evidence-summary" class="evidence-summary"></div>
+          <div id="object-grid" class="object-grid" aria-live="polite"></div>
+          <div id="empty" class="empty hidden">No objects match this view.</div>
+        </section>
+
+        <aside class="detail-panel" id="detail-panel">
+          <div class="detail-placeholder"><span class="placeholder-mark">+</span><h2>Select a research object</h2><p>Inspect its statement, epistemic state, provenance, and connected work.</p></div>
+        </aside>
+      </section>
+    </main>
+    <template id="card-template">
+      <article class="object-card" tabindex="0"><div class="card-top"><span class="kind"></span><span class="state"></span></div><h3></h3><p class="summary"></p><div class="card-footer"><span class="object-id"></span><span class="relation-count"></span></div></article>
+    </template>
+    <script src="/app.js"></script>
+  </body>
+</html>

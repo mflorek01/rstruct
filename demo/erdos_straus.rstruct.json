@@ -1,0 +1,355 @@
+{
+  "nodes": [
+    {
+      "object": "node",
+      "logical_id": "rstruct:agent:openai-codex-sol",
+      "kind": "agent",
+      "title": "OpenAI Codex Sol mathematics agent",
+      "content": {
+        "role": "bounded autonomous mathematics attempt",
+        "model_family": "GPT-5.6 Sol",
+        "independence_note": "This agent generated the trace; its own confidence labels are not independent review."
+      },
+      "tags": ["provenance", "ai-agent"],
+      "metadata": {"provider": "OpenAI", "public_identity": false},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:run:erdos-straus-bounded-2026-08-02",
+      "kind": "run",
+      "title": "Bounded Erdos-Straus research run",
+      "content": {
+        "objective": "Attempt an important open problem while producing a compact, honest research trace.",
+        "limits": {"substantive_approaches": 2, "maximum_atomic_artifacts": 8, "brute_force": false},
+        "outcome": "open_not_solved",
+        "summary": "Reduced the problem to primes congruent to 1 modulo 24 and derived an exact divisor-certificate formulation for that residual class."
+      },
+      "tags": ["provenance", "bounded-run", "demo"],
+      "metadata": {
+        "generated_by": "rstruct:agent:openai-codex-sol",
+        "novelty_disclaimer": "No claim of literature novelty is made.",
+        "observable_trace": "Two algebraic approaches; no exhaustive computation."
+      },
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:question:erdos-straus",
+      "kind": "question",
+      "title": "Erdos-Straus conjecture",
+      "content": {
+        "statement": "For every integer n >= 2, do positive integers x, y, z exist such that 4/n = 1/x + 1/y + 1/z?",
+        "success_criterion": "A proof for all integers n >= 2, or a counterexample.",
+        "status": "open"
+      },
+      "tags": ["number-theory", "unit-fractions", "open-problem"],
+      "metadata": {"scope": "positive integers; repeated denominators permitted", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02", "source_artifact": "A1"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:definition:erdos-straus-solution",
+      "kind": "definition",
+      "title": "Erdos-Straus solution",
+      "content": {
+        "definition": "A triple (x,y,z) of positive integers satisfying 4xyz = n(xy+xz+yz).",
+        "equivalent_form": "4/n = 1/x + 1/y + 1/z"
+      },
+      "tags": ["definition", "unit-fractions"],
+      "metadata": {"source_artifact": "A2", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:assumption:denominators-need-not-be-distinct",
+      "kind": "assumption",
+      "title": "Repeated denominators are permitted",
+      "content": {
+        "assumption": "The problem requires positive integral denominators but does not require x, y, and z to be distinct.",
+        "scope_warning": "A stricter distinct-denominator variant is a different question. The displayed constructions are distinct for n > 2 on their covered classes."
+      },
+      "tags": ["scope", "definition-mismatch"],
+      "metadata": {"source_artifact": "A1", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:claim:divisor-lifting",
+      "kind": "claim",
+      "title": "Divisor lifting lemma",
+      "content": {
+        "statement": "If m divides n and (x,y,z) solves the equation for m, then ((n/m)x,(n/m)y,(n/m)z) solves it for n.",
+        "consequence": "It suffices to prove the conjecture for prime denominators.",
+        "status": "derived"
+      },
+      "tags": ["lemma", "reduction"],
+      "metadata": {"confidence": "proved_in_trace", "source_artifact": "A3", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:derivation:divisor-lifting-proof",
+      "kind": "derivation",
+      "title": "Proof of divisor lifting",
+      "content": {
+        "level": "narrative",
+        "steps": [
+          "Write n = k m.",
+          "Divide 4/m = 1/x + 1/y + 1/z by k.",
+          "Obtain 4/n = 1/(kx) + 1/(ky) + 1/(kz)."
+        ]
+      },
+      "tags": ["proof", "reduction"],
+      "metadata": {"source_artifact": "A3", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:claim:explicit-residue-families",
+      "kind": "claim",
+      "title": "Four explicit congruence families",
+      "content": {
+        "statement": "The conjecture has explicit solutions when n is even, n is 2 modulo 3, n is 3 modulo 4, or n is 13 modulo 24.",
+        "identities": [
+          {"condition": "n=2m, m>=1", "identity": "4/n = 1/m + 1/(m+1) + 1/[m(m+1)]"},
+          {"condition": "n=3k+2, k>=0", "identity": "4/n = 1/(k+1) + 1/n + 1/[n(k+1)]"},
+          {"condition": "n=4k+3, k>=0; L=n(k+1)", "identity": "4/n = 1/(k+1) + 1/(L+1) + 1/[L(L+1)]"},
+          {"condition": "n=24t+13, t>=0; x=(n+3)/4", "identity": "4/n = 1/x + 1/[x(n+2)/3] + 1/[nx(n+2)/6]"}
+        ],
+        "status": "derived"
+      },
+      "tags": ["congruences", "explicit-construction"],
+      "metadata": {"confidence": "proved_in_trace", "source_artifact": "A4", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:derivation:explicit-residue-identities",
+      "kind": "derivation",
+      "title": "Common-denominator verification of residue identities",
+      "content": {
+        "level": "structured",
+        "method": "Take a common denominator in each displayed identity and use the congruence hypothesis to establish integrality.",
+        "verification_surface": "Exact rational arithmetic; subsequent formal-kernel proof remains open."
+      },
+      "tags": ["proof", "exact-arithmetic"],
+      "metadata": {"source_artifact": "A4", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:claim:residual-primes-1-mod-24",
+      "kind": "claim",
+      "title": "Reduction to primes congruent to 1 modulo 24",
+      "content": {
+        "statement": "A proof for primes p congruent to 1 modulo 24 would prove the full conjecture.",
+        "derivation_outline": [
+          "For primes p>3 the possible residues modulo 24 are 1,5,7,11,13,17,19,23.",
+          "Residues 5,11,17,23 are 2 modulo 3.",
+          "Residues 7,19,23 are 3 modulo 4.",
+          "Residue 13 is covered by the fourth explicit identity.",
+          "Only residue 1 remains; p=2 and p=3 are already covered."
+        ],
+        "status": "derived"
+      },
+      "tags": ["reduction", "prime", "research-frontier"],
+      "metadata": {"confidence": "proved_in_trace", "source_artifact": "A5", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:claim:factorization-certificate",
+      "kind": "claim",
+      "title": "Exact factorization certificate",
+      "content": {
+        "statement": "Fix n and x>n/4. Set A=4x-n and M=n^2*x^2. Positive y,z solutions are equivalent to a factorization d*(M/d)=M where d and M/d are each congruent to -nx modulo A.",
+        "construction": "Set y=(d+nx)/A and z=(M/d+nx)/A.",
+        "status": "derived",
+        "verification_surface": "Integer divisibility, congruences, and exact substitution."
+      },
+      "tags": ["lemma", "certificate", "factorization"],
+      "metadata": {"confidence": "proved_in_trace", "source_artifact": "A6", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:derivation:factorization-certificate-proof",
+      "kind": "derivation",
+      "title": "Derivation of the factorization certificate",
+      "content": {
+        "level": "structured",
+        "steps": [
+          "Rewrite the remainder as A/(nx) = 1/y + 1/z.",
+          "Rearrange to A y z = nx(y+z).",
+          "Factor to obtain (Ay-nx)(Az-nx)=n^2*x^2.",
+          "Reverse the algebra; the congruences make y and z positive integers."
+        ]
+      },
+      "tags": ["proof", "factorization"],
+      "metadata": {"source_artifact": "A6", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:attempt:factorization-route-n13",
+      "kind": "attempt",
+      "title": "Factorization route and blocked universal extension",
+      "content": {
+        "target": "Find a divisor family satisfying the factorization certificate.",
+        "worked_instance": {
+          "n": 13,
+          "x": 4,
+          "A": 3,
+          "M": 2704,
+          "d": 8,
+          "M_over_d": 338,
+          "solution": [4, 20, 130]
+        },
+        "outcome": "blocked",
+        "scope_of_negative_result": "The specific choice x=(n+3)/4 and d=2x does not extend from n congruent to 13 modulo 24 to n congruent to 1 modulo 24; no claim of impossibility for other choices is made.",
+        "failure_reason": "For n congruent to 1 modulo 24, x=(n+3)/4 is odd, so 2x does not divide the odd integer n^2*x^2. No replacement divisor family was established.",
+        "budget": "One bounded algebraic generalization; no exhaustive search."
+      },
+      "tags": ["failed-attempt", "worked-example", "do-not-repeat"],
+      "metadata": {"source_artifact": "A7", "confidence": "example_proved_universal_extension_not_established", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:challenge:parity-obstruction-d-2x",
+      "kind": "challenge",
+      "title": "Parity obstruction to the d=2x generalization",
+      "content": {
+        "target": "rstruct:attempt:factorization-route-n13",
+        "objection": "The successful n=13 divisor choice cannot simply be reused in the remaining 1 modulo 24 class.",
+        "witness": "If n is 1 modulo 24, both n and x=(n+3)/4 are odd. Then M=n^2*x^2 is odd but d=2x is even, so d cannot divide M.",
+        "status": "resolved_against_specific_generalization",
+        "scope": "Only the d=2x family is blocked. The factorization certificate itself is not challenged."
+      },
+      "tags": ["challenge", "scope-sensitive"],
+      "metadata": {"source_artifact": "A7", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:task:seek-divisor-family-1-mod-24",
+      "kind": "task",
+      "title": "Seek a divisor family for primes 1 modulo 24",
+      "content": {
+        "objective": "Find a parametric divisor d satisfying the certificate for subclasses of primes p congruent to 1 modulo 24.",
+        "suggestions": [
+          "Translate the divisor congruences into conditions on prime factors of x and 4x-p.",
+          "Compare any new residue family with known modular systems before claiming novelty."
+        ],
+        "status": "open"
+      },
+      "tags": ["frontier", "open-task"],
+      "metadata": {"source_artifact": "A8", "priority": "high", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:task:formalize-core-lemmas",
+      "kind": "task",
+      "title": "Formalize the core lemmas",
+      "content": {
+        "objective": "Formalize divisor lifting, the four explicit identities, and both directions of the factorization certificate in Lean.",
+        "status": "open",
+        "expected_attestation": "formal_kernel"
+      },
+      "tags": ["frontier", "lean", "verification"],
+      "metadata": {"source_artifact": "A8", "priority": "medium", "generated_by": "rstruct:run:erdos-straus-bounded-2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:artifact:exact-arithmetic-checker",
+      "kind": "artifact",
+      "title": "Exact arithmetic checker",
+      "content": {
+        "media_type": "text/x-python",
+        "path": "demo/verify_erdos_straus.py",
+        "purpose": "Checks sample instances of all four residue identities and the n=13 factorization certificate using exact integer arithmetic.",
+        "limitation": "Finite computation is not a proof of the universal identities."
+      },
+      "tags": ["verification-artifact", "code"],
+      "metadata": {"execution_policy": "manual_local_only"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:artifact:source-elsholtz-tao-2011",
+      "kind": "artifact",
+      "title": "Elsholtz and Tao: Counting solutions to the Erdos-Straus equation",
+      "content": {
+        "media_type": "text/html",
+        "url": "https://arxiv.org/abs/1107.1010",
+        "use": "Primary research context; no novelty inference is made from this citation alone."
+      },
+      "tags": ["citation", "prior-work"],
+      "metadata": {"accessed": "2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "node",
+      "logical_id": "rstruct:artifact:source-erdos-problem-242",
+      "kind": "artifact",
+      "title": "Erdos Problem 242 status page",
+      "content": {
+        "media_type": "text/html",
+        "url": "https://www.erdosproblems.com/242",
+        "use": "External status context; the reported computational bound was not reproduced in this prototype."
+      },
+      "tags": ["citation", "status-source"],
+      "metadata": {"accessed": "2026-08-02"},
+      "created_at": "2026-08-02T00:00:00Z"
+    }
+  ],
+  "relations": [
+    {"object": "relation", "source": "rstruct:run:erdos-straus-bounded-2026-08-02", "predicate": "derived_from", "target": "rstruct:agent:openai-codex-sol", "metadata": {"role": "generating agent"}},
+    {"object": "relation", "source": "rstruct:run:erdos-straus-bounded-2026-08-02", "predicate": "attempts_to_resolve", "target": "rstruct:question:erdos-straus", "metadata": {"approaches": 2}},
+    {"object": "relation", "source": "rstruct:question:erdos-straus", "predicate": "uses_definition", "target": "rstruct:definition:erdos-straus-solution"},
+    {"object": "relation", "source": "rstruct:question:erdos-straus", "predicate": "assumes", "target": "rstruct:assumption:denominators-need-not-be-distinct"},
+    {"object": "relation", "source": "rstruct:derivation:divisor-lifting-proof", "predicate": "derives", "target": "rstruct:claim:divisor-lifting"},
+    {"object": "relation", "source": "rstruct:claim:divisor-lifting", "predicate": "supports", "target": "rstruct:claim:residual-primes-1-mod-24"},
+    {"object": "relation", "source": "rstruct:derivation:explicit-residue-identities", "predicate": "derives", "target": "rstruct:claim:explicit-residue-families"},
+    {"object": "relation", "source": "rstruct:claim:explicit-residue-families", "predicate": "supports", "target": "rstruct:claim:residual-primes-1-mod-24"},
+    {"object": "relation", "source": "rstruct:claim:residual-primes-1-mod-24", "predicate": "narrows", "target": "rstruct:question:erdos-straus"},
+    {"object": "relation", "source": "rstruct:derivation:factorization-certificate-proof", "predicate": "derives", "target": "rstruct:claim:factorization-certificate"},
+    {"object": "relation", "source": "rstruct:attempt:factorization-route-n13", "predicate": "depends_on", "target": "rstruct:claim:factorization-certificate"},
+    {"object": "relation", "source": "rstruct:attempt:factorization-route-n13", "predicate": "attempts_to_resolve", "target": "rstruct:claim:residual-primes-1-mod-24"},
+    {"object": "relation", "source": "rstruct:challenge:parity-obstruction-d-2x", "predicate": "challenges", "target": "rstruct:attempt:factorization-route-n13"},
+    {"object": "relation", "source": "rstruct:task:seek-divisor-family-1-mod-24", "predicate": "depends_on", "target": "rstruct:claim:factorization-certificate"},
+    {"object": "relation", "source": "rstruct:task:seek-divisor-family-1-mod-24", "predicate": "attempts_to_resolve", "target": "rstruct:claim:residual-primes-1-mod-24"},
+    {"object": "relation", "source": "rstruct:task:formalize-core-lemmas", "predicate": "depends_on", "target": "rstruct:claim:divisor-lifting"},
+    {"object": "relation", "source": "rstruct:task:formalize-core-lemmas", "predicate": "depends_on", "target": "rstruct:claim:explicit-residue-families"},
+    {"object": "relation", "source": "rstruct:task:formalize-core-lemmas", "predicate": "depends_on", "target": "rstruct:claim:factorization-certificate"},
+    {"object": "relation", "source": "rstruct:artifact:exact-arithmetic-checker", "predicate": "provides_evidence_for", "target": "rstruct:claim:explicit-residue-families"},
+    {"object": "relation", "source": "rstruct:artifact:source-elsholtz-tao-2011", "predicate": "cites", "target": "rstruct:question:erdos-straus"},
+    {"object": "relation", "source": "rstruct:artifact:source-erdos-problem-242", "predicate": "cites", "target": "rstruct:question:erdos-straus"}
+  ],
+  "attestations": [
+    {
+      "object": "attestation",
+      "subject": "rstruct:claim:explicit-residue-families",
+      "kind": "deterministic_computation",
+      "verdict": "passes",
+      "actor": "rstruct:run:exact-arithmetic-check-2026-08-02",
+      "artifact": "rstruct:artifact:exact-arithmetic-checker",
+      "rationale": "Exact arithmetic checks pass on the declared finite test surface. This attestation does not substitute for a universal formal proof.",
+      "metadata": {"test_surface": "m=1..100, k=0..100, t=0..100, and the n=13 certificate", "independence": "deterministic tool, authored within prototype"},
+      "created_at": "2026-08-02T00:00:00Z"
+    },
+    {
+      "object": "attestation",
+      "subject": "rstruct:claim:factorization-certificate",
+      "kind": "structured_expert_review",
+      "verdict": "inconclusive",
+      "actor": "prototype-maintainer",
+      "rationale": "The algebraic derivation is internally coherent, but it has not received independent expert or formal-kernel verification.",
+      "metadata": {"scope": "prototype editorial review only", "unresolved_task": "rstruct:task:formalize-core-lemmas"},
+      "created_at": "2026-08-02T00:00:00Z"
+    }
+  ]
+}
