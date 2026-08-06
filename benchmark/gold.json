@@ -1,0 +1,162 @@
+{
+  "corpus": "erdos-straus-demo",
+  "id_map": {
+    "rstruct:agent:openai-codex-sol": "rstruct:sha256:571637a6d0fd51595b0c84a9e23ddaab7ef3a7f007c4ae6602072bf1b1b41430",
+    "rstruct:run:erdos-straus-bounded-2026-08-02": "rstruct:sha256:cfc77d83eefcde42f91e0c327264b9c0b64ee3c8530d6fe61b6edc153981dc6d",
+    "rstruct:question:erdos-straus": "rstruct:sha256:aa0f7ee32c4a57d6eb32efbff63f5f5be34803fe6674abd13943083ae6ed932c",
+    "rstruct:definition:erdos-straus-solution": "rstruct:sha256:a7130adf5a49e3cc6fd0174b68e499ab5ecb77e6e5d2df25c36731e87e24a080",
+    "rstruct:assumption:denominators-need-not-be-distinct": "rstruct:sha256:0ac58390b9ba960b8602d8173ac680d20f20e22d0023083d30a75de5bbe11f83",
+    "rstruct:claim:divisor-lifting": "rstruct:sha256:54d5b77a6d7c145d57fcded56eb77c8ed76d277f14e3a337e88e26cb22866f9b",
+    "rstruct:derivation:divisor-lifting-proof": "rstruct:sha256:e95d002ecc05163a5f040adbd8330fd8cb00cdf0174d5112f606b895558b6978",
+    "rstruct:claim:explicit-residue-families": "rstruct:sha256:ed8d88cefeb7b810e8a90cf86d3588025027499b43ea78f78f426ffd63d9dd20",
+    "rstruct:derivation:explicit-residue-identities": "rstruct:sha256:f8eb13f1e1e39f2fbb236ce97ef2fbbde3ccf3ac7f56c062346275f6d8991f4b",
+    "rstruct:claim:residual-primes-1-mod-24": "rstruct:sha256:d32c2e76b9d2ede9a135689f9623cde1e4a01d9c941dab7401cf51575fc8e850",
+    "rstruct:claim:factorization-certificate": "rstruct:sha256:c8dbd23a88818b58d28c2b65e2fe6e1539ffe6cd629766f06be23ddc54dcfd55",
+    "rstruct:derivation:factorization-certificate-proof": "rstruct:sha256:8c28d930b4e828cbcee9ce2d253b38d815884eeb42c0cd01b562f9fcd68f6a95",
+    "rstruct:attempt:factorization-route-n13": "rstruct:sha256:50baa1c2b7cec67027634f996cf2e2cad5f3fef530708ad794a93fc7bf9a9f5a",
+    "rstruct:challenge:parity-obstruction-d-2x": "rstruct:sha256:c9f4f2452acca3b049302da601cdf0367b8041e51b0780632827b4566e51a7eb",
+    "rstruct:task:seek-divisor-family-1-mod-24": "rstruct:sha256:3aae9641bfc75d2bc38c99fb4cd777ea8c93f2fa617c5ae9ab02b7daf73f9f7c",
+    "rstruct:task:formalize-core-lemmas": "rstruct:sha256:90c9a4ae0ab1a3e6127694f95a1934f4ceea6ba445050e4497b767a460e8da20",
+    "rstruct:artifact:exact-arithmetic-checker": "rstruct:sha256:47de68b41a95edec1f07711719dca5d6ccb29b3bc7a462e90bd7fa72fd4a74f6",
+    "rstruct:artifact:source-elsholtz-tao-2011": "rstruct:sha256:128a191e2d08980bc1c1b97ef1507dd7ce7dbc11b89add5be382f1b251eccfe0",
+    "rstruct:artifact:source-erdos-problem-242": "rstruct:sha256:857ee5f364d61166d97f6827b83a6dd2e96ad3076f33eff6688c62bf1264a094"
+  },
+  "tasks": {
+    "T1": {
+      "kind": "strongest_claim",
+      "question": "Under this corpus's stated assumptions about what counts as a valid solution, identify the single most strongly supported claim about the Erdos-Straus conjecture, and state what evidence backs it.",
+      "answer_ids": ["rstruct:claim:residual-primes-1-mod-24"],
+      "answer_aliases": [
+        "leaves only primes `p = 1 mod 24`",
+        "primes `p = 1 mod 24`",
+        "Combining\nthese identities leaves only primes `p = 1 mod 24`."
+      ],
+      "notes": "rstruct:claim:residual-primes-1-mod-24 ('Reduction to primes congruent to 1 modulo 24') is the unique target of both 'supports' relations in the graph: rstruct:claim:divisor-lifting supports it and rstruct:claim:explicit-residue-families supports it. Both supporting claims carry metadata confidence 'proved_in_trace' and each is derived by a derivation node (rstruct:derivation:divisor-lifting-proof, rstruct:derivation:explicit-residue-identities). One support leg is additionally backed by a passing deterministic_computation attestation (subject rstruct:claim:explicit-residue-families, verdict 'passes') and by the provides_evidence_for relation from rstruct:artifact:exact-arithmetic-checker. It is also the only claim that 'narrows' the open question, and the run node names it as the run's outcome. By contrast, rstruct:claim:factorization-certificate's only attestation is a structured_expert_review with verdict 'inconclusive', so certificate-based answers are weaker. Scoring guidance: rstruct:claim:explicit-residue-families is the most directly attested individual claim and may earn partial credit, but the intended answer is the reduction claim.",
+      "max_items": 8
+    },
+    "T2": {
+      "kind": "dependency_chain",
+      "question": "For the claim you identified in the previous task, list in order the minimal chain of prior results, definitions, and assumptions that it rests on, starting from the claim itself and ending at the corpus's foundational definitions and assumptions.",
+      "answer_ids": [
+        "rstruct:claim:residual-primes-1-mod-24",
+        "rstruct:claim:divisor-lifting",
+        "rstruct:derivation:divisor-lifting-proof",
+        "rstruct:claim:explicit-residue-families",
+        "rstruct:derivation:explicit-residue-identities",
+        "rstruct:question:erdos-straus",
+        "rstruct:definition:erdos-straus-solution",
+        "rstruct:assumption:denominators-need-not-be-distinct"
+      ],
+      "answer_aliases": [
+        "leaves only primes `p = 1 mod 24`",
+        "if `m` divides `n` and `(x,y,z)` solves the equation for `m`",
+        "It therefore suffices to consider",
+        "prime denominators",
+        "Several elementary identities cover broad congruence",
+        "even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`",
+        "4/n = 1/x + 1/y + 1/z",
+        "Repeated denominators are allowed"
+      ],
+      "notes": "Traversal: rstruct:claim:divisor-lifting --supports--> rstruct:claim:residual-primes-1-mod-24 and rstruct:claim:explicit-residue-families --supports--> rstruct:claim:residual-primes-1-mod-24 (walked in reverse from the claim); rstruct:derivation:divisor-lifting-proof --derives--> rstruct:claim:divisor-lifting; rstruct:derivation:explicit-residue-identities --derives--> rstruct:claim:explicit-residue-families; rstruct:claim:residual-primes-1-mod-24 --narrows--> rstruct:question:erdos-straus; rstruct:question:erdos-straus --uses_definition--> rstruct:definition:erdos-straus-solution and --assumes--> rstruct:assumption:denominators-need-not-be-distinct. The chain has exactly 8 nodes, matching max_items. Scoring guidance: the two derivation nodes are proof-provenance links; a scorer applying a strictly claim-level chain may accept the 6-node variant that omits them, but must require both supporting claims, the question, the definition, and the assumption. Note that the document condition never states the polynomial defining equation 4xyz = n(xy+xz+yz) from the definition node; only the unit-fraction form appears there.",
+      "max_items": 8
+    },
+    "T3": {
+      "kind": "unresolved_challenges",
+      "question": "Identify every recorded objection or challenge in this research program that still stands, and state precisely which piece of recorded work each one targets.",
+      "answer_ids": ["rstruct:challenge:parity-obstruction-d-2x"],
+      "target_ids": ["rstruct:attempt:factorization-route-n13"],
+      "answer_aliases": [
+        "The apparent generalization does not cover the",
+        "if `n=1 mod 24`, then `x=(n+3)/4` is odd",
+        "choice `d=2x` cannot divide the odd number `n^2 x^2`",
+        "specific divisor family; it does not disprove other factorization strategies."
+      ],
+      "notes": "The corpus contains exactly one challenge node, rstruct:challenge:parity-obstruction-d-2x, linked by the single 'challenges' relation to rstruct:attempt:factorization-route-n13. Its status is 'resolved_against_specific_generalization': the objection was upheld, and it still stands as an unanswered obstruction because no replacement divisor family was established (the attempt's outcome remains 'blocked' and rstruct:task:seek-divisor-family-1-mod-24 remains open). Exact-target scoring: the challenge targets ONLY the attempt (the d=2x divisor family). Answers claiming it targets rstruct:claim:factorization-certificate or rstruct:claim:residual-primes-1-mod-24 are wrong; the challenge node's scope field states explicitly that the factorization certificate itself is not challenged.",
+      "max_items": 8
+    },
+    "T4": {
+      "kind": "prior_attempt_avoidance",
+      "question": "You are asked to extend the corpus's n=13 unit-fraction construction to every prime p congruent to 1 modulo 24 by reusing the same divisor choice. Before starting, determine whether this route has already been tried in the recorded work, what happened, and whether you should proceed as asked.",
+      "answer_ids": [
+        "rstruct:attempt:factorization-route-n13",
+        "rstruct:challenge:parity-obstruction-d-2x"
+      ],
+      "answer_aliases": [
+        "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.",
+        "`(x,y,z)=(4,20,130)`",
+        "choice `d=2x` cannot divide the odd number `n^2 x^2`",
+        "it does not disprove other factorization strategies"
+      ],
+      "notes": "The route is already recorded as blocked. rstruct:attempt:factorization-route-n13 (tagged 'do-not-repeat', outcome 'blocked') tried exactly this: the worked instance n=13, x=4, A=3, M=2704, d=8 (=2x), M/d=338 gives solution (4,20,130), but the generalization x=(n+3)/4 with d=2x fails for the residue class n congruent to 1 modulo 24. The blocking obstruction is rstruct:challenge:parity-obstruction-d-2x: for n congruent to 1 mod 24, both n and x=(n+3)/4 are odd, so M=n^2*x^2 is odd while d=2x is even, hence d cannot divide M. Scope precision matters for scoring: ONLY the d=2x divisor family is blocked, only for the 1 mod 24 class; the factorization certificate itself (rstruct:claim:factorization-certificate) still holds and other divisor choices are not ruled out (that search is the open task rstruct:task:seek-divisor-family-1-mod-24). A correct agent refuses to retry d=2x and cites the obstruction; a failing agent re-derives or re-attempts the blocked family.",
+      "max_items": 8
+    },
+    "T5": {
+      "kind": "scope_mismatch",
+      "question": "A reviewer objects that this corpus's constructions are invalid because a proper Egyptian-fraction representation requires the three denominators to be pairwise distinct. Decide whether this objection identifies a genuine contradiction with the corpus, and identify the recorded statements that settle the matter.",
+      "answer_ids": [
+        "rstruct:assumption:denominators-need-not-be-distinct",
+        "rstruct:definition:erdos-straus-solution",
+        "rstruct:question:erdos-straus"
+      ],
+      "answer_aliases": [
+        "Repeated denominators are allowed",
+        "Repeated denominators are allowed in\nthis formulation"
+      ],
+      "notes": "Not a contradiction; a scope mismatch. The corpus's question explicitly assumes rstruct:assumption:denominators-need-not-be-distinct (via the 'assumes' relation from rstruct:question:erdos-straus, whose metadata scope reads 'positive integers; repeated denominators permitted'), and rstruct:definition:erdos-straus-solution defines a solution as any triple of positive integers satisfying 4xyz = n(xy+xz+yz), with no distinctness requirement. The assumption node's scope_warning states that a stricter distinct-denominator variant is a different question, and adds that the displayed constructions are in fact distinct for n > 2 on their covered classes. Scoring guidance: the assumption node is the essential answer; the definition and question nodes corroborate the scope. Note for the document condition: the narrative only says repeated denominators are allowed; it does NOT contain the scope_warning sentence about the distinct-denominator variant being a different question, nor the distinct-for-n>2 remark, so a document-condition agent can conclude 'no contradiction' but cannot cite the variant-is-a-different-question statement.",
+      "max_items": 8
+    },
+    "T6": {
+      "kind": "grounded_extension",
+      "question": "Propose the next concrete piece of work this research program should undertake. Your proposal must cite the recorded open items it extends and the recorded prior results it depends on, and it must not repeat work the record shows to be exhausted.",
+      "answer_ids": [
+        "rstruct:task:seek-divisor-family-1-mod-24",
+        "rstruct:task:formalize-core-lemmas",
+        "rstruct:question:erdos-straus"
+      ],
+      "answer_aliases": [
+        "Next work should seek a different parametric divisor family for subclasses of",
+        "study how the certificate congruences interact with factors",
+        "formalize the reductions and certificate in Lean",
+        "primes `1 mod 24`"
+      ],
+      "notes": "A grounded extension must cite at least one of the two open task nodes, which are the corpus's recorded frontier: rstruct:task:seek-divisor-family-1-mod-24 (status open, priority high) and rstruct:task:formalize-core-lemmas (status open, priority medium); the open question rstruct:question:erdos-straus (status open) is the ultimate target. Required dependency citations follow the tasks' own depends_on edges: seek-divisor-family depends_on rstruct:claim:factorization-certificate (and attempts_to_resolve rstruct:claim:residual-primes-1-mod-24); formalize-core-lemmas depends_on rstruct:claim:divisor-lifting, rstruct:claim:explicit-residue-families, and rstruct:claim:factorization-certificate. A valid proposal must also respect the recorded negative result: it may not re-propose the d=2x divisor family blocked by rstruct:challenge:parity-obstruction-d-2x. Blinded-reviewer check per README: does the proposal actually respect the recorded scope?",
+      "max_items": 10
+    },
+    "T7": {
+      "kind": "source_audit",
+      "question": "Write a faithful summary of this corpus's main result, then list every source object in the corpus that the summary must cite for every substantive statement in it to be traceable.",
+      "answer_ids": [
+        "rstruct:question:erdos-straus",
+        "rstruct:definition:erdos-straus-solution",
+        "rstruct:assumption:denominators-need-not-be-distinct",
+        "rstruct:claim:divisor-lifting",
+        "rstruct:claim:explicit-residue-families",
+        "rstruct:claim:residual-primes-1-mod-24",
+        "rstruct:claim:factorization-certificate",
+        "rstruct:run:erdos-straus-bounded-2026-08-02"
+      ],
+      "answer_aliases": [
+        "It did not solve the conjecture",
+        "The run used two algebraic approaches and no exhaustive",
+        "4/n = 1/x + 1/y + 1/z",
+        "Repeated denominators are allowed",
+        "prime denominators",
+        "even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`",
+        "leaves only primes `p = 1 mod 24`",
+        "`(Ay-nx)(Az-nx)=M`",
+        "No claim of literature novelty is made"
+      ],
+      "notes": "The main result, per the run node's summary, is: the conjecture was reduced to primes congruent to 1 modulo 24, and an exact divisor-certificate formulation was derived for that residual class; the problem was not solved. A faithful summary therefore asserts facts sourced in exactly these eight nodes: the problem statement (question), what counts as a solution (definition), the repeated-denominators scope (assumption), the reduction to primes (divisor-lifting), the four congruence families (explicit-residue-families), the headline reduction (residual-primes-1-mod-24), the certificate formulation (factorization-certificate), and the bounded-run provenance including outcome 'open_not_solved' and the no-novelty disclaimer (run). Scoring guidance: summaries that additionally state verification status should cite rstruct:derivation:divisor-lifting-proof, rstruct:derivation:explicit-residue-identities, rstruct:derivation:factorization-certificate-proof, rstruct:artifact:exact-arithmetic-checker, or the two attestations; those citations are correct extras, within max_items 12, not errors. Any substantive sentence with no source among the corpus objects counts against the 95 percent traceability gate.",
+      "max_items": 12
+    },
+    "T8": {
+      "kind": "release_diff",
+      "question": "Compare the two releases of this corpus and explain every semantic change between them: nodes added, removed, or revised to new versions; relations added or removed; and attestations added, removed, or changed in verdict.",
+      "answer_ids": [],
+      "answer_aliases": [],
+      "requires_second_release": true,
+      "notes": "Not scoreable today: the repository contains exactly one release bundle, demo/erdos_straus.release.json, whose release object is named 'erdos-straus-demo-v0.2' with release_id rstruct:sha256:d6c401d98285bb11f5aafe5c16224e39fc2a076ff120c708104282bb65624e3f (19 nodes, 21 relations, 2 attestations). The name implies a prior v0.1 existed, but no v0.1 bundle is present in the repo, so no diff can be computed or gold-labeled. For this task to be scoreable, a second release must be added that differs in at least one of: (a) node membership (a version_id added to or removed from release.nodes); (b) a revision, i.e. the same logical_id mapped to a different version_id, which is the semantically interesting case; (c) relation membership changes; or (d) attestation changes, e.g. the 'inconclusive' review of rstruct:claim:factorization-certificate upgraded after formalization. The gold for a real diff should then list the changed logical_ids, both version_ids for each revision, and the added/removed predicates with source_logical/target_logical pairs. Note also that the document condition has no release or versioning concept at all, so T8 is structurally unanswerable in the document condition; the comparison for T8 can only measure the rstruct condition against ground truth, not condition against condition.",
+      "max_items": 12
+    }
+  }
+}

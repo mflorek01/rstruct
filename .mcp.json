@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rstruct": {
+      "command": "python",
+      "args": ["-m", "rstruct.mcp", ".rstruct/rstruct.db"]
+    }
+  }
+}

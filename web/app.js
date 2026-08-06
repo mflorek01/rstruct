@@ -1,5 +1,5 @@
 (() => {
-  const state = { catalog: [], objects: [], frontier: [], activeType: '', search: '', selected: null };
+  const state = { catalog: [], objects: [], frontier: [], activeType: '', search: '', selected: null, lifecycle: {} };
   const $ = (selector) => document.querySelector(selector);
   const byId = (id) => [...state.objects, ...state.catalog].find((item) => item.id === id || item.logical_id === id || item.version_id === id);
   const titleOf = (item) => item.title || item.label || item.statement || item.id;
@@ -18,6 +18,19 @@
     const content = contentOf(item);
     return item.epistemic_state || item.status || content.status || content.outcome || item.metadata?.confidence || 'unreviewed';
   };
+  const lifecycleOf = (item) => state.lifecycle[item.version_id] || state.lifecycle[item.id] || null;
+  function rememberLifecycle(map) {
+    if (!map || typeof map !== 'object') return;
+    for (const [key, value] of Object.entries(map)) { if (value && typeof value === 'object') state.lifecycle[key] = value; }
+  }
+  function lifecycleBadges(life) {
+    if (!life) return '';
+    const badges = [];
+    const reason = life.reason ? ` title="${escapeHtml(life.reason)}"` : '';
+    if (life.status && life.status !== 'active') badges.push(`<span class="badge badge-${escapeHtml(life.status)}"${reason}>${escapeHtml(life.status)}</span>`);
+    if (life.challenge_state) badges.push(`<span class="badge badge-challenge-${escapeHtml(life.challenge_state)}"${badges.length ? '' : reason}>challenge: ${escapeHtml(life.challenge_state)}</span>`);
+    return badges.join('');
+  }
   async function api(path, options) {
     const response = await fetch(path, options);
     const body = await response.json();
@@ -54,6 +67,7 @@
       card.querySelector('.kind').textContent = typeOf(item); card.querySelector('.kind').style.color = typeColor(typeOf(item));
       card.querySelector('.state').textContent = statusOf(item); card.querySelector('h3').textContent = titleOf(item);
       card.querySelector('.summary').textContent = summaryOf(item); card.querySelector('.object-id').textContent = item.version_id || item.logical_id || item.id;
+      const badgeHost = card.querySelector('.lifecycle-badges'); if (badgeHost) badgeHost.innerHTML = lifecycleBadges(lifecycleOf(item));
       card.onclick = () => select(item.id); card.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') select(item.id); };
       grid.appendChild(card);
     });
@@ -76,9 +90,14 @@
       catch (_) { return; }
     }
     state.selected = item.id; renderObjects();
-    $('#detail-panel').innerHTML = `<div class="detail"><span class="kind" style="color:${typeColor(typeOf(item))}">${escapeHtml(typeOf(item))}</span><h2>${escapeHtml(titleOf(item))}</h2><p class="detail-summary">${escapeHtml(summaryOf(item))}</p><section class="detail-section"><h3>Epistemic state</h3><div class="provenance"><div><span>Status</span><b>${escapeHtml(statusOf(item))}</b></div><div><span>Verification</span><b id="verification-summary">loading...</b></div></div></section><section class="detail-section"><h3>Provenance & version</h3><div class="provenance">${provenance(item)}</div></section><section class="detail-section"><h3>Connected research</h3><div id="relationships">Loading relationships...</div></section><section class="detail-section"><h3>Object record</h3><pre class="detail-block">${escapeHtml(JSON.stringify(item,null,2))}</pre></section></div>`;
-    try { const graph = await api(`/api/objects/${encodeURIComponent(item.id)}/dependencies?depth=2`); renderRelationships(graph, item); }
+    $('#detail-panel').innerHTML = `<div class="detail"><span class="kind" style="color:${typeColor(typeOf(item))}">${escapeHtml(typeOf(item))}</span><div id="detail-lifecycle" class="lifecycle-badges">${lifecycleBadges(lifecycleOf(item))}</div><h2>${escapeHtml(titleOf(item))}</h2><p class="detail-summary">${escapeHtml(summaryOf(item))}</p><section class="detail-section"><h3>Epistemic state</h3><div class="provenance"><div><span>Status</span><b>${escapeHtml(statusOf(item))}</b></div><div><span>Verification</span><b id="verification-summary">loading...</b></div></div></section><section class="detail-section"><h3>Provenance & version</h3><div class="provenance">${provenance(item)}</div></section><section class="detail-section"><h3>Connected research</h3><div id="relationships">Loading relationships...</div></section><section class="detail-section"><h3>Object record</h3><pre class="detail-block">${escapeHtml(JSON.stringify(item,null,2))}</pre></section></div>`;
+    try { const graph = await api(`/api/objects/${encodeURIComponent(item.id)}/dependencies?depth=2`); rememberLifecycle(graph.lifecycle); renderRelationships(graph, item); }
     catch (_) { $('#relationships').textContent = 'Relationships unavailable.'; }
+    if (!lifecycleOf(item)) {
+      try { const life = await api(`/api/objects/${encodeURIComponent(item.version_id || item.id)}/lifecycle`); rememberLifecycle({ [life.version_id || item.version_id || item.id]: life }); } catch (_) {}
+    }
+    const detailBadges = $('#detail-lifecycle');
+    if (detailBadges && state.selected === item.id) { detailBadges.innerHTML = lifecycleBadges(lifecycleOf(item)); renderObjects(); }
   }
   function provenance(item) {
     const rows = [['Logical ID',item.logical_id || item.id],['Version',item.version_id || item.id || '--'],['Created',item.created_at || item.timestamp || '--'],['Agent / run',item.metadata?.generated_by || item.actor || item.agent || '--']];
@@ -101,6 +120,7 @@
     setStatus('resolving context...');
     try {
       const result = await api('/api/context', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question, objective:'research overview', verification_floor:'unreviewed', budget:18}) });
+      rememberLifecycle(result.lifecycle);
       const items = result.objects || result.context || [];
       if (items.length) { state.objects = items; state.catalog = merge(state.catalog, items); state.activeType = ''; state.search = ''; $('#search').value = ''; $('#view-title').textContent = 'Resolved context'; renderFilters(); renderObjects(); }
       setStatus('context resolved', true);

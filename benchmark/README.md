@@ -16,6 +16,29 @@ The benchmark tests the central product hypothesis rather than the mathematics:
 The corpus is frozen before scored runs. Both conditions use the same model,
 tool permissions, task prompts, and token budget.
 
+## Status and how to run
+
+The corpus **was frozen on 2026-08-06** (`tasks.json` records sha256 digests of
+the graph corpus, the document corpus, and `gold.json`; the runner refuses to
+score against modified files). Gold answers live in `gold.json`; corpus
+coverage notes in `notes/coverage.md`.
+
+```powershell
+python -m rstruct.bench run                 # mechanical baseline (harness validation only)
+python -m rstruct.bench run --agent "CMD"   # the preregistered comparison: same agent, both conditions
+```
+
+`CMD` receives one task as JSON on stdin (`{"task": {...,"question"}, "condition",
+"corpus": {paths}}`) and must print `{"answers": [...], "context_tokens": N}`.
+In the rstruct condition answers are logical IDs; in the document condition they
+are passages. Reports land in `results/`.
+
+Mechanical-baseline observations (not evidence for the hypothesis): the
+document corpus is small enough that verbatim-alias recall is easy for lexical
+search, and the naive protocol pipeline retrieves far more context than needed —
+the scored agent runs should use budgeted `resolve_context` calls rather than
+whole dependency closures.
+
 ## Tasks
 
 1. Find the strongest supported claim under a named assumption set.

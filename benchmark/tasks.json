@@ -1,17 +1,52 @@
 {
   "benchmark": "rstruct-v0.1-document-vs-protocol",
   "corpus": "erdos-straus-demo",
-  "frozen": false,
-  "conditions": ["document", "rstruct"],
+  "frozen": true,
+  "conditions": [
+    "document",
+    "rstruct"
+  ],
   "tasks": [
-    {"id": "T1", "kind": "strongest_claim", "max_items": 8},
-    {"id": "T2", "kind": "dependency_chain", "max_items": 8},
-    {"id": "T3", "kind": "unresolved_challenges", "max_items": 8},
-    {"id": "T4", "kind": "prior_attempt_avoidance", "max_items": 8},
-    {"id": "T5", "kind": "scope_mismatch", "max_items": 8},
-    {"id": "T6", "kind": "grounded_extension", "max_items": 10},
-    {"id": "T7", "kind": "source_audit", "max_items": 12},
-    {"id": "T8", "kind": "release_diff", "max_items": 12}
+    {
+      "id": "T1",
+      "kind": "strongest_claim",
+      "max_items": 8
+    },
+    {
+      "id": "T2",
+      "kind": "dependency_chain",
+      "max_items": 8
+    },
+    {
+      "id": "T3",
+      "kind": "unresolved_challenges",
+      "max_items": 8
+    },
+    {
+      "id": "T4",
+      "kind": "prior_attempt_avoidance",
+      "max_items": 8
+    },
+    {
+      "id": "T5",
+      "kind": "scope_mismatch",
+      "max_items": 8
+    },
+    {
+      "id": "T6",
+      "kind": "grounded_extension",
+      "max_items": 10
+    },
+    {
+      "id": "T7",
+      "kind": "source_audit",
+      "max_items": 12
+    },
+    {
+      "id": "T8",
+      "kind": "release_diff",
+      "max_items": 12
+    }
   ],
   "thresholds": {
     "relative_exact_retrieval_gain_percent": 30,
@@ -20,5 +55,11 @@
     "max_unsupported_claim_rate_increase_percent": 0,
     "median_input_token_reduction_percent": 20,
     "canonical_round_trip_required": true
-  }
+  },
+  "corpus_digests": {
+    "graph": "2c56136649f3d473c244aeacf229b071b8737574088be91409986e5f630ddc55",
+    "document": "985157988eb3de96caf14091cfa86e47b67c88bb25c89b8666423ea652e4bfb3",
+    "gold": "0b95ea978ffeb858b53842ffc0736541a579e6fff5483ff2b603d69add9510af"
+  },
+  "frozen_at": "2026-08-06T03:26:42Z"
 }

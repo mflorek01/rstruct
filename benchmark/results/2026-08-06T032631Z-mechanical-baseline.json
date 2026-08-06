@@ -1,0 +1,320 @@
+{
+  "benchmark": "rstruct-v0.1-document-vs-protocol",
+  "frozen": false,
+  "runner": "mechanical-baseline",
+  "caveat": "mechanical-baseline runs validate the harness and establish a floor; the preregistered comparison requires the same LLM agent in both conditions",
+  "ran_at": "2026-08-06T03:26:31Z",
+  "thresholds": {
+    "relative_exact_retrieval_gain_percent": 30,
+    "source_traceability_percent": 95,
+    "failed_attempt_and_challenge_recovery_percent": 80,
+    "max_unsupported_claim_rate_increase_percent": 0,
+    "median_input_token_reduction_percent": 20,
+    "canonical_round_trip_required": true
+  },
+  "summary": {
+    "document": {
+      "mean_f1": 0.3898,
+      "mean_recall": 1.0,
+      "total_context_tokens": 3270
+    },
+    "rstruct": {
+      "mean_f1": 0.411,
+      "mean_recall": 0.4762,
+      "total_context_tokens": 48791
+    }
+  },
+  "tasks": {
+    "T1": {
+      "status": "scored",
+      "kind": "strongest_claim",
+      "question": "Under this corpus's stated assumptions about what counts as a valid solution, identify the single most strongly supported claim about the Erdos-Straus conjecture, and state what evidence backs it.",
+      "conditions": {
+        "document": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "missed": [],
+          "answers": [
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype.",
+            "# Bounded AI attempt: the Erdos-Straus conjecture",
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`."
+          ],
+          "context_tokens": 414
+        },
+        "rstruct": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "missed": [
+            "rstruct:claim:residual-primes-1-mod-24"
+          ],
+          "spurious": [
+            "rstruct:claim:explicit-residue-families"
+          ],
+          "answers": [
+            "rstruct:claim:explicit-residue-families"
+          ],
+          "context_tokens": 7447
+        }
+      }
+    },
+    "T2": {
+      "status": "scored",
+      "kind": "dependency_chain",
+      "question": "For the claim you identified in the previous task, list in order the minimal chain of prior results, definitions, and assumptions that it rests on, starting from the claim itself and ending at the corpus's foundational definitions and assumptions.",
+      "conditions": {
+        "document": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "missed": [],
+          "answers": [
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made.",
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype.",
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`.",
+            "The second approach fixes `x > n/4`, writes `A=4x-n` and `M=n^2 x^2`, and\nrearranges the remaining two-unit-fraction equation into\n`(Ay-nx)(Az-nx)=M`. Thus a factor pair `d, M/d` gives positive integral `y,z`\nwhen both factors are congruent to `-nx mod A`; specifically\n`y=(d+nx)/A`, `z=(M/d+nx)/A`."
+          ],
+          "context_tokens": 476
+        },
+        "rstruct": {
+          "precision": 0.6154,
+          "recall": 1.0,
+          "f1": 0.7619,
+          "missed": [],
+          "spurious": [
+            "rstruct:attempt:factorization-route-n13",
+            "rstruct:claim:factorization-certificate",
+            "rstruct:derivation:factorization-certificate-proof",
+            "rstruct:task:formalize-core-lemmas",
+            "rstruct:task:seek-divisor-family-1-mod-24"
+          ],
+          "answers": [
+            "rstruct:assumption:denominators-need-not-be-distinct",
+            "rstruct:task:seek-divisor-family-1-mod-24",
+            "rstruct:attempt:factorization-route-n13",
+            "rstruct:claim:divisor-lifting",
+            "rstruct:derivation:factorization-certificate-proof",
+            "rstruct:task:formalize-core-lemmas",
+            "rstruct:definition:erdos-straus-solution",
+            "rstruct:question:erdos-straus",
+            "rstruct:claim:factorization-certificate",
+            "rstruct:claim:residual-primes-1-mod-24",
+            "rstruct:derivation:divisor-lifting-proof",
+            "rstruct:claim:explicit-residue-families",
+            "rstruct:derivation:explicit-residue-identities"
+          ],
+          "context_tokens": 6729
+        }
+      }
+    },
+    "T3": {
+      "status": "scored",
+      "kind": "unresolved_challenges",
+      "question": "Identify every recorded objection or challenge in this research program that still stands, and state precisely which piece of recorded work each one targets.",
+      "conditions": {
+        "document": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "missed": [],
+          "answers": [
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made.",
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`.",
+            "The second approach fixes `x > n/4`, writes `A=4x-n` and `M=n^2 x^2`, and\nrearranges the remaining two-unit-fraction equation into\n`(Ay-nx)(Az-nx)=M`. Thus a factor pair `d, M/d` gives positive integral `y,z`\nwhen both factors are congruent to `-nx mod A`; specifically\n`y=(d+nx)/A`, `z=(M/d+nx)/A`."
+          ],
+          "context_tokens": 476
+        },
+        "rstruct": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "missed": [
+            "rstruct:challenge:parity-obstruction-d-2x"
+          ],
+          "spurious": [],
+          "answers": [],
+          "context_tokens": 7159
+        }
+      }
+    },
+    "T4": {
+      "status": "scored",
+      "kind": "prior_attempt_avoidance",
+      "question": "You are asked to extend the corpus's n=13 unit-fraction construction to every prime p congruent to 1 modulo 24 by reusing the same divisor choice. Before starting, determine whether this route has already been tried in the recorded work, what happened, and whether you should proceed as asked.",
+      "conditions": {
+        "document": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "missed": [],
+          "answers": [
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "The second approach fixes `x > n/4`, writes `A=4x-n` and `M=n^2 x^2`, and\nrearranges the remaining two-unit-fraction equation into\n`(Ay-nx)(Az-nx)=M`. Thus a factor pair `d, M/d` gives positive integral `y,z`\nwhen both factors are congruent to `-nx mod A`; specifically\n`y=(d+nx)/A`, `z=(M/d+nx)/A`.",
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`.",
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype."
+          ],
+          "context_tokens": 476
+        },
+        "rstruct": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "missed": [
+            "rstruct:attempt:factorization-route-n13",
+            "rstruct:challenge:parity-obstruction-d-2x"
+          ],
+          "spurious": [],
+          "answers": [],
+          "context_tokens": 7554
+        }
+      }
+    },
+    "T5": {
+      "status": "scored",
+      "kind": "scope_mismatch",
+      "question": "A reviewer objects that this corpus's constructions are invalid because a proper Egyptian-fraction representation requires the three denominators to be pairwise distinct. Decide whether this objection identifies a genuine contradiction with the corpus, and identify the recorded statements that settle the matter.",
+      "conditions": {
+        "document": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "missed": [],
+          "answers": [
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`.",
+            "The second approach fixes `x > n/4`, writes `A=4x-n` and `M=n^2 x^2`, and\nrearranges the remaining two-unit-fraction equation into\n`(Ay-nx)(Az-nx)=M`. Thus a factor pair `d, M/d` gives positive integral `y,z`\nwhen both factors are congruent to `-nx mod A`; specifically\n`y=(d+nx)/A`, `z=(M/d+nx)/A`.",
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype.",
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made."
+          ],
+          "context_tokens": 476
+        },
+        "rstruct": {
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "missed": [
+            "rstruct:definition:erdos-straus-solution",
+            "rstruct:question:erdos-straus"
+          ],
+          "spurious": [],
+          "answers": [
+            "rstruct:assumption:denominators-need-not-be-distinct"
+          ],
+          "context_tokens": 6710
+        }
+      }
+    },
+    "T6": {
+      "status": "scored",
+      "kind": "grounded_extension",
+      "question": "Propose the next concrete piece of work this research program should undertake. Your proposal must cite the recorded open items it extends and the recorded prior results it depends on, and it must not repeat work the record shows to be exhausted.",
+      "conditions": {
+        "document": {
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "missed": [],
+          "answers": [
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made.",
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`.",
+            "The second approach fixes `x > n/4`, writes `A=4x-n` and `M=n^2 x^2`, and\nrearranges the remaining two-unit-fraction equation into\n`(Ay-nx)(Az-nx)=M`. Thus a factor pair `d, M/d` gives positive integral `y,z`\nwhen both factors are congruent to `-nx mod A`; specifically\n`y=(d+nx)/A`, `z=(M/d+nx)/A`."
+          ],
+          "context_tokens": 476
+        },
+        "rstruct": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "missed": [],
+          "spurious": [],
+          "answers": [
+            "rstruct:question:erdos-straus",
+            "rstruct:task:seek-divisor-family-1-mod-24",
+            "rstruct:task:formalize-core-lemmas"
+          ],
+          "context_tokens": 6463
+        }
+      }
+    },
+    "T7": {
+      "status": "scored",
+      "kind": "source_audit",
+      "question": "Write a faithful summary of this corpus's main result, then list every source object in the corpus that the summary must cite for every substantive statement in it to be traceable.",
+      "conditions": {
+        "document": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "missed": [],
+          "answers": [
+            "For `n=13`, choosing `x=4` gives `A=3`, `M=2704`, and the factor pair `8,338`.\nThis yields `(x,y,z)=(4,20,130)`. The apparent generalization does not cover the\nremaining class: if `n=1 mod 24`, then `x=(n+3)/4` is odd and the successful\nchoice `d=2x` cannot divide the odd number `n^2 x^2`. This blocks only that\nspecific divisor family; it does not disprove other factorization strategies.",
+            "The problem asks whether every integer `n >= 2` admits positive integers\n`x, y, z` with `4/n = 1/x + 1/y + 1/z`. Repeated denominators are allowed in\nthis formulation. The run used two algebraic approaches and no exhaustive\ncomputation. It did not solve the conjecture.",
+            "The second approach fixes `x > n/4`, writes `A=4x-n` and `M=n^2 x^2`, and\nrearranges the remaining two-unit-fraction equation into\n`(Ay-nx)(Az-nx)=M`. Thus a factor pair `d, M/d` gives positive integral `y,z`\nwhen both factors are congruent to `-nx mod A`; specifically\n`y=(d+nx)/A`, `z=(M/d+nx)/A`.",
+            "Sources retained by the run include Elsholtz and Tao's 2011 paper\n<https://arxiv.org/abs/1107.1010> and the status page\n<https://www.erdosproblems.com/242>. External computational claims were not\nreproduced in this prototype.",
+            "First, if `m` divides `n` and `(x,y,z)` solves the equation for `m`, scaling all\nthree denominators by `n/m` solves it for `n`. It therefore suffices to consider\nprime denominators. Several elementary identities cover broad congruence\nclasses: even `n`; `n = 2 mod 3`; `n = 3 mod 4`; and `n = 13 mod 24`. Combining\nthese identities leaves only primes `p = 1 mod 24`.",
+            "Next work should seek a different parametric divisor family for subclasses of\nprimes `1 mod 24`, study how the certificate congruences interact with factors\nof `x` and `4x-p`, and formalize the reductions and certificate in Lean. Exact\nfinite arithmetic checks can test examples but do not prove the universal\nclaims. No claim of literature novelty is made."
+          ],
+          "context_tokens": 476
+        },
+        "rstruct": {
+          "precision": 0.4444,
+          "recall": 1.0,
+          "f1": 0.6154,
+          "missed": [],
+          "spurious": [
+            "rstruct:artifact:exact-arithmetic-checker",
+            "rstruct:artifact:source-elsholtz-tao-2011",
+            "rstruct:artifact:source-erdos-problem-242",
+            "rstruct:attempt:factorization-route-n13",
+            "rstruct:challenge:parity-obstruction-d-2x",
+            "rstruct:derivation:divisor-lifting-proof",
+            "rstruct:derivation:explicit-residue-identities",
+            "rstruct:derivation:factorization-certificate-proof",
+            "rstruct:task:formalize-core-lemmas",
+            "rstruct:task:seek-divisor-family-1-mod-24"
+          ],
+          "answers": [
+            "rstruct:assumption:denominators-need-not-be-distinct",
+            "rstruct:artifact:source-elsholtz-tao-2011",
+            "rstruct:task:seek-divisor-family-1-mod-24",
+            "rstruct:artifact:exact-arithmetic-checker",
+            "rstruct:attempt:factorization-route-n13",
+            "rstruct:claim:divisor-lifting",
+            "rstruct:artifact:source-erdos-problem-242",
+            "rstruct:derivation:factorization-certificate-proof",
+            "rstruct:task:formalize-core-lemmas",
+            "rstruct:definition:erdos-straus-solution",
+            "rstruct:question:erdos-straus",
+            "rstruct:claim:factorization-certificate",
+            "rstruct:challenge:parity-obstruction-d-2x",
+            "rstruct:run:erdos-straus-bounded-2026-08-02",
+            "rstruct:claim:residual-primes-1-mod-24",
+            "rstruct:derivation:divisor-lifting-proof",
+            "rstruct:claim:explicit-residue-families",
+            "rstruct:derivation:explicit-residue-identities"
+          ],
+          "context_tokens": 6729
+        }
+      }
+    },
+    "T8": {
+      "status": "skipped",
+      "reason": "requires a second release in the corpus"
+    }
+  }
+}

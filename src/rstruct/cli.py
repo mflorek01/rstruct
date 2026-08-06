@@ -53,10 +53,14 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("ingest", help="validate and append trusted local objects/events"); p.add_argument("db"); p.add_argument("input"); p.add_argument("--actor", default="local")
     p = sub.add_parser("list", help="list projected objects or event history"); p.add_argument("db"); p.add_argument("--type", choices=["node", "relation", "attestation", "release", "events", *sorted(NODE_KINDS)])
     p = sub.add_parser("get", help="get by immutable or logical ID"); p.add_argument("db"); p.add_argument("id")
+    p = sub.add_parser("lifecycle", help="show the derived lifecycle of an object"); p.add_argument("db"); p.add_argument("id")
     p = sub.add_parser("context", help="traverse an object or resolve lexical research context"); p.add_argument("db"); p.add_argument("id", nargs="?"); p.add_argument("--question"); p.add_argument("--depth", type=int, default=1); p.add_argument("--budget", type=int, default=12)
     p = sub.add_parser("release", help="freeze included objects into a release"); p.add_argument("db"); p.add_argument("--name"); p.add_argument("--include", action="append"); p.add_argument("--root"); p.add_argument("--actor", default="local"); p.add_argument("--output")
     p = sub.add_parser("export", help="export canonical event history"); p.add_argument("db"); p.add_argument("--output")
-    p = sub.add_parser("serve", help="placeholder hook for an API host"); p.add_argument("db"); p.add_argument("--port", type=int, default=8787)
+    p = sub.add_parser("serve", help="serve the local read/proposal HTTP adapter"); p.add_argument("db"); p.add_argument("--port", type=int, default=8787); p.add_argument("--allow-writes", action="store_true"); p.add_argument("--token")
+    p = sub.add_parser("git-connect", help="describe a git repository as a connected source"); p.add_argument("db"); p.add_argument("--repo", required=True); p.add_argument("--name")
+    p = sub.add_parser("git-freeze", help="freeze one file at one commit into a citable artifact"); p.add_argument("db"); p.add_argument("--repo", required=True); p.add_argument("--path", required=True); p.add_argument("--rev", default="HEAD"); p.add_argument("--evidence-for", dest="evidence_for")
+    p = sub.add_parser("git-verify", help="re-fetch a frozen reference and attest the result"); p.add_argument("db"); p.add_argument("id"); p.add_argument("--repo", required=True)
     return parser
 
 
@@ -73,16 +77,34 @@ def main(argv: list[str] | None = None) -> int:
             # The protocol owns no network authority. This merely starts the
             # bundled local read/proposal adapter over this trusted store.
             from .server import main as serve_main
-            return serve_main([args.db, "--port", str(args.port)])
+            serve_args = [args.db, "--port", str(args.port)]
+            if args.allow_writes: serve_args.append("--allow-writes")
+            if args.token: serve_args.extend(["--token", args.token])
+            return serve_main(serve_args)
         with Store(args.db) as store:
             if args.command == "ingest":
-                appended = [store.append(item, args.actor) for item in _items(_read(args.input))]
+                # The whole bundle is validated, pinned, and reference-checked
+                # before any event is appended; failure leaves the store as-is.
+                appended = store.ingest_bundle(_items(_read(args.input)), args.actor)
                 _print({"ok": True, "events": appended}); return 0
             if args.command == "list": _print(store.list(args.type)); return 0
             if args.command == "get":
                 value = store.get(args.id)
                 if not value: raise KeyError(f"no object found for {args.id}")
                 _print(value); return 0
+            if args.command == "lifecycle":
+                state = store.lifecycle(args.id)
+                if not state: raise KeyError(f"no lifecycle recorded for {args.id}")
+                _print(state); return 0
+            if args.command == "git-connect":
+                from .gitconn import connect
+                _print(connect(store, args.repo, args.name)); return 0
+            if args.command == "git-freeze":
+                from .gitconn import freeze
+                _print(freeze(store, args.repo, args.path, args.rev, evidence_for=args.evidence_for)); return 0
+            if args.command == "git-verify":
+                from .gitconn import verify
+                _print(verify(store, args.id, args.repo)); return 0
             if args.command == "context":
                 if args.question: _print(store.resolve_context({"question": args.question, "budget": args.budget})); return 0
                 if not args.id: raise ValueError("context requires an ID or --question")
