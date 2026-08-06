@@ -10,8 +10,11 @@
     "logical_id": {"type": "string", "pattern": "^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$"},
     "kind": {"enum": ["question", "definition", "assumption", "claim", "derivation", "attempt", "artifact", "challenge", "task", "agent", "run"]},
     "title": {"type": "string", "minLength": 1},
-    "content": {}, "tags": {"type": "array", "items": {"type": "string"}},
-    "metadata": {"type": "object"}, "version_id": {"type": "string"}
+    "content": {},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"},
+    "version_id": {"type": "string", "pattern": "^rstruct:sha256:[0-9a-f]{64}$"},
+    "created_at": {"type": "string"}
   },
   "additionalProperties": false
 }

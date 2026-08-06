@@ -10,7 +10,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any
+
+# Identifier shapes shared by the validator, the store, and domain profiles.
+LOGICAL_RE = re.compile(r"^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$")
+HASH_RE = re.compile(r"^rstruct:sha256:[0-9a-f]{64}$")
 
 
 class CanonicalizationError(ValueError):

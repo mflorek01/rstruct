@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import re
 from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any
 
-from .canonical import CanonicalizationError, content_id, without_ids
+from .canonical import HASH_RE, LOGICAL_RE, CanonicalizationError, content_id, without_ids
+from .profiles import profile_errors
 
 
 PROTOCOL = "rstruct/v0.1"
@@ -33,10 +33,22 @@ EVENT_PAYLOADS = {
     "attestation_made": "attestation", "submit_attestation": "attestation",
     "release_created": "release", "publish_release": "release",
 }
-LOGICAL_RE = re.compile(r"^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$")
-HASH_RE = re.compile(r"^rstruct:sha256:[0-9a-f]{64}$")
-
-
+# The single normative field table. The runtime validators and the published
+# JSON Schemas are both checked against it (see tests/test_conformance.py).
+ALLOWED_FIELDS = {
+    "node": {"protocol", "object", "logical_id", "kind", "title", "content", "tags", "metadata", "version_id", "created_at"},
+    "relation": {"protocol", "object", "source", "predicate", "target", "source_logical", "target_logical", "metadata", "id"},
+    "attestation": {"protocol", "object", "subject", "subject_logical", "kind", "verdict", "actor", "artifact", "rationale", "metadata", "id", "created_at"},
+    "release": {"protocol", "object", "name", "nodes", "relations", "attestations", "metadata", "release_id", "created_at"},
+    "event": {"protocol", "object", "event_type", "actor", "payload", "occurred_at", "event_id", "agent_run"},
+}
+REQUIRED_FIELDS = {
+    "node": {"logical_id", "kind", "title"},
+    "relation": {"source", "predicate", "target"},
+    "attestation": {"subject", "kind", "verdict", "actor"},
+    "release": {"name", "nodes", "relations", "attestations"},
+    "event": {"event_type", "actor", "payload"},
+}
 class ValidationError(ValueError):
     """One or more human-actionable protocol errors."""
 
@@ -85,7 +97,7 @@ def _array_strings(value: Any, path: str, errors: list[str]) -> None:
 def validate_node(raw: Any) -> dict[str, Any]:
     errors: list[str] = []
     obj = _mapping(raw, "node", errors)
-    _unknown(obj, {"protocol", "object", "logical_id", "kind", "title", "content", "tags", "metadata", "version_id", "created_at"}, "node", errors)
+    _unknown(obj, ALLOWED_FIELDS["node"], "node", errors)
     if obj.get("protocol", PROTOCOL) != PROTOCOL:
         errors.append(f"node.protocol must be {PROTOCOL!r}")
     if obj.get("object", "node") != "node":
@@ -110,6 +122,9 @@ def validate_node(raw: Any) -> dict[str, Any]:
     result.setdefault("content", "")
     result.setdefault("tags", [])
     result.setdefault("metadata", {})
+    profile_problems = profile_errors(result)
+    if profile_problems:
+        raise ValidationError(profile_problems)
     result["version_id"] = content_id(without_ids(result))
     if obj.get("version_id") and obj["version_id"] != result["version_id"]:
         raise ValidationError("node.version_id does not match the canonical immutable node content")
@@ -119,13 +134,16 @@ def validate_node(raw: Any) -> dict[str, Any]:
 def validate_relation(raw: Any) -> dict[str, Any]:
     errors: list[str] = []
     obj = _mapping(raw, "relation", errors)
-    _unknown(obj, {"protocol", "object", "source", "predicate", "target", "metadata", "id"}, "relation", errors)
+    _unknown(obj, ALLOWED_FIELDS["relation"], "relation", errors)
     if obj.get("protocol", PROTOCOL) != PROTOCOL or obj.get("object", "relation") != "relation":
         errors.append(f"relation must declare protocol {PROTOCOL!r} and object 'relation'")
     _ref(obj.get("source"), "relation.source", errors)
     if obj.get("predicate") not in PREDICATES:
         errors.append("relation.predicate must be one of: " + ", ".join(sorted(PREDICATES)))
     _ref(obj.get("target"), "relation.target", errors)
+    for key in ("source_logical", "target_logical"):
+        if key in obj:
+            _logical(obj[key], f"relation.{key}", errors)
     if "metadata" in obj and not isinstance(obj["metadata"], dict): errors.append("relation.metadata must be an object")
     _derived_id(obj, "id", "relation", errors)
     _canonical(obj, errors)
@@ -139,9 +157,11 @@ def validate_relation(raw: Any) -> dict[str, Any]:
 def validate_attestation(raw: Any) -> dict[str, Any]:
     errors: list[str] = []
     obj = _mapping(raw, "attestation", errors)
-    _unknown(obj, {"protocol", "object", "subject", "kind", "verdict", "actor", "artifact", "rationale", "metadata", "id", "created_at"}, "attestation", errors)
+    _unknown(obj, ALLOWED_FIELDS["attestation"], "attestation", errors)
     if obj.get("protocol", PROTOCOL) != PROTOCOL or obj.get("object", "attestation") != "attestation": errors.append(f"attestation must declare protocol {PROTOCOL!r} and object 'attestation'")
     _ref(obj.get("subject"), "attestation.subject", errors)
+    if "subject_logical" in obj:
+        _logical(obj["subject_logical"], "attestation.subject_logical", errors)
     if obj.get("kind") not in ATTESTATION_KINDS: errors.append("attestation.kind must be one of: " + ", ".join(sorted(ATTESTATION_KINDS)))
     if obj.get("verdict") not in VERDICTS: errors.append("attestation.verdict must be one of: " + ", ".join(sorted(VERDICTS)))
     _required_string(obj, "actor", "attestation", errors)
@@ -159,7 +179,7 @@ def validate_attestation(raw: Any) -> dict[str, Any]:
 def validate_release(raw: Any) -> dict[str, Any]:
     errors: list[str] = []
     obj = _mapping(raw, "release", errors)
-    _unknown(obj, {"protocol", "object", "name", "nodes", "relations", "attestations", "metadata", "release_id", "created_at"}, "release", errors)
+    _unknown(obj, ALLOWED_FIELDS["release"], "release", errors)
     if obj.get("protocol", PROTOCOL) != PROTOCOL or obj.get("object", "release") != "release": errors.append(f"release must declare protocol {PROTOCOL!r} and object 'release'")
     _required_string(obj, "name", "release", errors)
     for field in ("nodes", "relations", "attestations"):
@@ -172,6 +192,10 @@ def validate_release(raw: Any) -> dict[str, Any]:
     _derived_id(obj, "release_id", "release", errors); _canonical(obj, errors)
     if errors: raise ValidationError(errors)
     result = deepcopy(obj); result.setdefault("protocol", PROTOCOL); result.setdefault("object", "release"); result.setdefault("metadata", {}); result.setdefault("created_at", now())
+    # The ID lists are semantically sets: deduplicate and sort them so two
+    # releases naming the same graph in a different order share one release_id.
+    for field in ("nodes", "relations", "attestations"):
+        result[field] = sorted(set(result[field]))
     result["release_id"] = content_id(without_ids(result))
     if obj.get("release_id") and obj["release_id"] != result["release_id"]: raise ValidationError("release.release_id does not match canonical immutable release content")
     return result
@@ -180,7 +204,7 @@ def validate_release(raw: Any) -> dict[str, Any]:
 def validate_event(raw: Any) -> dict[str, Any]:
     errors: list[str] = []
     obj = _event_aliases(_mapping(raw, "event", errors))
-    _unknown(obj, {"protocol", "object", "event_type", "actor", "payload", "occurred_at", "event_id", "agent_run"}, "event", errors)
+    _unknown(obj, ALLOWED_FIELDS["event"], "event", errors)
     if obj.get("protocol", PROTOCOL) != PROTOCOL or obj.get("object", "event") != "event": errors.append(f"event must declare protocol {PROTOCOL!r} and object 'event'")
     if obj.get("event_type") not in EVENT_TYPES: errors.append("event.event_type must be one of: " + ", ".join(sorted(EVENT_TYPES)))
     _required_string(obj, "actor", "event", errors)

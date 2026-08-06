@@ -78,6 +78,38 @@ class AccessLayerTests(unittest.TestCase):
         finally:
             server.shutdown(); server.server_close(); thread.join(timeout=2)
 
+    def test_http_writes_require_a_token(self) -> None:
+        server = make_server(self.store, port=0, web_root=ROOT / "web", write_token="secret-token")
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        port = server.server_address[1]
+        proposal = json.dumps({"object": "node", "logical_id": "rstruct:task:tokened", "kind": "task", "title": "Token-gated write"})
+        try:
+            connection = HTTPConnection("127.0.0.1", port, timeout=3)
+            connection.request("POST", "/api/events/proposed", proposal, {"Content-Type": "application/json"})
+            self.assertEqual(connection.getresponse().status, 401)
+            connection.request("POST", "/api/events/proposed", proposal, {"Content-Type": "application/json", "Authorization": "Bearer secret-token"})
+            self.assertEqual(connection.getresponse().status, 202)
+            connection.request("GET", "/health")
+            response = connection.getresponse()
+            response.read()
+            self.assertIsNone(response.getheader("Access-Control-Allow-Origin"))
+        finally:
+            server.shutdown(); server.server_close(); thread.join(timeout=2)
+
+    def test_http_writes_disabled_without_token(self) -> None:
+        server = make_server(self.store, port=0, web_root=ROOT / "web")
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        port = server.server_address[1]
+        try:
+            connection = HTTPConnection("127.0.0.1", port, timeout=3)
+            proposal = json.dumps({"object": "node", "logical_id": "rstruct:task:blocked", "kind": "task", "title": "Blocked write"})
+            connection.request("POST", "/api/events/proposed", proposal, {"Content-Type": "application/json"})
+            self.assertEqual(connection.getresponse().status, 403)
+        finally:
+            server.shutdown(); server.server_close(); thread.join(timeout=2)
+
     def test_mcp_tools_are_read_first_and_stdio_json_rpc(self) -> None:
         adapter = McpAdapter(self.store)
         listed = adapter.dispatch({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})

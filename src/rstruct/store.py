@@ -8,8 +8,12 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Iterable
 
-from .canonical import canonical_bytes
+from .canonical import HASH_RE, canonical_bytes
 from .models import NODE_KINDS, ValidationError, now, validate, validate_event, validate_release
+
+BARE_EVENT_TYPES = {"node": "node_created", "relation": "relation_asserted", "attestation": "attestation_made", "release": "release_created"}
+INACTIVE_STATUSES = {"retracted", "superseded"}
+FRONTIER_KINDS = {"question", "task", "attempt", "challenge"}
 
 
 class Store:
@@ -59,6 +63,15 @@ class Store:
         );
         CREATE INDEX IF NOT EXISTS relations_source_idx ON relations(source);
         CREATE INDEX IF NOT EXISTS relations_target_idx ON relations(target);
+        CREATE TABLE IF NOT EXISTS lifecycle (
+            version_id TEXT PRIMARY KEY,
+            logical_id TEXT,
+            status TEXT NOT NULL DEFAULT 'active',
+            challenge_state TEXT,
+            reason TEXT,
+            sequence INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS lifecycle_logical_idx ON lifecycle(logical_id);
         """)
         self.db.commit()
 
@@ -67,49 +80,214 @@ class Store:
     @staticmethod
     def _load(value: bytes | str) -> Any: return json.loads(value)
 
-    def append(self, event_or_object: dict[str, Any], actor: str = "local") -> dict[str, Any]:
-        """Append a validated event. Bare objects are wrapped in local trusted events."""
-        checked = validate(event_or_object)
-        if checked["object"] != "event":
-            type_to_event = {"node": "node_created", "relation": "relation_asserted", "attestation": "attestation_made", "release": "release_created"}
-            checked = validate_event({"object": "event", "event_type": type_to_event[checked["object"]], "actor": actor, "payload": checked, "occurred_at": now()})
-        event = checked
-        with self.db:
-            already = self.db.execute("SELECT sequence FROM events WHERE event_id = ?", (event["event_id"],)).fetchone()
-            if already:
-                return event
-            cursor = self.db.execute(
-                "INSERT INTO events(event_id, occurred_at, actor, event_type, payload_json, event_json) VALUES(?,?,?,?,?,?)",
-                (event["event_id"], event["occurred_at"], event["actor"], event["event_type"], self._dump(event["payload"]), self._dump(event)),
-            )
-            self._project(event["payload"], cursor.lastrowid)
-        return event
+    # ------------------------------------------------------------------ writes
 
-    def _project(self, payload: dict[str, Any], sequence: int) -> None:
+    def append(self, event_or_object: dict[str, Any], actor: str = "local") -> dict[str, Any]:
+        """Validate, pin, and append one event. Bare objects are wrapped."""
+        return self.ingest_bundle([event_or_object], actor)[0]
+
+    def ingest_proposed_event(self, event: dict[str, Any]) -> dict[str, Any]:
+        """Local proposal endpoint; public nodes will add signatures/review."""
+        return self.append(event, actor=str(event.get("actor", "local-proposal")))
+
+    def ingest_bundle(self, items: Iterable[dict[str, Any]], actor: str = "local") -> list[dict[str, Any]]:
+        """Atomically ingest a bundle: validate and pin everything, verify
+        references and release closure, then append in one transaction.
+
+        A failure anywhere leaves the store byte-identical to its prior state.
+        """
+        events = self._prepare(list(items), actor)
+        appended: list[dict[str, Any]] = []
+        try:
+            for event in events:
+                if self.db.execute("SELECT 1 FROM events WHERE event_id = ?", (event["event_id"],)).fetchone():
+                    appended.append(event)
+                    continue
+                cursor = self.db.execute(
+                    "INSERT INTO events(event_id, occurred_at, actor, event_type, payload_json, event_json) VALUES(?,?,?,?,?,?)",
+                    (event["event_id"], event["occurred_at"], event["actor"], event["event_type"], self._dump(event["payload"]), self._dump(event)),
+                )
+                self._project(event["event_type"], event["payload"], cursor.lastrowid)
+                appended.append(event)
+        except BaseException:
+            self.db.rollback()
+            raise
+        self.db.commit()
+        return appended
+
+    def _prepare(self, items: list[Any], actor: str) -> list[dict[str, Any]]:
+        """Phase one of ingestion: validation, pinning, and reference checks.
+
+        Pre-built events pass through untouched so replicated history stays
+        byte-identical. Bare authoring objects are pinned to exact versions.
+        """
+        events: list[dict[str, Any]] = []
+        pending_versions: set[str] = set()
+        pending_logical: dict[str, str] = {}
+        pending_revision_sources: set[str] = set()
+        revision_links: list[tuple[str, str]] = []
+        for index, raw in enumerate(items):
+            path = f"items[{index}]"
+            if isinstance(raw, dict) and (raw.get("object") == "event" or "event_type" in raw or "operation" in raw):
+                event = validate_event(raw)
+            else:
+                checked = validate(raw)
+                checked = self._pin(checked, raw, pending_logical, pending_versions, path)
+                event = validate_event({"object": "event", "event_type": BARE_EVENT_TYPES[checked["object"]], "actor": actor, "payload": checked, "occurred_at": now()})
+            payload = event["payload"]
+            kind = payload["object"]
+            if kind == "node":
+                if event["event_type"] == "revise_node":
+                    previous = pending_logical.get(payload["logical_id"]) or self._current_version(payload["logical_id"])
+                    if previous is None:
+                        raise ValidationError(f"{path}: revise_node requires an already-ingested version of {payload['logical_id']}")
+                    if previous != payload["version_id"]:
+                        revision_links.append((payload["version_id"], previous))
+                pending_versions.add(payload["version_id"])
+                pending_logical[payload["logical_id"]] = payload["version_id"]
+            elif kind == "relation":
+                pending_versions.add(payload["id"])
+                if payload["predicate"] == "is_revision_of":
+                    pending_revision_sources.add(payload["source"])
+            elif kind == "attestation":
+                pending_versions.add(payload["id"])
+            elif kind == "release":
+                listed = [*payload["nodes"], *payload["relations"], *payload["attestations"]]
+                missing = [ref for ref in listed if ref not in pending_versions and not self._exists(ref)]
+                if missing:
+                    raise ValidationError(f"{path}: release closure is incomplete; missing " + ", ".join(missing[:5]))
+                pending_versions.add(payload["release_id"])
+            events.append(event)
+        # An explicit revision without an explicit parent link gets one, so the
+        # version graph never depends on local ingestion order to reconstruct.
+        for new_version, previous in revision_links:
+            if new_version in pending_revision_sources or self._has_relation(new_version, "is_revision_of"):
+                continue
+            relation = validate({"object": "relation", "source": new_version, "predicate": "is_revision_of", "target": previous, "metadata": {"generated_by": "lifecycle"}})
+            events.append(validate_event({"object": "event", "event_type": "assert_relation", "actor": actor, "payload": relation, "occurred_at": now()}))
+        return events
+
+    def _pin(self, checked: dict[str, Any], raw: Any, pending_logical: dict[str, str], pending_versions: set[str], path: str) -> dict[str, Any]:
+        """Resolve logical references to exact versions before anything is
+        hashed or stored, so attestations and relations can never silently
+        drift onto a later revision of their subject."""
+        if checked["object"] == "relation":
+            fields, id_field = (("source", "source_logical"), ("target", "target_logical")), "id"
+        elif checked["object"] == "attestation":
+            fields, id_field = (("subject", "subject_logical"),), "id"
+        else:
+            return checked
+        external = (checked.get("metadata") or {}).get("unresolved_external") is True
+        mutated = False
+        for field, logical_field in fields:
+            ref = checked[field]
+            if HASH_RE.match(ref):
+                if not external and ref not in pending_versions and not self._exists(ref):
+                    raise ValidationError(f"{path}.{field}: {ref} is not a known object; ingest it first or set metadata.unresolved_external")
+                continue
+            resolved = pending_logical.get(ref) or self._current_version(ref)
+            if resolved is None:
+                if external:
+                    continue
+                raise ValidationError(f"{path}.{field}: logical ID {ref} has no ingested version; ingest the node first or set metadata.unresolved_external")
+            if checked.get(logical_field) not in (None, ref):
+                raise ValidationError(f"{path}.{logical_field} conflicts with the logical ID in {field}")
+            checked[field] = resolved
+            checked[logical_field] = ref
+            mutated = True
+        if mutated:
+            if isinstance(raw, dict) and raw.get(id_field):
+                raise ValidationError(f"{path}.{id_field}: omit the derived ID when authoring with logical references; it is computed after pinning")
+            checked.pop(id_field, None)
+            checked = validate(checked)
+        return checked
+
+    def _exists(self, identifier: str) -> bool:
+        return self.db.execute("SELECT 1 FROM objects WHERE id = ?", (identifier,)).fetchone() is not None
+
+    def _has_relation(self, source: str, predicate: str) -> bool:
+        return self.db.execute("SELECT 1 FROM relations WHERE source = ? AND predicate = ?", (source, predicate)).fetchone() is not None
+
+    def _current_version(self, logical_id: str) -> str | None:
+        """The preferred local version of a logical ID: latest active, else
+        latest ingested. 'Latest' is a local-registry notion; federation will
+        need explicit branch selection policies."""
+        row = self.db.execute(
+            """SELECT o.id AS id FROM objects o LEFT JOIN lifecycle l ON l.version_id = o.id
+               WHERE o.logical_id = ?
+               ORDER BY CASE WHEN COALESCE(l.status, 'active') = 'active' THEN 0 ELSE 1 END, o.sequence DESC
+               LIMIT 1""",
+            (logical_id,),
+        ).fetchone()
+        return row["id"] if row else None
+
+    # ------------------------------------------------------------- projections
+
+    def _project(self, event_type: str, payload: dict[str, Any], sequence: int) -> None:
         kind = payload["object"]
         if kind == "node":
             self.db.execute("INSERT OR IGNORE INTO objects(id, object_type, logical_id, json, sequence) VALUES(?,?,?,?,?)", (payload["version_id"], kind, payload["logical_id"], self._dump(payload), sequence))
+            self.db.execute("INSERT OR IGNORE INTO lifecycle(version_id, logical_id, status, sequence) VALUES(?,?, 'active', ?)", (payload["version_id"], payload["logical_id"], sequence))
+            self.db.execute(
+                "UPDATE lifecycle SET status='revised', reason=? WHERE logical_id=? AND version_id != ? AND status='active'",
+                (f"newer version {payload['version_id']} ingested", payload["logical_id"], payload["version_id"]),
+            )
+            if event_type == "retract_node":
+                self.db.execute("UPDATE lifecycle SET status='retracted', reason=? WHERE logical_id=?", (f"retracted by {payload['version_id']}", payload["logical_id"]))
+            elif event_type == "open_challenge":
+                self.db.execute("UPDATE lifecycle SET challenge_state='open' WHERE version_id=?", (payload["version_id"],))
+            elif event_type == "respond_to_challenge":
+                target = (payload.get("metadata") or {}).get("responds_to")
+                if isinstance(target, str):
+                    column = "version_id" if HASH_RE.match(target) else "logical_id"
+                    self.db.execute(f"UPDATE lifecycle SET challenge_state='responded' WHERE {column}=?", (target,))
         elif kind == "relation":
             self.db.execute("INSERT OR IGNORE INTO relations(id, source, predicate, target, json, sequence) VALUES(?,?,?,?,?,?)", (payload["id"], payload["source"], payload["predicate"], payload["target"], self._dump(payload), sequence))
             self.db.execute("INSERT OR IGNORE INTO objects(id, object_type, logical_id, json, sequence) VALUES(?,?,?,?,?)", (payload["id"], kind, None, self._dump(payload), sequence))
+            if HASH_RE.match(payload["target"]):
+                if payload["predicate"] == "supersedes":
+                    self.db.execute("UPDATE lifecycle SET status='superseded', reason=? WHERE version_id=? AND status != 'retracted'", (f"superseded by {payload['source']}", payload["target"]))
+                elif payload["predicate"] == "retracts":
+                    self.db.execute("UPDATE lifecycle SET status='retracted', reason=? WHERE version_id=?", (f"retracted by {payload['source']}", payload["target"]))
+                elif payload["predicate"] == "is_revision_of":
+                    self.db.execute("UPDATE lifecycle SET status='revised', reason=? WHERE version_id=? AND status='active'", (f"revised by {payload['source']}", payload["target"]))
         else:
             identifier = payload["id"] if kind == "attestation" else payload["release_id"]
             self.db.execute("INSERT OR IGNORE INTO objects(id, object_type, logical_id, json, sequence) VALUES(?,?,?,?,?)", (identifier, kind, None, self._dump(payload), sequence))
 
     def rebuild(self) -> None:
         """Discard projections only; immutable event history remains untouched."""
-        with self.db:
+        try:
             self.db.execute("DELETE FROM objects")
             self.db.execute("DELETE FROM relations")
-            for row in self.db.execute("SELECT sequence, payload_json FROM events ORDER BY sequence"):
-                self._project(self._load(row["payload_json"]), row["sequence"])
+            self.db.execute("DELETE FROM lifecycle")
+            for row in self.db.execute("SELECT sequence, event_type, payload_json FROM events ORDER BY sequence").fetchall():
+                self._project(row["event_type"], self._load(row["payload_json"]), row["sequence"])
+        except BaseException:
+            self.db.rollback()
+            raise
+        self.db.commit()
+
+    # ------------------------------------------------------------------- reads
 
     def get(self, identifier: str) -> dict[str, Any] | None:
         row = self.db.execute("SELECT json FROM objects WHERE id = ?", (identifier,)).fetchone()
         if row: return self._load(row["json"])
-        # A logical ID resolves to the latest locally observed immutable version.
-        row = self.db.execute("SELECT json FROM objects WHERE logical_id = ? ORDER BY sequence DESC LIMIT 1", (identifier,)).fetchone()
+        # A logical ID resolves to the preferred current version: the latest
+        # version still marked active, else the latest ingested version.
+        version = self._current_version(identifier)
+        if version is None: return None
+        row = self.db.execute("SELECT json FROM objects WHERE id = ?", (version,)).fetchone()
         return self._load(row["json"]) if row else None
+
+    def lifecycle(self, identifier: str) -> dict[str, Any] | None:
+        """The derived epistemic lifecycle of one exact version or logical ID."""
+        row = self.db.execute("SELECT version_id, logical_id, status, challenge_state, reason FROM lifecycle WHERE version_id = ?", (identifier,)).fetchone()
+        if row is None:
+            version = self._current_version(identifier)
+            if version is None: return None
+            row = self.db.execute("SELECT version_id, logical_id, status, challenge_state, reason FROM lifecycle WHERE version_id = ?", (version,)).fetchone()
+        return {key: row[key] for key in row.keys()} if row else None
 
     def list(self, object_type: str | None = None) -> list[dict[str, Any]]:
         if object_type == "events":
@@ -153,7 +331,17 @@ class Store:
             "nodes": context["objects"],
             "edges": [{"from": link["source"], "to": link["target"], "kind": link["predicate"], "id": link["id"]} for link in context["relations"]],
             "attestations": attestations,
+            "lifecycle": self._lifecycle_map(context["objects"]),
         }
+
+    def _lifecycle_map(self, items: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+        result: dict[str, dict[str, Any]] = {}
+        for item in items:
+            version = item.get("version_id")
+            if not version: continue
+            state = self.lifecycle(version)
+            if state: result[version] = state
+        return result
 
     def resolve_context(self, request: Any) -> dict[str, Any]:
         """Return a budgeted, provenance-preserving research subgraph.
@@ -220,25 +408,31 @@ class Store:
         selected_refs: set[str] = set(selected)
         selected_refs.update(item.get("logical_id") for item in selected.values() if item.get("logical_id"))
         attestations = [item for item in self.list("attestation") if item.get("subject") in selected_refs]
+        lifecycle_map = self._lifecycle_map(selected.values())
         challenges = []
         for item in selected.values():
+            if item.get("kind") != "challenge":
+                continue
+            state = lifecycle_map.get(item.get("version_id"), {})
+            if state.get("challenge_state") == "responded":
+                continue
             content = item.get("content") if isinstance(item.get("content"), dict) else {}
             status = str(content.get("status", "open")).lower()
-            if item.get("kind") == "challenge" and not status.startswith(("resolved", "closed")):
+            if not status.startswith(("resolved", "closed")):
                 challenges.append(item)
         floor = str(request.get("verification_floor", "unreviewed"))
+        # Evidence floors count only attestations pinned to the exact version.
+        # An attestation of version 1 says nothing about a later revision.
         passing_by_subject = {
             item["subject"] for item in attestations
             if item.get("verdict") == "passes" and (floor == "unreviewed" or item.get("kind") == floor)
         }
         evidence = []
         for item in selected.values():
-            identifiers = {item.get("version_id"), item.get("logical_id")}
-            evidence.append({
-                "object": item.get("version_id"),
-                "floor": floor,
-                "meets_floor": floor == "unreviewed" or bool(identifiers & passing_by_subject),
-            })
+            version = item.get("version_id")
+            status = lifecycle_map.get(version, {}).get("status", "active")
+            meets = status not in INACTIVE_STATUSES and (floor == "unreviewed" or version in passing_by_subject)
+            evidence.append({"object": version, "floor": floor, "meets_floor": meets, "lifecycle": status})
 
         next_offset = offset + seed_count
         return {
@@ -250,6 +444,7 @@ class Store:
             "relations": list(relations.values()),
             "attestations": attestations,
             "evidence": evidence,
+            "lifecycle": lifecycle_map,
             "unresolved_challenges": challenges,
             "selection_reasons": reasons,
             "frontier": self.get_frontier(),
@@ -258,17 +453,23 @@ class Store:
         }
 
     def get_frontier(self) -> list[dict[str, Any]]:
-        return [item for item in self.list("node") if item.get("kind") in {"question", "task", "attempt", "challenge"}]
+        """Open questions, tasks, attempts, and challenges whose versions are
+        still current: retracted, superseded, and revised versions drop out."""
+        frontier = []
+        for item in self.list("node"):
+            if item.get("kind") not in FRONTIER_KINDS:
+                continue
+            state = self.lifecycle(item.get("version_id", "")) or {}
+            if state.get("status", "active") != "active":
+                continue
+            frontier.append(item)
+        return frontier
 
     def list_releases(self) -> list[dict[str, Any]]:
         return self.list("release")
 
     def find_prior_attempts(self, query: str, limit: int = 20) -> list[dict[str, Any]]:
         return self.list_objects(type="attempt", q=query, limit=limit)
-
-    def ingest_proposed_event(self, event: dict[str, Any]) -> dict[str, Any]:
-        """Local proposal endpoint; public nodes will add signatures/review."""
-        return self.append(event, actor=str(event.get("actor", "local-proposal")))
 
     def context(self, identifier: str, depth: int = 1) -> dict[str, Any]:
         if depth < 0 or depth > 8: raise ValueError("depth must be between 0 and 8")
@@ -296,6 +497,8 @@ class Store:
             if not frontier: break
         return {"focus": start, "objects": [item for item in (self.get(item) for item in sorted(seen)) if item], "relations": list(links.values())}
 
+    # ---------------------------------------------------------------- releases
+
     def create_release(self, name: str, includes: Iterable[str], actor: str = "local") -> dict[str, Any]:
         """Freeze referenced current objects into a content-addressed release."""
         groups: dict[str, list[str]] = {"nodes": [], "relations": [], "attestations": []}
@@ -305,9 +508,10 @@ class Store:
             mapping = {"node": "nodes", "relation": "relations", "attestation": "attestations"}
             if item["object"] not in mapping: raise ValidationError(f"releases cannot include {item['object']} objects")
             groups[mapping[item["object"]]].append(item.get("version_id", item.get("id")))
-        # Pull in attestations that target the selected exact versions or their
-        # stable logical IDs. This keeps a root-derived release evidentially
-        # coherent without changing the selected research nodes.
+        # Pull in attestations that target the selected exact versions (or, for
+        # pre-pinning history, their stable logical IDs). This keeps a
+        # root-derived release evidentially coherent without changing the
+        # selected research nodes.
         node_refs = set(groups["nodes"])
         for node_id in groups["nodes"]:
             node = self.get(node_id)

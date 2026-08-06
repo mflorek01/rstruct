@@ -3,11 +3,16 @@
   "$id": "https://rstruct.org/schemas/v0.1/event.schema.json",
   "title": "RSTRUCT v0.1 Event",
   "type": "object",
-  "required": ["object", "event_type", "actor", "payload"],
+  "required": ["event_type", "actor", "payload"],
   "properties": {
-    "protocol": {"const": "rstruct/v0.1"}, "object": {"const": "event"},
-    "event_type": {"enum": ["propose_node", "revise_node", "assert_relation", "submit_attestation", "open_challenge", "respond_to_challenge", "publish_release", "supersede_node", "retract_node", "node_created", "relation_asserted", "attestation_made", "release_created"]},
-    "actor": {"type": "string"}, "agent_run": {"type": "string"}, "payload": {"type": "object"},
-    "occurred_at": {"type": "string"}, "event_id": {"type": "string"}
-  }, "additionalProperties": false
+    "protocol": {"const": "rstruct/v0.1"},
+    "object": {"const": "event"},
+    "event_type": {"enum": ["node_created", "relation_asserted", "attestation_made", "release_created", "propose_node", "revise_node", "assert_relation", "submit_attestation", "open_challenge", "respond_to_challenge", "publish_release", "supersede_node", "retract_node"]},
+    "actor": {"type": "string", "minLength": 1},
+    "agent_run": {"type": "string"},
+    "payload": {"type": "object"},
+    "occurred_at": {"type": "string"},
+    "event_id": {"type": "string", "pattern": "^rstruct:sha256:[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
 }

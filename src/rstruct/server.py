@@ -311,6 +311,14 @@ class QueryService:
             return [normalise_object(item) for item in result]
         return self.list_objects(type="attempt", q=query, limit=limit)
 
+    def lifecycle(self, identifier: str) -> dict[str, Any]:
+        if not identifier or not _IDENTIFIER.match(identifier):
+            raise AccessError("invalid object identifier")
+        result = self._call(("lifecycle",), identifier)
+        if result is None:
+            raise NotFoundError(identifier)
+        return as_json(result)
+
     def ingest_proposed_event(self, event: Mapping[str, Any]) -> Any:
         if not isinstance(event, Mapping):
             raise AccessError("event must be an object")
@@ -323,10 +331,16 @@ class QueryService:
 
 
 class RstructHandler(BaseHTTPRequestHandler):
-    """HTTP JSON and static-file handler; configure with ``service`` and ``web_root``."""
+    """HTTP JSON and static-file handler; configure with ``service`` and ``web_root``.
+
+    The server intentionally sends no CORS headers: the bundled explorer is
+    same-origin, and other webpages running in a local browser should not be
+    able to read from or write to a private research repository.
+    """
 
     service: QueryService
     web_root: Path
+    write_token: str | None = None
     server_version = "RSTRUCT/0.1"
 
     def log_message(self, format: str, *args: Any) -> None:  # pragma: no cover - quiet library server
@@ -337,7 +351,6 @@ class RstructHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(data)
 
@@ -358,9 +371,7 @@ class RstructHandler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self) -> None:  # noqa: N802
         self.send_response(HTTPStatus.NO_CONTENT)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Allow", "GET, POST, OPTIONS")
         self.end_headers()
 
     def do_GET(self) -> None:  # noqa: N802
@@ -386,10 +397,12 @@ class RstructHandler(BaseHTTPRequestHandler):
                     raise AccessError("root query parameter is required")
                 self._send_json(self.service.dependency_closure(root, _number(query, "depth", 2)))
                 return
-            match = re.fullmatch(r"/api/objects/([^/]+)(?:/(dependencies|graph))?", route)
+            match = re.fullmatch(r"/api/objects/([^/]+)(?:/(dependencies|graph|lifecycle))?", route)
             if match:
                 identifier, operation = unquote(match.group(1)), match.group(2)
-                if operation:
+                if operation == "lifecycle":
+                    self._send_json(self.service.lifecycle(identifier))
+                elif operation:
                     self._send_json(self.service.dependency_closure(identifier, _number(query, "depth", 2)))
                 else:
                     self._send_json(self.service.get_object(identifier))
@@ -410,6 +423,13 @@ class RstructHandler(BaseHTTPRequestHandler):
                 self._send_json(self.service.resolve_context(body))
                 return
             if route == "/api/events/proposed":
+                if not self.write_token:
+                    self._error(403, "writes are disabled; restart the server with --allow-writes")
+                    return
+                supplied = self.headers.get("Authorization", "")
+                if supplied != f"Bearer {self.write_token}" and self.headers.get("X-RSTRUCT-Token") != self.write_token:
+                    self._error(401, "a valid write token is required (Authorization: Bearer <token>)")
+                    return
                 self._send_json({"accepted": self.service.ingest_proposed_event(body)}, 202)
                 return
             self._error(404, "endpoint not found")
@@ -455,10 +475,10 @@ class RstructHTTPServer(ThreadingHTTPServer):
         super().server_close()
 
 
-def make_server(store: Any, host: str = "127.0.0.1", port: int = 8787, web_root: str | Path | None = None) -> RstructHTTPServer:
+def make_server(store: Any, host: str = "127.0.0.1", port: int = 8787, web_root: str | Path | None = None, write_token: str | None = None) -> RstructHTTPServer:
     root = Path(web_root) if web_root else Path(__file__).resolve().parents[2] / "web"
     service = QueryService(store)
-    handler = type("ConfiguredRstructHandler", (RstructHandler,), {"service": service, "web_root": root})
+    handler = type("ConfiguredRstructHandler", (RstructHandler,), {"service": service, "web_root": root, "write_token": write_token})
     server = RstructHTTPServer((host, port), handler)
     server.rstruct_service = service
     return server
@@ -469,13 +489,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("repository", help="directory passed to rstruct.store.Store")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", default=8787, type=int)
+    parser.add_argument("--allow-writes", action="store_true", help="enable the proposed-event endpoint behind a bearer token")
+    parser.add_argument("--token", help="write token; omit to generate a random one when --allow-writes is set")
     args = parser.parse_args(argv)
     try:
         from .store import Store  # Imported here so the access layer stays independently testable.
     except ImportError as error:  # pragma: no cover
         parser.error(f"RSTRUCT store is unavailable: {error}")
-    server = make_server(Store(args.repository), args.host, args.port)
+    write_token = None
+    if args.allow_writes:
+        import secrets
+        write_token = args.token or secrets.token_urlsafe(24)
+    server = make_server(Store(args.repository), args.host, args.port, write_token=write_token)
     print(f"RSTRUCT explorer: http://{args.host}:{args.port}")
+    if write_token:
+        print(f"Proposed-event writes enabled. Send header: Authorization: Bearer {write_token}")
+    else:
+        print("Proposed-event writes are disabled (start with --allow-writes to enable).")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

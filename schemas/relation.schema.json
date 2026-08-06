@@ -3,11 +3,17 @@
   "$id": "https://rstruct.org/schemas/v0.1/relation.schema.json",
   "title": "RSTRUCT v0.1 Relation",
   "type": "object",
-  "required": ["object", "source", "predicate", "target"],
+  "required": ["source", "predicate", "target"],
   "properties": {
-    "protocol": {"const": "rstruct/v0.1"}, "object": {"const": "relation"},
-    "source": {"type": "string"}, "target": {"type": "string"},
+    "protocol": {"const": "rstruct/v0.1"},
+    "object": {"const": "relation"},
+    "source": {"type": "string", "pattern": "^rstruct:(sha256:[0-9a-f]{64}|[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160})$"},
+    "target": {"type": "string", "pattern": "^rstruct:(sha256:[0-9a-f]{64}|[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160})$"},
+    "source_logical": {"type": "string", "pattern": "^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$"},
+    "target_logical": {"type": "string", "pattern": "^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$"},
     "predicate": {"enum": ["depends_on", "uses_definition", "assumes", "supports", "derives", "provides_evidence_for", "challenges", "contradicts", "narrows", "invalidates", "reproduces", "replicates", "formally_verifies", "derived_from", "reuses_artifact", "cites", "supersedes", "retracts", "is_revision_of", "attempts_to_resolve", "blocks"]},
-    "metadata": {"type": "object"}, "id": {"type": "string"}
-  }, "additionalProperties": false
+    "metadata": {"type": "object"},
+    "id": {"type": "string", "pattern": "^rstruct:sha256:[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
 }

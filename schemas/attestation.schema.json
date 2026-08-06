@@ -2,10 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://rstruct.org/schemas/v0.1/attestation.schema.json",
   "title": "RSTRUCT v0.1 Attestation",
-  "type": "object", "required": ["object", "subject", "kind", "verdict", "actor"],
+  "type": "object",
+  "required": ["subject", "kind", "verdict", "actor"],
   "properties": {
-    "protocol": {"const": "rstruct/v0.1"}, "object": {"const": "attestation"}, "subject": {"type": "string"}, "actor": {"type": "string"},
+    "protocol": {"const": "rstruct/v0.1"},
+    "object": {"const": "attestation"},
+    "subject": {"type": "string", "pattern": "^rstruct:(sha256:[0-9a-f]{64}|[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160})$"},
+    "subject_logical": {"type": "string", "pattern": "^rstruct:[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160}$"},
+    "actor": {"type": "string", "minLength": 1},
     "kind": {"enum": ["schema_validation", "deterministic_computation", "formal_kernel", "structured_expert_review", "relation_assertion"]},
-    "verdict": {"enum": ["passes", "fails", "inconclusive"]}, "artifact": {"type": "string"}, "rationale": {"type": "string"}, "metadata": {"type": "object"}, "id": {"type": "string"}
-  }, "additionalProperties": false
+    "verdict": {"enum": ["passes", "fails", "inconclusive"]},
+    "artifact": {"type": "string", "pattern": "^rstruct:(sha256:[0-9a-f]{64}|[a-z][a-z0-9_-]{1,63}:[A-Za-z0-9._~:-]{1,160})$"},
+    "rationale": {"type": "string"},
+    "metadata": {"type": "object"},
+    "id": {"type": "string", "pattern": "^rstruct:sha256:[0-9a-f]{64}$"},
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": false
 }
