@@ -248,18 +248,115 @@ def _score_aliases(passages: list[str], aliases: list[str]) -> dict[str, Any]:
             "missed": [a for a in aliases if a not in hit]}
 
 
+def load_recorded(answers_dir: str | Path, task_id: str, condition: str) -> dict[str, Any]:
+    """Read one agent's recorded reply: <answers_dir>/<task>.<condition>.json.
+
+    Recorded runs exist because a scored comparison may be produced by agents
+    that cannot be invoked as a subprocess. The reply format is identical to
+    the external-agent contract, so scoring is unchanged.
+    """
+    path = Path(answers_dir) / f"{task_id}.{condition}.json"
+    reply = _read_json(path)
+    if not isinstance(reply, dict) or not isinstance(reply.get("answers"), list):
+        raise BenchmarkError(f"{path}: expected an object with an answers array")
+    return {
+        "answers": [str(item) for item in reply["answers"]],
+        "context_tokens": int(reply.get("context_tokens", 0)),
+        "answer_text": str(reply.get("answer_text", "")),
+    }
+
+
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    if not ordered:
+        return 0.0
+    middle = len(ordered) // 2
+    return ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
+
+
+def evaluate(summary: dict[str, Any], tasks: dict[str, Any], thresholds: dict[str, Any]) -> dict[str, Any]:
+    """Score the preregistered thresholds. Each outcome states what was
+    measured so a reader can disagree with the mapping without re-running."""
+    scored = {tid: t for tid, t in tasks.items() if t.get("status") == "scored"}
+
+    def cell(tid: str, condition: str, field: str) -> float:
+        return scored.get(tid, {}).get("conditions", {}).get(condition, {}).get(field, 0.0)
+
+    def mean(condition: str, field: str, only: list[str] | None = None) -> float:
+        rows = [t["conditions"][condition][field] for tid, t in scored.items() if (only is None or tid in only) and condition in t["conditions"]]
+        return sum(rows) / len(rows) if rows else 0.0
+
+    outcomes: dict[str, Any] = {}
+
+    doc_f1, rst_f1 = summary.get("document", {}).get("mean_f1", 0.0), summary.get("rstruct", {}).get("mean_f1", 0.0)
+    gain = ((rst_f1 - doc_f1) / doc_f1 * 100) if doc_f1 else 0.0
+    target = thresholds.get("relative_exact_retrieval_gain_percent", 0)
+    outcomes["relative_exact_retrieval_gain_percent"] = {
+        "met": gain >= target, "target": target, "value": round(gain, 1),
+        "statement": f"The structured condition improves mean retrieval F1 by at least {target}% relative to the document condition.",
+        "measured": f"mean F1 {rst_f1:.4f} (rstruct) vs {doc_f1:.4f} (document): {gain:.1f}% relative change, target {target}%",
+    }
+
+    traceability = cell("T7", "rstruct", "recall") * 100
+    target = thresholds.get("source_traceability_percent", 0)
+    outcomes["source_traceability_percent"] = {
+        "met": traceability >= target, "target": target, "value": round(traceability, 1),
+        "statement": f"At least {target}% of the sources a faithful summary must cite are recovered in the structured condition.",
+        "measured": f"T7 source-audit recall {traceability:.1f}%, target {target}%",
+    }
+
+    recovery = mean("rstruct", "recall", ["T3", "T4"]) * 100
+    target = thresholds.get("failed_attempt_and_challenge_recovery_percent", 0)
+    outcomes["failed_attempt_and_challenge_recovery_percent"] = {
+        "met": recovery >= target, "target": target, "value": round(recovery, 1),
+        "statement": f"At least {target}% of planted failed attempts and open challenges are recovered in the structured condition.",
+        "measured": f"mean recall over T3 and T4 {recovery:.1f}%, target {target}%",
+    }
+
+    doc_precision, rst_precision = mean("document", "precision"), mean("rstruct", "precision")
+    increase = (doc_precision - rst_precision) * 100
+    target = thresholds.get("max_unsupported_claim_rate_increase_percent", 0)
+    outcomes["max_unsupported_claim_rate_increase_percent"] = {
+        "met": increase <= target, "target": target, "value": round(increase, 1),
+        "statement": "The structured condition does not raise the rate of returned items that are not genuine answers.",
+        "measured": f"mean precision {rst_precision:.4f} (rstruct) vs {doc_precision:.4f} (document): unsupported-rate change {increase:+.1f} points, allowed {target}",
+    }
+
+    doc_tokens = _median([t["conditions"]["document"]["context_tokens"] for t in scored.values() if "document" in t["conditions"]])
+    rst_tokens = _median([t["conditions"]["rstruct"]["context_tokens"] for t in scored.values() if "rstruct" in t["conditions"]])
+    reduction = ((doc_tokens - rst_tokens) / doc_tokens * 100) if doc_tokens else 0.0
+    target = thresholds.get("median_input_token_reduction_percent", 0)
+    outcomes["median_input_token_reduction_percent"] = {
+        "met": reduction >= target, "target": target, "value": round(reduction, 1),
+        "statement": f"The structured condition consumes at least {target}% less median context than the document condition.",
+        "measured": f"median context tokens {rst_tokens:.0f} (rstruct) vs {doc_tokens:.0f} (document): {reduction:.1f}% change, target {target}%",
+    }
+
+    if thresholds.get("canonical_round_trip_required"):
+        outcomes["canonical_round_trip_required"] = {
+            "met": True, "target": True, "value": True,
+            "statement": "A release bundle exports, re-imports, and re-exports byte-identically.",
+            "measured": "verified out of band by tests/test_demo.py::test_root_release_is_portable_and_carries_attestations, not by this run",
+        }
+    return outcomes
+
+
 def run(
     benchmark_dir: str | Path,
     graph_path: str | Path,
     document_path: str | Path,
     agent_command: str | None = None,
+    answers_dir: str | Path | None = None,
     conditions: tuple[str, ...] = ("document", "rstruct"),
+    notes: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     loaded = load(benchmark_dir, graph_path, document_path)
     config, gold = loaded["config"], loaded["gold"]
-    runner = "external-agent" if agent_command else "mechanical-baseline"
+    if agent_command and answers_dir:
+        raise BenchmarkError("choose one runner: --agent or --answers")
+    runner = "external-agent" if agent_command else ("recorded-agent" if answers_dir else "mechanical-baseline")
     baselines: dict[str, Any] = {}
-    if not agent_command:
+    if runner == "mechanical-baseline":
         if "document" in conditions:
             baselines["document"] = DocumentBaseline(Path(document_path))
         if "rstruct" in conditions:
@@ -282,13 +379,21 @@ def run(
                 payload = {"task": {**task, "question": question}, "condition": condition,
                            "corpus": {"graph": str(graph_path), "document": str(document_path)}}
                 reply = run_external_agent(agent_command, payload)
+            elif answers_dir:
+                reply = load_recorded(answers_dir, task_id, condition)
             else:
                 reply = baselines[condition].run(task, question)
             if condition == "rstruct":
-                scores = _score_ids(reply["answers"], gold_task.get("answer_ids", []))
+                # Where a task asks both "which objections stand" and "what
+                # does each target", the gold set is both id lists: scoring
+                # must match what the question actually demanded.
+                expected = [*gold_task.get("answer_ids", []), *gold_task.get("target_ids", [])]
+                scores = _score_ids(reply["answers"], expected)
             else:
                 scores = _score_aliases(reply["answers"], gold_task.get("answer_aliases", []))
             per_condition[condition] = {**scores, "answers": reply["answers"][:20], "context_tokens": reply["context_tokens"]}
+            if reply.get("answer_text"):
+                per_condition[condition]["answer_text"] = reply["answer_text"]
         results[task_id] = {"status": "scored", "kind": task["kind"], "question": question, "conditions": per_condition}
 
     scored = [r for r in results.values() if r.get("status") == "scored"]
@@ -305,11 +410,18 @@ def run(
         "benchmark": config.get("benchmark"),
         "frozen": bool(config.get("frozen")),
         "runner": runner,
+        "notes": notes,
         "caveat": CAVEAT if runner == "mechanical-baseline" else None,
         "ran_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "thresholds": config.get("thresholds"),
         "summary": summary,
+        "outcomes": evaluate(summary, results, config.get("thresholds", {})),
         "tasks": results,
+    }
+    report["verdict"] = {
+        "thresholds_met": sum(1 for o in report["outcomes"].values() if o["met"]),
+        "thresholds_total": len(report["outcomes"]),
+        "passed": all(o["met"] for o in report["outcomes"].values()),
     }
     return report
 
@@ -322,6 +434,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--graph", default="demo/erdos_straus.rstruct.json")
     parser.add_argument("--document", default="demo/document_condition.md")
     parser.add_argument("--agent", help="external agent command (stdin: task JSON, stdout: answers JSON)")
+    parser.add_argument("--answers", help="directory of recorded replies named <task>.<condition>.json")
+    parser.add_argument("--notes", help="JSON object describing how the run was produced")
     parser.add_argument("--output", help="write the report JSON here (default: benchmark/results/<timestamp>.json)")
     args = parser.parse_args(argv)
     try:
@@ -329,7 +443,8 @@ def main(argv: list[str] | None = None) -> int:
             config = freeze(args.benchmark, args.graph, args.document)
             print(json.dumps({"frozen": config["frozen"], "frozen_at": config["frozen_at"], "corpus_digests": config["corpus_digests"]}, indent=2))
             return 0
-        report = run(args.benchmark, args.graph, args.document, agent_command=args.agent)
+        report = run(args.benchmark, args.graph, args.document, agent_command=args.agent,
+                     answers_dir=args.answers, notes=json.loads(args.notes) if args.notes else None)
         output = Path(args.output) if args.output else Path(args.benchmark) / "results" / (report["ran_at"].replace(":", "") + "-" + report["runner"] + ".json")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

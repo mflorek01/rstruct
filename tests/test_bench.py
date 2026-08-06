@@ -96,6 +96,37 @@ class BenchHarnessTests(unittest.TestCase):
         with self.assertRaisesRegex(bench.BenchmarkError, "digest changed"):
             bench.run(self.bench_dir, self.graph, self.document)
 
+    def test_recorded_replies_are_scored_and_thresholds_evaluated(self) -> None:
+        answers = Path(self.temp.name) / "answers"
+        answers.mkdir()
+        (answers / "T1.rstruct.json").write_text(json.dumps({"answers": ["rstruct:claim:widget-bound"], "context_tokens": 900}), encoding="utf-8")
+        (answers / "T1.document.json").write_text(json.dumps({"answers": ["the widget bound holds for even n, as verified computationally"], "context_tokens": 300}), encoding="utf-8")
+        (answers / "T3.rstruct.json").write_text(json.dumps({"answers": ["rstruct:challenge:odd-gap", "rstruct:claim:widget-bound"], "context_tokens": 900}), encoding="utf-8")
+        (answers / "T3.document.json").write_text(json.dumps({"answers": ["an objection remains: the odd case is unhandled"], "context_tokens": 300}), encoding="utf-8")
+        report = bench.run(self.bench_dir, self.graph, self.document, answers_dir=answers)
+        self.assertEqual(report["runner"], "recorded-agent")
+        self.assertEqual(report["tasks"]["T1"]["conditions"]["rstruct"]["recall"], 1.0)
+        self.assertEqual(report["tasks"]["T3"]["conditions"]["rstruct"]["recall"], 1.0)
+        self.assertIn("verdict", report)
+        self.assertEqual(report["verdict"]["thresholds_total"], len(report["outcomes"]))
+
+    def test_threshold_evaluation_reports_misses_honestly(self) -> None:
+        summary = {"document": {"mean_f1": 0.8}, "rstruct": {"mean_f1": 0.82}}
+        tasks = {
+            "T7": {"status": "scored", "conditions": {"rstruct": {"recall": 0.5, "precision": 0.5, "context_tokens": 9000},
+                                                      "document": {"recall": 1.0, "precision": 0.5, "context_tokens": 500}}},
+        }
+        outcomes = bench.evaluate(summary, tasks, {
+            "relative_exact_retrieval_gain_percent": 30,
+            "source_traceability_percent": 95,
+            "median_input_token_reduction_percent": 20,
+        })
+        self.assertFalse(outcomes["relative_exact_retrieval_gain_percent"]["met"], "a 2.5% gain must not pass a 30% bar")
+        self.assertFalse(outcomes["source_traceability_percent"]["met"])
+        self.assertFalse(outcomes["median_input_token_reduction_percent"]["met"], "using more context must not pass a reduction target")
+        for outcome in outcomes.values():
+            self.assertTrue(outcome["measured"], "every outcome must say what was measured")
+
     def test_freeze_requires_gold_for_every_task(self) -> None:
         gold = dict(GOLD)
         gold["tasks"] = {"T1": GOLD["tasks"]["T1"]}

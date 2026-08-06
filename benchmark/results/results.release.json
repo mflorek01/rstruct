@@ -1,0 +1,518 @@
+{
+  "protocol": "rstruct/v0.1",
+  "profile": "rstruct-release-bundle/v0.1",
+  "release": {
+    "attestations": [
+      "rstruct:sha256:003757d37b04366a9d9aba3049237f6bf60204a065b37342adb9ddea7ae001e4",
+      "rstruct:sha256:0bec5749172a277caac942e593efad393e50cdd741e95c2bfc29ed14ae2c8e96",
+      "rstruct:sha256:2d93a94be1cde12b9859421f244fd95d89aa77b3c9797f61026e3cfbc952d63b",
+      "rstruct:sha256:5ade64f63da85c84707d77e028142ca0ef07150dd437d6c20250696d1fc595ef",
+      "rstruct:sha256:7e9ba70677c2fa3a885b84f03cadd8ed0da8258c62236afc26d19d5ffe03c8cb",
+      "rstruct:sha256:cadd5d27b058b46230ad8922d303a5d9a67f719114e9f7e0fc080a1d72c702cc"
+    ],
+    "created_at": "2026-08-06T17:11:23Z",
+    "metadata": {},
+    "name": "benchmark-results-2026-08-06",
+    "nodes": [
+      "rstruct:sha256:0c50d5e0c908623a58f6f0373db8f57c32b998d8e77a77ec7bf62f8bcbf7d1fa",
+      "rstruct:sha256:3aeb95f79c866ffae03ce1c9e10f500fd976f574ff06b684bbd6f5062acaeabc",
+      "rstruct:sha256:65fde92284e7db08d329b428ea1a7ba49344a01e19248d8060a30ccaeec70263",
+      "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "rstruct:sha256:9c0c0f3823c9f0cf83c5f31ecaf87f22ed87dd0ddc18683b5c9b6591d91a2b30",
+      "rstruct:sha256:a48afc5ed492918cfaa65b3669b5753ab37ad5a717ac76e85f413afbe59da2b7",
+      "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "rstruct:sha256:fa69d622d02be4ed09174cfab2689b62b80e0bc869fb6bf09156cd73ce010e44"
+    ],
+    "object": "release",
+    "protocol": "rstruct/v0.1",
+    "relations": [
+      "rstruct:sha256:1f5ef633ea114a9a3e71d4fc9f545f3a5b6181a590d4e2b73b351a3b863c6e69",
+      "rstruct:sha256:1fb69bf1079daa54aed15cebc67333b5508f3de04fa7d3dc6384b827a78b67a0",
+      "rstruct:sha256:2ad66b2230fcd07c5e34f064814306bfd718db12d0f00c0610934fbb10f9de91",
+      "rstruct:sha256:2f7c044df1fc71bd7ff54dd40a627e7e4612edca77aa1c1879ffadb832b24a3a",
+      "rstruct:sha256:36eedd9f3ff740c8e450f69ea07d2869f6c9b557b391af4ed3b6c72b9857e674",
+      "rstruct:sha256:53ef49b3b7303f4fce0370c7fe647b26e2cad008f04a65a73afca0fe24ac625f",
+      "rstruct:sha256:58dfb1beae4399054ce37fb5b52b7d681553256dc30ae0225f413ae8721de3ee",
+      "rstruct:sha256:64090ec274cc8f6c618bb6487d7b82276710cbc234512fd59bed3f2d5763c1e7",
+      "rstruct:sha256:6b4f10ad4cb74cd2256451ae17130106e49aa6762cc9e67a05cc2311aa7dc3d8",
+      "rstruct:sha256:7e8216069870c974c96629e8714857102fde69f1d1f1d057f44b543d46ff4625",
+      "rstruct:sha256:d88bac8c8c92edbfca37196b77c978db4bd92b6551473868c03afaaab4825a06",
+      "rstruct:sha256:fe534ed00abc23c777d3568e2c972e9d0eda31338a0a14168cc0849d4089fcb9"
+    ],
+    "release_id": "rstruct:sha256:3d89676fea8246d6e80faec4581135b40740ed73cc6575341276db794d9b8647"
+  },
+  "nodes": [
+    {
+      "content": {
+        "statement": {
+          "natural": "At least 95% of the sources a faithful summary must cite are recovered in the structured condition."
+        },
+        "status": "refuted"
+      },
+      "kind": "claim",
+      "logical_id": "rstruct:claim:benchmark-source-traceability-percent",
+      "metadata": {
+        "generated_by": "rstruct-benchmark",
+        "profile": "rstruct-math/v0.1"
+      },
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "threshold",
+        "not-met"
+      ],
+      "title": "Threshold: source_traceability_percent",
+      "version_id": "rstruct:sha256:0c50d5e0c908623a58f6f0373db8f57c32b998d8e77a77ec7bf62f8bcbf7d1fa"
+    },
+    {
+      "content": {
+        "statement": {
+          "natural": "The structured condition consumes at least 20% less median context than the document condition."
+        },
+        "status": "refuted"
+      },
+      "kind": "claim",
+      "logical_id": "rstruct:claim:benchmark-median-input-token-reduction-percent",
+      "metadata": {
+        "generated_by": "rstruct-benchmark",
+        "profile": "rstruct-math/v0.1"
+      },
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "threshold",
+        "not-met"
+      ],
+      "title": "Threshold: median_input_token_reduction_percent",
+      "version_id": "rstruct:sha256:3aeb95f79c866ffae03ce1c9e10f500fd976f574ff06b684bbd6f5062acaeabc"
+    },
+    {
+      "content": {
+        "statement": {
+          "natural": "The structured condition improves mean retrieval F1 by at least 30% relative to the document condition."
+        },
+        "status": "refuted"
+      },
+      "kind": "claim",
+      "logical_id": "rstruct:claim:benchmark-relative-exact-retrieval-gain-percent",
+      "metadata": {
+        "generated_by": "rstruct-benchmark",
+        "profile": "rstruct-math/v0.1"
+      },
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "threshold",
+        "not-met"
+      ],
+      "title": "Threshold: relative_exact_retrieval_gain_percent",
+      "version_id": "rstruct:sha256:65fde92284e7db08d329b428ea1a7ba49344a01e19248d8060a30ccaeec70263"
+    },
+    {
+      "content": {
+        "statement": "Given the same facts, does an AI retrieve, audit, and extend prior work more accurately and efficiently from a structured, provenance-preserving record than from equivalent prose?",
+        "status": "open",
+        "success_criterion": "The preregistered thresholds in benchmark/tasks.json, fixed before the corpus was frozen."
+      },
+      "kind": "question",
+      "logical_id": "rstruct:question:does-structure-beat-documents",
+      "metadata": {},
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "methodology"
+      ],
+      "title": "Does a structured research record outperform equivalent documents for an AI?",
+      "version_id": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92"
+    },
+    {
+      "content": {
+        "statement": {
+          "natural": "At least 80% of planted failed attempts and open challenges are recovered in the structured condition."
+        },
+        "status": "derived"
+      },
+      "kind": "claim",
+      "logical_id": "rstruct:claim:benchmark-failed-attempt-and-challenge-recovery-percent",
+      "metadata": {
+        "generated_by": "rstruct-benchmark",
+        "profile": "rstruct-math/v0.1"
+      },
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "threshold",
+        "met"
+      ],
+      "title": "Threshold: failed_attempt_and_challenge_recovery_percent",
+      "version_id": "rstruct:sha256:9c0c0f3823c9f0cf83c5f31ecaf87f22ed87dd0ddc18683b5c9b6591d91a2b30"
+    },
+    {
+      "content": {
+        "statement": {
+          "natural": "A release bundle exports, re-imports, and re-exports byte-identically."
+        },
+        "status": "derived"
+      },
+      "kind": "claim",
+      "logical_id": "rstruct:claim:benchmark-canonical-round-trip-required",
+      "metadata": {
+        "generated_by": "rstruct-benchmark",
+        "profile": "rstruct-math/v0.1"
+      },
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "threshold",
+        "met"
+      ],
+      "title": "Threshold: canonical_round_trip_required",
+      "version_id": "rstruct:sha256:a48afc5ed492918cfaa65b3669b5753ab37ad5a717ac76e85f413afbe59da2b7"
+    },
+    {
+      "content": {
+        "digest": {
+          "algorithm": "sha256",
+          "value": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64"
+        },
+        "notes": {
+          "agent": "Claude subagents (general-purpose), one cold agent per task per condition, no shared context",
+          "answer_format": "document condition returns verbatim passages scored by alias containment; rstruct condition returns logical IDs scored by exact match",
+          "document_tools": "file read/grep over document_condition.md",
+          "isolation": "each condition given its own directory containing only its corpus; agents instructed not to read the repository or the gold answers",
+          "rstruct_tools": "rstruct CLI queries against a SQLite store (list/get/context/lifecycle)",
+          "t2_note": "T2 references the previous task; both conditions were given the T1 question as context so independent agents could resolve the referent",
+          "t3_scoring": "gold answer_ids and target_ids both count, since the question asks which work each objection targets"
+        },
+        "path": "scored-run-2026-08-06.json",
+        "runner": "recorded-agent",
+        "summary": {
+          "document": {
+            "mean_f1": "0.5507",
+            "mean_recall": "1.0000",
+            "total_context_tokens": 3444
+          },
+          "rstruct": {
+            "mean_f1": "0.6857",
+            "mean_recall": "0.7917",
+            "total_context_tokens": 51629
+          }
+        },
+        "system": "rstruct-bench",
+        "verdict": {
+          "passed": false,
+          "thresholds_met": 3,
+          "thresholds_total": 6
+        }
+      },
+      "kind": "artifact",
+      "logical_id": "rstruct:artifact:benchmark-report-d206a255a031",
+      "metadata": {},
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "results"
+      ],
+      "title": "Benchmark report (recorded-agent, 2026-08-06T17:10:06Z)",
+      "version_id": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46"
+    },
+    {
+      "content": {
+        "statement": {
+          "natural": "The structured condition does not raise the rate of returned items that are not genuine answers."
+        },
+        "status": "derived"
+      },
+      "kind": "claim",
+      "logical_id": "rstruct:claim:benchmark-max-unsupported-claim-rate-increase-percent",
+      "metadata": {
+        "generated_by": "rstruct-benchmark",
+        "profile": "rstruct-math/v0.1"
+      },
+      "object": "node",
+      "protocol": "rstruct/v0.1",
+      "tags": [
+        "benchmark",
+        "threshold",
+        "met"
+      ],
+      "title": "Threshold: max_unsupported_claim_rate_increase_percent",
+      "version_id": "rstruct:sha256:fa69d622d02be4ed09174cfab2689b62b80e0bc869fb6bf09156cd73ce010e44"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rstruct:sha256:1f5ef633ea114a9a3e71d4fc9f545f3a5b6181a590d4e2b73b351a3b863c6e69",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:65fde92284e7db08d329b428ea1a7ba49344a01e19248d8060a30ccaeec70263",
+      "source_logical": "rstruct:claim:benchmark-relative-exact-retrieval-gain-percent",
+      "target": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "target_logical": "rstruct:question:does-structure-beat-documents"
+    },
+    {
+      "id": "rstruct:sha256:1fb69bf1079daa54aed15cebc67333b5508f3de04fa7d3dc6384b827a78b67a0",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:fa69d622d02be4ed09174cfab2689b62b80e0bc869fb6bf09156cd73ce010e44",
+      "source_logical": "rstruct:claim:benchmark-max-unsupported-claim-rate-increase-percent",
+      "target": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "target_logical": "rstruct:question:does-structure-beat-documents"
+    },
+    {
+      "id": "rstruct:sha256:2ad66b2230fcd07c5e34f064814306bfd718db12d0f00c0610934fbb10f9de91",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "source_logical": "rstruct:artifact:benchmark-report-d206a255a031",
+      "target": "rstruct:sha256:fa69d622d02be4ed09174cfab2689b62b80e0bc869fb6bf09156cd73ce010e44",
+      "target_logical": "rstruct:claim:benchmark-max-unsupported-claim-rate-increase-percent"
+    },
+    {
+      "id": "rstruct:sha256:2f7c044df1fc71bd7ff54dd40a627e7e4612edca77aa1c1879ffadb832b24a3a",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "source_logical": "rstruct:artifact:benchmark-report-d206a255a031",
+      "target": "rstruct:sha256:3aeb95f79c866ffae03ce1c9e10f500fd976f574ff06b684bbd6f5062acaeabc",
+      "target_logical": "rstruct:claim:benchmark-median-input-token-reduction-percent"
+    },
+    {
+      "id": "rstruct:sha256:36eedd9f3ff740c8e450f69ea07d2869f6c9b557b391af4ed3b6c72b9857e674",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:a48afc5ed492918cfaa65b3669b5753ab37ad5a717ac76e85f413afbe59da2b7",
+      "source_logical": "rstruct:claim:benchmark-canonical-round-trip-required",
+      "target": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "target_logical": "rstruct:question:does-structure-beat-documents"
+    },
+    {
+      "id": "rstruct:sha256:53ef49b3b7303f4fce0370c7fe647b26e2cad008f04a65a73afca0fe24ac625f",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "source_logical": "rstruct:artifact:benchmark-report-d206a255a031",
+      "target": "rstruct:sha256:0c50d5e0c908623a58f6f0373db8f57c32b998d8e77a77ec7bf62f8bcbf7d1fa",
+      "target_logical": "rstruct:claim:benchmark-source-traceability-percent"
+    },
+    {
+      "id": "rstruct:sha256:58dfb1beae4399054ce37fb5b52b7d681553256dc30ae0225f413ae8721de3ee",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "source_logical": "rstruct:artifact:benchmark-report-d206a255a031",
+      "target": "rstruct:sha256:a48afc5ed492918cfaa65b3669b5753ab37ad5a717ac76e85f413afbe59da2b7",
+      "target_logical": "rstruct:claim:benchmark-canonical-round-trip-required"
+    },
+    {
+      "id": "rstruct:sha256:64090ec274cc8f6c618bb6487d7b82276710cbc234512fd59bed3f2d5763c1e7",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:9c0c0f3823c9f0cf83c5f31ecaf87f22ed87dd0ddc18683b5c9b6591d91a2b30",
+      "source_logical": "rstruct:claim:benchmark-failed-attempt-and-challenge-recovery-percent",
+      "target": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "target_logical": "rstruct:question:does-structure-beat-documents"
+    },
+    {
+      "id": "rstruct:sha256:6b4f10ad4cb74cd2256451ae17130106e49aa6762cc9e67a05cc2311aa7dc3d8",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:3aeb95f79c866ffae03ce1c9e10f500fd976f574ff06b684bbd6f5062acaeabc",
+      "source_logical": "rstruct:claim:benchmark-median-input-token-reduction-percent",
+      "target": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "target_logical": "rstruct:question:does-structure-beat-documents"
+    },
+    {
+      "id": "rstruct:sha256:7e8216069870c974c96629e8714857102fde69f1d1f1d057f44b543d46ff4625",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "source_logical": "rstruct:artifact:benchmark-report-d206a255a031",
+      "target": "rstruct:sha256:9c0c0f3823c9f0cf83c5f31ecaf87f22ed87dd0ddc18683b5c9b6591d91a2b30",
+      "target_logical": "rstruct:claim:benchmark-failed-attempt-and-challenge-recovery-percent"
+    },
+    {
+      "id": "rstruct:sha256:d88bac8c8c92edbfca37196b77c978db4bd92b6551473868c03afaaab4825a06",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:e0142943508e2a485523071f63ebbacb3bc283030edaa6ca46514d1b5f95af46",
+      "source_logical": "rstruct:artifact:benchmark-report-d206a255a031",
+      "target": "rstruct:sha256:65fde92284e7db08d329b428ea1a7ba49344a01e19248d8060a30ccaeec70263",
+      "target_logical": "rstruct:claim:benchmark-relative-exact-retrieval-gain-percent"
+    },
+    {
+      "id": "rstruct:sha256:fe534ed00abc23c777d3568e2c972e9d0eda31338a0a14168cc0849d4089fcb9",
+      "metadata": {
+        "generated_by": "rstruct-benchmark"
+      },
+      "object": "relation",
+      "predicate": "provides_evidence_for",
+      "protocol": "rstruct/v0.1",
+      "source": "rstruct:sha256:0c50d5e0c908623a58f6f0373db8f57c32b998d8e77a77ec7bf62f8bcbf7d1fa",
+      "source_logical": "rstruct:claim:benchmark-source-traceability-percent",
+      "target": "rstruct:sha256:6a0e441864bb4ca200e0b4f09c0a51c2457f9655700b0ca76ea7941130179e92",
+      "target_logical": "rstruct:question:does-structure-beat-documents"
+    }
+  ],
+  "attestations": [
+    {
+      "actor": "rstruct-benchmark",
+      "artifact": "rstruct:artifact:benchmark-report-d206a255a031",
+      "created_at": "2026-08-06T17:11:23Z",
+      "id": "rstruct:sha256:003757d37b04366a9d9aba3049237f6bf60204a065b37342adb9ddea7ae001e4",
+      "kind": "deterministic_computation",
+      "metadata": {
+        "report_digest": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64",
+        "runner": "recorded-agent",
+        "threshold": "source_traceability_percent"
+      },
+      "object": "attestation",
+      "protocol": "rstruct/v0.1",
+      "rationale": "T7 source-audit recall 87.5%, target 95%",
+      "subject": "rstruct:sha256:0c50d5e0c908623a58f6f0373db8f57c32b998d8e77a77ec7bf62f8bcbf7d1fa",
+      "subject_logical": "rstruct:claim:benchmark-source-traceability-percent",
+      "verdict": "fails"
+    },
+    {
+      "actor": "rstruct-benchmark",
+      "artifact": "rstruct:artifact:benchmark-report-d206a255a031",
+      "created_at": "2026-08-06T17:11:23Z",
+      "id": "rstruct:sha256:0bec5749172a277caac942e593efad393e50cdd741e95c2bfc29ed14ae2c8e96",
+      "kind": "deterministic_computation",
+      "metadata": {
+        "report_digest": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64",
+        "runner": "recorded-agent",
+        "threshold": "failed_attempt_and_challenge_recovery_percent"
+      },
+      "object": "attestation",
+      "protocol": "rstruct/v0.1",
+      "rationale": "mean recall over T3 and T4 100.0%, target 80%",
+      "subject": "rstruct:sha256:9c0c0f3823c9f0cf83c5f31ecaf87f22ed87dd0ddc18683b5c9b6591d91a2b30",
+      "subject_logical": "rstruct:claim:benchmark-failed-attempt-and-challenge-recovery-percent",
+      "verdict": "passes"
+    },
+    {
+      "actor": "rstruct-benchmark",
+      "artifact": "rstruct:artifact:benchmark-report-d206a255a031",
+      "created_at": "2026-08-06T17:11:23Z",
+      "id": "rstruct:sha256:2d93a94be1cde12b9859421f244fd95d89aa77b3c9797f61026e3cfbc952d63b",
+      "kind": "deterministic_computation",
+      "metadata": {
+        "report_digest": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64",
+        "runner": "recorded-agent",
+        "threshold": "max_unsupported_claim_rate_increase_percent"
+      },
+      "object": "attestation",
+      "protocol": "rstruct/v0.1",
+      "rationale": "mean precision 0.6325 (rstruct) vs 0.4274 (document): unsupported-rate change -20.5 points, allowed 0",
+      "subject": "rstruct:sha256:fa69d622d02be4ed09174cfab2689b62b80e0bc869fb6bf09156cd73ce010e44",
+      "subject_logical": "rstruct:claim:benchmark-max-unsupported-claim-rate-increase-percent",
+      "verdict": "passes"
+    },
+    {
+      "actor": "rstruct-benchmark",
+      "artifact": "rstruct:artifact:benchmark-report-d206a255a031",
+      "created_at": "2026-08-06T17:11:23Z",
+      "id": "rstruct:sha256:5ade64f63da85c84707d77e028142ca0ef07150dd437d6c20250696d1fc595ef",
+      "kind": "deterministic_computation",
+      "metadata": {
+        "report_digest": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64",
+        "runner": "recorded-agent",
+        "threshold": "median_input_token_reduction_percent"
+      },
+      "object": "attestation",
+      "protocol": "rstruct/v0.1",
+      "rationale": "median context tokens 6500 (rstruct) vs 492 (document): -1221.1% change, target 20%",
+      "subject": "rstruct:sha256:3aeb95f79c866ffae03ce1c9e10f500fd976f574ff06b684bbd6f5062acaeabc",
+      "subject_logical": "rstruct:claim:benchmark-median-input-token-reduction-percent",
+      "verdict": "fails"
+    },
+    {
+      "actor": "rstruct-benchmark",
+      "artifact": "rstruct:artifact:benchmark-report-d206a255a031",
+      "created_at": "2026-08-06T17:11:23Z",
+      "id": "rstruct:sha256:7e9ba70677c2fa3a885b84f03cadd8ed0da8258c62236afc26d19d5ffe03c8cb",
+      "kind": "deterministic_computation",
+      "metadata": {
+        "report_digest": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64",
+        "runner": "recorded-agent",
+        "threshold": "relative_exact_retrieval_gain_percent"
+      },
+      "object": "attestation",
+      "protocol": "rstruct/v0.1",
+      "rationale": "mean F1 0.6857 (rstruct) vs 0.5507 (document): 24.5% relative change, target 30%",
+      "subject": "rstruct:sha256:65fde92284e7db08d329b428ea1a7ba49344a01e19248d8060a30ccaeec70263",
+      "subject_logical": "rstruct:claim:benchmark-relative-exact-retrieval-gain-percent",
+      "verdict": "fails"
+    },
+    {
+      "actor": "rstruct-benchmark",
+      "artifact": "rstruct:artifact:benchmark-report-d206a255a031",
+      "created_at": "2026-08-06T17:11:23Z",
+      "id": "rstruct:sha256:cadd5d27b058b46230ad8922d303a5d9a67f719114e9f7e0fc080a1d72c702cc",
+      "kind": "deterministic_computation",
+      "metadata": {
+        "report_digest": "d206a255a031daa548acd50e759601ee64519f39330946c1816287c5bf891e64",
+        "runner": "recorded-agent",
+        "threshold": "canonical_round_trip_required"
+      },
+      "object": "attestation",
+      "protocol": "rstruct/v0.1",
+      "rationale": "verified out of band by tests/test_demo.py::test_root_release_is_portable_and_carries_attestations, not by this run",
+      "subject": "rstruct:sha256:a48afc5ed492918cfaa65b3669b5753ab37ad5a717ac76e85f413afbe59da2b7",
+      "subject_logical": "rstruct:claim:benchmark-canonical-round-trip-required",
+      "verdict": "passes"
+    }
+  ]
+}

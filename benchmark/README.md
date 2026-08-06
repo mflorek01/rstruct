@@ -16,6 +16,20 @@ The benchmark tests the central product hypothesis rather than the mathematics:
 The corpus is frozen before scored runs. Both conditions use the same model,
 tool permissions, task prompts, and token budget.
 
+## Result of the first scored run (2026-08-06)
+
+**The preregistered gate was not passed: 3 of 6 thresholds met.** Full analysis
+in [results/RESULTS.md](results/RESULTS.md); the report is also published as an
+RSTRUCT release with a failing attestation per unmet threshold.
+
+The structured condition won decisively on the two tasks that turn on typed
+epistemic structure (unresolved challenges, scope mismatch) and on precision
+overall, but missed the headline retrieval target (+24.5% against a 30% bar)
+and lost the context-efficiency comparison outright. Two design flaws in the
+instrument — asymmetric scoring between conditions, and a corpus small enough
+(492 tokens) that nothing needs retrieving — account for much of that, and
+must be fixed before the next run means anything.
+
 ## Status and how to run
 
 The corpus **was frozen on 2026-08-06** (`tasks.json` records sha256 digests of
@@ -24,8 +38,10 @@ score against modified files). Gold answers live in `gold.json`; corpus
 coverage notes in `notes/coverage.md`.
 
 ```powershell
-python -m rstruct.bench run                 # mechanical baseline (harness validation only)
-python -m rstruct.bench run --agent "CMD"   # the preregistered comparison: same agent, both conditions
+python -m rstruct.bench run                    # mechanical baseline (harness validation only)
+python -m rstruct.bench run --agent "CMD"      # same agent driven as a subprocess, both conditions
+python -m rstruct.bench run --answers DIR      # score replies recorded as <task>.<condition>.json
+python benchmark/publish_results.py REPORT     # publish a report as an RSTRUCT release
 ```
 
 `CMD` receives one task as JSON on stdin (`{"task": {...,"question"}, "condition",
