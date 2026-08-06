@@ -77,9 +77,10 @@ subjects are pinned. Authors who need exact-version scope should reference
 `rstruct:sha256:…` IDs directly. A future revision may extend pinning into
 profiled content.
 
-## Planned next step: Lean adapter
+## Lean adapter
 
-The profile is designed so a Lean adapter can emit, for each theorem: a
-profiled `claim` (natural + formal statement), a `formal` derivation naming the
-kernel, an `artifact` node with the source digest and toolchain versions, and a
+The profile is shaped for machine emission, and the Lean adapter
+([docs/LEAN.md](LEAN.md)) uses it: each theorem becomes a profiled `claim`
+(natural + formal statement), its proof a `formal` derivation naming the
+kernel, the source a digest-pinned `artifact`, and the kernel outcome a
 `formal_kernel` attestation pinned to the exact claim version.

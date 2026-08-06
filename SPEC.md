@@ -206,6 +206,12 @@ records an outcome of `passes`, `fails`, or `inconclusive`, plus method,
 responsible agent/run, and supporting artifacts where applicable. Multiple
 attestations coexist.
 
+`inconclusive` is a first-class outcome, not a degenerate failure. A formal
+kernel that was never run, and a proof the kernel was instructed to admit via
+`sorry`, both establish nothing — but neither refutes the statement, and
+recording either as `fails` would be as wrong as recording it as `passes`.
+See [docs/LEAN.md](docs/LEAN.md) for how the Lean adapter applies this.
+
 ## 8. Write policy
 
 The local prototype accepts trusted event bundles after structural and

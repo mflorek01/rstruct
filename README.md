@@ -97,6 +97,23 @@ fetch attestation pinned to the artifact's exact version. `git-verify`
 re-fetches and appends a passing or failing attestation — divergence becomes
 evidence, not an error. See [docs/CONNECTORS.md](docs/CONNECTORS.md).
 
+## Import Lean proofs
+
+A Lean 4 file becomes claims, formal derivations, and kernel attestations:
+
+```powershell
+python -m rstruct.cli lean-import .rstruct/rstruct.db --file demo/lean/ErdosStraus.lean --question rstruct:question:erdos-straus
+```
+
+Each theorem becomes a profiled claim whose natural-language statement comes
+from its doc comment; its proof becomes a `formal` derivation; the source is
+digest-pinned (through the git connector when committed); and every
+declaration gets a `formal_kernel` attestation pinned to its exact version,
+recording the Lean toolchain and library revisions. A proof admitted by
+`sorry` is never recorded as verified — it attests `inconclusive` and stays
+out of a `formal_kernel` evidence floor. Without a toolchain installed, every
+verdict is `inconclusive` rather than assumed. See [docs/LEAN.md](docs/LEAN.md).
+
 ## Benchmark
 
 The preregistered document-versus-protocol benchmark has a runnable harness:
@@ -144,6 +161,9 @@ be ingested into an empty store with the ordinary `ingest` command.
 - [docs/PROFILE-MATH.md](docs/PROFILE-MATH.md) — `rstruct-math/v0.1`, an
   opt-in structure for mathematical claims, derivations, and attempts, enforced
   by validation when a node declares `metadata.profile`.
+- [docs/LEAN.md](docs/LEAN.md) — the Lean 4 adapter: what it adds over "Lean
+  files in a Git repository", and the rule that a `sorry` is never recorded as
+  verified.
 - [docs/CONNECTORS.md](docs/CONNECTORS.md) — the design for bringing GitHub
   repositories, databases (Supabase/Postgres), Airtable bases, and document
   stores into the research substrate with owner-managed access grants and

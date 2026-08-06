@@ -61,6 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("git-connect", help="describe a git repository as a connected source"); p.add_argument("db"); p.add_argument("--repo", required=True); p.add_argument("--name")
     p = sub.add_parser("git-freeze", help="freeze one file at one commit into a citable artifact"); p.add_argument("db"); p.add_argument("--repo", required=True); p.add_argument("--path", required=True); p.add_argument("--rev", default="HEAD"); p.add_argument("--evidence-for", dest="evidence_for")
     p = sub.add_parser("git-verify", help="re-fetch a frozen reference and attest the result"); p.add_argument("db"); p.add_argument("id"); p.add_argument("--repo", required=True)
+    p = sub.add_parser("lean-import", help="import a Lean 4 file as claims, proofs, and kernel attestations"); p.add_argument("db"); p.add_argument("--file", required=True); p.add_argument("--question"); p.add_argument("--no-check", action="store_true", help="skip the kernel run; every attestation becomes inconclusive")
     return parser
 
 
@@ -105,6 +106,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "git-verify":
                 from .gitconn import verify
                 _print(verify(store, args.id, args.repo)); return 0
+            if args.command == "lean-import":
+                from .lean import import_file
+                _print(import_file(store, args.file, question=args.question, check=not args.no_check)); return 0
             if args.command == "context":
                 if args.question: _print(store.resolve_context({"question": args.question, "budget": args.budget})); return 0
                 if not args.id: raise ValueError("context requires an ID or --question")
