@@ -108,6 +108,22 @@ architecture.
 Failure is a valid result. The final report must recommend stopping RSTRUCT if
 the evidence supports that conclusion.
 
+## Result
+
+The frozen 690-cell agent run recommends **B for wide discovery and ordinary
+Git-native navigation for deep continuity; it rejects mandatory atomic C**.
+
+- Wide discovery: B − A = **+11.86 F1 points**, paired bootstrap 95% CI
+  **+1.87 to +21.82**.
+- Deep continuity: B − A = **−10.81 points**, CI **−17.55 to −4.11**.
+- Atomic value on deep tasks: C − B = **+2.84 points**, CI **−2.92 to +8.75**;
+  below the preregistered C threshold and inconclusive.
+
+Read [report/FINAL-REPORT.md](report/FINAL-REPORT.md) for the decision,
+limitations, lifecycle/query costs, Max-Cut findings, ablations, and exact
+reproduction pointers. Raw scored responses remain in
+`benchmark/results/agent-scored.json`.
+
 ## Historical benchmark
 
 The 2026-08-06 document-versus-RSTRUCT run is preserved in
@@ -116,4 +132,3 @@ its conditions used different answer representations and scoring rules, and it
 had one sample per cell. It is evidence about a failed instrument, not evidence
 that A or C wins. Its narrow observation—that typed challenges and explicit
 scope may help—remains a preregistered hypothesis to retest.
-

@@ -1,0 +1,4 @@
+condition,build_seconds,corpus_bytes,index_bytes,objects,relations,extraction_model_tokens,human_corrections
+A,0.798142,3259014,0,0,0,0,0
+B,0.824629,3259014,4315674,0,0,0,0
+C,0.876569,3259014,4649243,170,455,0,0

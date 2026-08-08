@@ -1,0 +1,48 @@
+{
+  "benchmark_version": "minimum-infrastructure-v1",
+  "equivalence": {
+    "atomic_errors": [],
+    "corpus_equal": true,
+    "passed": true
+  },
+  "frozen_at": "2026-08-08T19:45:43Z",
+  "inputs": {
+    "benchmark/gold.json": {
+      "bytes": 7802,
+      "sha256": "afba824bfce2d97a099bfb78e3950858f5e3b6c187ee9202ca8d38c2e9c49acf"
+    },
+    "benchmark/preregistered.json": {
+      "bytes": 987,
+      "sha256": "de640ab046fd29678be86bc14ca34b9ea1833b90f1ec89e41f2c0d656d04a523"
+    },
+    "benchmark/tasks.json": {
+      "bytes": 14026,
+      "sha256": "ddcb9d256a30adeaedef2e8a478aa39600eb994b6bdbda22763ed66afb1c2ccf"
+    },
+    "conditions/A/manifest.json": {
+      "bytes": 262949,
+      "sha256": "74bf7f6bc3ab2b9ff14b5510e6c225234cae525c41892b5ee864fac48babe39f"
+    },
+    "conditions/B/manifest.json": {
+      "bytes": 262949,
+      "sha256": "0a903fcb82c01a54f3b0f76e717e33d6c7264e4b66020cdb3043c28a53c98453"
+    },
+    "conditions/B/registry.jsonl": {
+      "bytes": 4315674,
+      "sha256": "be0646b67c4f5c29bf5071630b48ef3cddf2c2ee19a7997b6389ede1122a2358"
+    },
+    "conditions/C/atomic.jsonl": {
+      "bytes": 333569,
+      "sha256": "9e4cf2ef1df641bfdc59a2c524174c332f4e1cbfd946e8486e10729327e15d58"
+    },
+    "conditions/C/manifest.json": {
+      "bytes": 262949,
+      "sha256": "f3b92edd765513e12585f0a7afb2bef2b2fcbf806aba46dd22147049252d1465"
+    },
+    "conditions/C/registry.jsonl": {
+      "bytes": 4315674,
+      "sha256": "be0646b67c4f5c29bf5071630b48ef3cddf2c2ee19a7997b6389ede1122a2358"
+    }
+  },
+  "schema": "rstruct-benchmark-freeze/v2"
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="20">Held-out Max-Cut ratio to best observed</text>
+<line x1="70" y1="400.0" x2="750" y2="400.0" stroke="#e2e8f0"/>
+<text x="62" y="404.0" text-anchor="end" font-family="sans-serif" font-size="12">0.0</text>
+<line x1="70" y1="334.0" x2="750" y2="334.0" stroke="#e2e8f0"/>
+<text x="62" y="338.0" text-anchor="end" font-family="sans-serif" font-size="12">0.2</text>
+<line x1="70" y1="268.0" x2="750" y2="268.0" stroke="#e2e8f0"/>
+<text x="62" y="272.0" text-anchor="end" font-family="sans-serif" font-size="12">0.4</text>
+<line x1="70" y1="202.0" x2="750" y2="202.0" stroke="#e2e8f0"/>
+<text x="62" y="206.0" text-anchor="end" font-family="sans-serif" font-size="12">0.6</text>
+<line x1="70" y1="136.0" x2="750" y2="136.0" stroke="#e2e8f0"/>
+<text x="62" y="140.0" text-anchor="end" font-family="sans-serif" font-size="12">0.8</text>
+<line x1="70" y1="70.0" x2="750" y2="70.0" stroke="#e2e8f0"/>
+<text x="62" y="74.0" text-anchor="end" font-family="sans-serif" font-size="12">1.0</text>
+<text x="112.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">age tiebreak</text>
+<rect x="91.25" y="88.1505214" width="36.125" height="311.8494786" fill="#475569"/>
+<text x="109.3125" y="83.1505214" text-anchor="middle" font-family="sans-serif" font-size="11">0.945</text>
+<text x="197.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">diversify</text>
+<rect x="176.25" y="87.55158790000002" width="36.125" height="312.4484121" fill="#475569"/>
+<text x="194.3125" y="82.55158790000002" text-anchor="middle" font-family="sans-serif" font-size="11">0.947</text>
+<text x="282.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">hybrid</text>
+<rect x="261.25" y="72.06382330000002" width="36.125" height="327.9361767" fill="#475569"/>
+<text x="279.3125" y="67.06382330000002" text-anchor="middle" font-family="sans-serif" font-size="11">0.994</text>
+<text x="367.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">iterated</text>
+<rect x="346.25" y="86.09989150000001" width="36.125" height="313.9001085" fill="#475569"/>
+<text x="364.3125" y="81.09989150000001" text-anchor="middle" font-family="sans-serif" font-size="11">0.951</text>
+<text x="452.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">random greedy</text>
+<rect x="431.25" y="87.40356969999999" width="36.125" height="312.5964303" fill="#475569"/>
+<text x="449.3125" y="82.40356969999999" text-anchor="middle" font-family="sans-serif" font-size="11">0.947</text>
+<text x="537.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">restart</text>
+<rect x="516.25" y="88.22848060000001" width="36.125" height="311.7715194" fill="#475569"/>
+<text x="534.3125" y="83.22848060000001" text-anchor="middle" font-family="sans-serif" font-size="11">0.945</text>
+<text x="622.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">spectral greedy</text>
+<rect x="601.25" y="76.6842226" width="36.125" height="323.3157774" fill="#475569"/>
+<text x="619.3125" y="71.6842226" text-anchor="middle" font-family="sans-serif" font-size="11">0.980</text>
+<text x="707.5" y="424" text-anchor="middle" font-family="sans-serif" font-size="13">tabu</text>
+<rect x="686.25" y="82.92339400000003" width="36.125" height="317.07660599999997" fill="#475569"/>
+<text x="704.3125" y="77.92339400000003" text-anchor="middle" font-family="sans-serif" font-size="11">0.961</text>
+<rect x="600" y="42" width="12" height="12" fill="#475569"/>
+<text x="618" y="53" font-family="sans-serif" font-size="12">Condition held-out</text>
+</svg>

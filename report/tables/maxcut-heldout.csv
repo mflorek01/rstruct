@@ -1,0 +1,9 @@
+strategy,mean_ratio_to_best_observed
+age_tiebreak,0.94499842
+diversify,0.94681337
+hybrid,0.99374599
+iterated,0.95121245
+random_greedy,0.94726191
+restart,0.94476218
+spectral_greedy,0.97974478
+tabu,0.96083820
