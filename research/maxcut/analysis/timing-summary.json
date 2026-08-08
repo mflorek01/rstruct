@@ -1,0 +1,14 @@
+{
+  "median_elapsed_ns_by_strategy": {
+    "age_tiebreak": 1532250,
+    "diversify": 1941050,
+    "hybrid": 6352350,
+    "iterated": 1835100,
+    "random_greedy": 1518650,
+    "restart": 1914450,
+    "spectral_greedy": 4523850,
+    "tabu": 2215700
+  },
+  "schema": "maxcut-ancillary-timings/v1",
+  "warning": "Machine- and load-dependent; excluded from canonical scientific hashes and selection rules."
+}

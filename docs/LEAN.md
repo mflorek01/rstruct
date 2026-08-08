@@ -84,13 +84,13 @@ no-kernel case.
 
 ## Demo
 
-`demo/lean/ErdosStraus.lean` formalizes the divisor-lifting lemma from the
+`historical/erdos-straus-demo/lean/ErdosStraus.lean` formalizes the divisor-lifting lemma from the
 Erdős–Straus demo corpus, with one proof deliberately left `sorry`. Importing
 it against that corpus executes the corpus's own open task
 `rstruct:task:formalize-core-lemmas`:
 
 ```powershell
-python -m rstruct.cli lean-import .rstruct/rstruct.db --file demo/lean/ErdosStraus.lean --question rstruct:question:erdos-straus
+python -m rstruct.cli lean-import .rstruct/rstruct.db --file historical/erdos-straus-demo/lean/ErdosStraus.lean --question rstruct:question:erdos-straus
 ```
 
 Without a toolchain installed, every verdict is `inconclusive` — three because

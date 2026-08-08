@@ -1,6 +1,11 @@
 {
   "schema": "rstruct-benchmark-preregistration/v2",
-  "benchmark_version": "minimum-infrastructure-v1",
+  "benchmark_version": "minimum-infrastructure-v1.2",
+  "amends": "minimum-infrastructure-v1.1",
+  "amendment_reason": "Before any LLM scores, freeze the executable agent prompt/schema and exact model snapshot in addition to the v1.1 scorer, retriever, corpus, tasks, and gold.",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "reasoning_effort": "low",
+  "agent_executable": "benchmark/api_agent.py",
   "conditions": ["A", "B", "C"],
   "ablations": ["negative", "status", "scope", "challenge", "provenance", "dependency"],
   "condition_order_seed": 730201,

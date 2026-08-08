@@ -97,3 +97,21 @@ tools, limits, or randomization creates a new benchmark version. Amendments
 must state the reason without viewing final-condition scores. The old frozen
 manifest and raw results remain immutable.
 
+### Pre-agent amendment v1.1
+
+The frozen v1 retrieval-only diagnostic exposed a code-level composition error:
+C applied Max-Cut atomic ranking bonuses to wide-discovery tasks even though the
+atomic layer contained no discovery objects. That made C weaker than the B it
+was supposed to include. No LLM/agent scores existed. The v1 freeze and raw
+diagnostic are preserved under `benchmark/versions/minimum-infrastructure-v1/`.
+Version 1.1 changes only adapter composition (wide C inherits B; typed ranking
+is available on deep tasks) and adds the retrieval, scorer, generator, and CLI
+source files to the frozen hash set. Tasks, gold, limits, and decision rules are
+unchanged.
+
+Version 1.2, still before any LLM scores, freezes the executable agent prompt,
+JSON schema, and exact `gpt-5.4-mini-2026-03-17` snapshot at low reasoning
+effort. The v1.1 freeze and diagnostic are preserved under
+`benchmark/versions/minimum-infrastructure-v1.1/`. This final pre-agent
+amendment changes no corpus, task, gold, retrieval, scoring, limit, or decision
+rule.

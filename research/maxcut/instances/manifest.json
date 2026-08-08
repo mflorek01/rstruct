@@ -1,0 +1,2021 @@
+{
+  "graphs": [
+    {
+      "edge_count": 120,
+      "edge_sha256": "5235369271e09169cb5f9cafb1800cfecfe0e7fd070c26c0c1569cc0c0a07c44",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "3.1250",
+        "density": "0.106383",
+        "edges": 120,
+        "mean_degree": "5.0000",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-erdos_sparse-00-104729",
+      "n": 48,
+      "seed": 104729,
+      "split": "train"
+    },
+    {
+      "edge_count": 129,
+      "edge_sha256": "f1f41dfa678dbccdd70f2d3364568493781f5f14c3521a6b1d6f98cade9fc0d7",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.7678",
+        "density": "0.097285",
+        "edges": 129,
+        "mean_degree": "4.9615",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-erdos_sparse-01-104766",
+      "n": 52,
+      "seed": 104766,
+      "split": "train"
+    },
+    {
+      "edge_count": 160,
+      "edge_sha256": "30134c33beddaff50f251c7f5e2ca90d84234ab3e49de07f7484d6ca7386657e",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.7041",
+        "density": "0.103896",
+        "edges": 160,
+        "mean_degree": "5.7143",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-erdos_sparse-02-104803",
+      "n": 56,
+      "seed": 104803,
+      "split": "train"
+    },
+    {
+      "edge_count": 165,
+      "edge_sha256": "ff6aa951fa60532de6c8c98a87fc5618bb084c20660e02ad9d654ff30c561b55",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.7167",
+        "density": "0.093220",
+        "edges": 165,
+        "mean_degree": "5.5000",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-erdos_sparse-03-104840",
+      "n": 60,
+      "seed": 104840,
+      "split": "train"
+    },
+    {
+      "edge_count": 165,
+      "edge_sha256": "fee6b832b4218c3708d3769d0f77adebd1c0b83d136a8d22309bb6ff019d6ec0",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "3.0381",
+        "density": "0.081845",
+        "edges": 165,
+        "mean_degree": "5.1562",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-erdos_sparse-04-104877",
+      "n": 64,
+      "seed": 104877,
+      "split": "train"
+    },
+    {
+      "edge_count": 179,
+      "edge_sha256": "872f52657d5e6cd4a9f0b49ece5d197cb8e4cf20fef3bcfcf156e7d608f448b2",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.3417",
+        "density": "0.078578",
+        "edges": 179,
+        "mean_degree": "5.2647",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-erdos_sparse-05-104914",
+      "n": 68,
+      "seed": 104914,
+      "split": "train"
+    },
+    {
+      "edge_count": 194,
+      "edge_sha256": "e795ab161b6a1dc25cc4317d2487a36a5fcf9de43610b4783129670478d3dc54",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.5710",
+        "density": "0.075900",
+        "edges": 194,
+        "mean_degree": "5.3889",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-erdos_sparse-06-104951",
+      "n": 72,
+      "seed": 104951,
+      "split": "train"
+    },
+    {
+      "edge_count": 124,
+      "edge_sha256": "acdc04feff3e91cd40ab282a8b2536c9ff89a8ae1c9c7abb91d636ed8df65368",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.3889",
+        "density": "0.109929",
+        "edges": 124,
+        "mean_degree": "5.1667",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-erdos_sparse-07-104988",
+      "n": 48,
+      "seed": 104988,
+      "split": "train"
+    },
+    {
+      "edge_count": 123,
+      "edge_sha256": "168999fbc8679df8ecd703b1ff279327b43e2d683440b0242e49408ce74fff18",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "3.1094",
+        "density": "0.109043",
+        "edges": 123,
+        "mean_degree": "5.1250",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-erdos_sparse-00-105729",
+      "n": 48,
+      "seed": 105729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 132,
+      "edge_sha256": "ff42e3af507dbc36d8c94e0041a6af45454d5f9b6bea651bb8f0fc6b56baffb8",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "3.1864",
+        "density": "0.099548",
+        "edges": 132,
+        "mean_degree": "5.0769",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-erdos_sparse-01-105766",
+      "n": 52,
+      "seed": 105766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 143,
+      "edge_sha256": "0a2c88cd0cc2d7486ca6eb55cf15c63b4f8762bc347414f2382c9234aef7f105",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.5242",
+        "density": "0.092857",
+        "edges": 143,
+        "mean_degree": "5.1071",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-erdos_sparse-02-105803",
+      "n": 56,
+      "seed": 105803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 140,
+      "edge_sha256": "c3ff73716817c3795f5d16b9b6f9d6a9057b8245a19b78d7caf2ef85405ee83c",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.6889",
+        "density": "0.079096",
+        "edges": 140,
+        "mean_degree": "4.6667",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-erdos_sparse-03-105840",
+      "n": 60,
+      "seed": 105840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 128,
+      "edge_sha256": "b97ccc1d94f412b7d3ca59958a0709e16be570f7915be2c814844a3917866f84",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "4.1389",
+        "density": "0.113475",
+        "edges": 128,
+        "mean_degree": "5.3333",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-erdos_sparse-00-106729",
+      "n": 48,
+      "seed": 106729,
+      "split": "test"
+    },
+    {
+      "edge_count": 127,
+      "edge_sha256": "e8df8744d1b5a31d57ebc2bb05d18bb4840054d0d92d2c33875347c51adaeef0",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "3.4482",
+        "density": "0.095777",
+        "edges": 127,
+        "mean_degree": "4.8846",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-erdos_sparse-01-106766",
+      "n": 52,
+      "seed": 106766,
+      "split": "test"
+    },
+    {
+      "edge_count": 138,
+      "edge_sha256": "914e8a13754a4ef088dc716335770f5b32222af9d06e555cb04a89094e01b75e",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.7806",
+        "density": "0.089610",
+        "edges": 138,
+        "mean_degree": "4.9286",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-erdos_sparse-02-106803",
+      "n": 56,
+      "seed": 106803,
+      "split": "test"
+    },
+    {
+      "edge_count": 155,
+      "edge_sha256": "8c8a3c6c7bcae5e3a40c65f0928ccfbee97471e4a0fca11fed610605b1ee3588",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.5056",
+        "density": "0.087571",
+        "edges": 155,
+        "mean_degree": "5.1667",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-erdos_sparse-03-106840",
+      "n": 60,
+      "seed": 106840,
+      "split": "test"
+    },
+    {
+      "edge_count": 181,
+      "edge_sha256": "de3021095c63e2662d46950e27a95c73a9c823c3e8b543ddfe56de8c1adf5b1d",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "2.7256",
+        "density": "0.089782",
+        "edges": 181,
+        "mean_degree": "5.6562",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-erdos_sparse-04-106877",
+      "n": 64,
+      "seed": 106877,
+      "split": "test"
+    },
+    {
+      "edge_count": 192,
+      "edge_sha256": "9f7f1af9fa33d755410cb63760ff59d30c84bfc2acdce06d7dc19bdcb94b69e6",
+      "family": "erdos_sparse",
+      "features": {
+        "degree_variance": "3.3460",
+        "density": "0.084284",
+        "edges": 192,
+        "mean_degree": "5.6471",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-erdos_sparse-05-106914",
+      "n": 68,
+      "seed": 106914,
+      "split": "test"
+    },
+    {
+      "edge_count": 489,
+      "edge_sha256": "8f49b0fb78c5cd1c81b4fac83b599363f6e4b70531311ed8e6e68615b577b2f6",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "9.6094",
+        "density": "0.433511",
+        "edges": 489,
+        "mean_degree": "20.3750",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-erdos_dense-00-114729",
+      "n": 48,
+      "seed": 114729,
+      "split": "train"
+    },
+    {
+      "edge_count": 577,
+      "edge_sha256": "793f737c14118c22fa6935ba8de23ad3d82228403c3bf6908e98f103c925810d",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "13.6169",
+        "density": "0.435143",
+        "edges": 577,
+        "mean_degree": "22.1923",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-erdos_dense-01-114766",
+      "n": 52,
+      "seed": 114766,
+      "split": "train"
+    },
+    {
+      "edge_count": 663,
+      "edge_sha256": "aacddc26e9707471bb89756cacba08bf1ca6d148d46849adeb6f937b215e29ea",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "13.8967",
+        "density": "0.430519",
+        "edges": 663,
+        "mean_degree": "23.6786",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-erdos_dense-02-114803",
+      "n": 56,
+      "seed": 114803,
+      "split": "train"
+    },
+    {
+      "edge_count": 784,
+      "edge_sha256": "278c920251a2d279d9dc3923d94587d9a441f700cbe70a39a7e1622d1abe4467",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "10.4822",
+        "density": "0.442938",
+        "edges": 784,
+        "mean_degree": "26.1333",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-erdos_dense-03-114840",
+      "n": 60,
+      "seed": 114840,
+      "split": "train"
+    },
+    {
+      "edge_count": 854,
+      "edge_sha256": "af45f9651e21c2a11a57c8f6ac376e987bc1f7c10c057d37ef05b1b28ba4aa42",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "11.3711",
+        "density": "0.423611",
+        "edges": 854,
+        "mean_degree": "26.6875",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-erdos_dense-04-114877",
+      "n": 64,
+      "seed": 114877,
+      "split": "train"
+    },
+    {
+      "edge_count": 976,
+      "edge_sha256": "ca52c412fc894d84cfed9d2445a48d7d3db9fb7e94329a3af6e81782d8e3040b",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "9.0017",
+        "density": "0.428446",
+        "edges": 976,
+        "mean_degree": "28.7059",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-erdos_dense-05-114914",
+      "n": 68,
+      "seed": 114914,
+      "split": "train"
+    },
+    {
+      "edge_count": 1115,
+      "edge_sha256": "40ae493c1fcc2f3589392ca7b0791998043e8a0d937059a3689b2c83404a71db",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "19.5548",
+        "density": "0.436228",
+        "edges": 1115,
+        "mean_degree": "30.9722",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-erdos_dense-06-114951",
+      "n": 72,
+      "seed": 114951,
+      "split": "train"
+    },
+    {
+      "edge_count": 515,
+      "edge_sha256": "75c034a6a0108792d818e50b0094621ca82e71c43ea92b4202994a6059f0b8b4",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "9.4983",
+        "density": "0.456560",
+        "edges": 515,
+        "mean_degree": "21.4583",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-erdos_dense-07-114988",
+      "n": 48,
+      "seed": 114988,
+      "split": "train"
+    },
+    {
+      "edge_count": 530,
+      "edge_sha256": "cca59aa58fd33c850c5a18bbc83dcea1257a7df574d7281f0f04e5429ca2cd1c",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "9.9097",
+        "density": "0.469858",
+        "edges": 530,
+        "mean_degree": "22.0833",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-erdos_dense-00-115729",
+      "n": 48,
+      "seed": 115729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 608,
+      "edge_sha256": "33cddfcea506cd37f17432bb8a593d8a44b7d1c2cf187e81ea0a619b797a9d04",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "9.8136",
+        "density": "0.458522",
+        "edges": 608,
+        "mean_degree": "23.3846",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-erdos_dense-01-115766",
+      "n": 52,
+      "seed": 115766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 697,
+      "edge_sha256": "73e8f26c5a7dcb4464a48985fb1835b88c0b02581312180122849330d245df5e",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "13.8457",
+        "density": "0.452597",
+        "edges": 697,
+        "mean_degree": "24.8929",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-erdos_dense-02-115803",
+      "n": 56,
+      "seed": 115803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 782,
+      "edge_sha256": "0ac67b59ddf7aaf6ca2eff103edb8a5e84a791866cef0b51c4fc8686802f8325",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "10.4289",
+        "density": "0.441808",
+        "edges": 782,
+        "mean_degree": "26.0667",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-erdos_dense-03-115840",
+      "n": 60,
+      "seed": 115840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 481,
+      "edge_sha256": "b0d68ac22dd24ffd108e70a64d8bb1b76b00112f76c2a50d29bc77dd7d80cf78",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "10.4566",
+        "density": "0.426418",
+        "edges": 481,
+        "mean_degree": "20.0417",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-erdos_dense-00-116729",
+      "n": 48,
+      "seed": 116729,
+      "split": "test"
+    },
+    {
+      "edge_count": 592,
+      "edge_sha256": "b790ad85932631dcd55b7d6950d25a1d7229c7b222254e6402ad5a6822e8bdd9",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "10.9467",
+        "density": "0.446456",
+        "edges": 592,
+        "mean_degree": "22.7692",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-erdos_dense-01-116766",
+      "n": 52,
+      "seed": 116766,
+      "split": "test"
+    },
+    {
+      "edge_count": 674,
+      "edge_sha256": "124068eddf9e2ba0f13cdfb9ed8116f79555122a1db98b4d5b9a4bc657b43d1f",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "11.2449",
+        "density": "0.437662",
+        "edges": 674,
+        "mean_degree": "24.0714",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-erdos_dense-02-116803",
+      "n": 56,
+      "seed": 116803,
+      "split": "test"
+    },
+    {
+      "edge_count": 788,
+      "edge_sha256": "5dd03897c30020f935bf58968bbdcb4a4e0b5c03e59200ab900fd9102ca840c7",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "12.4622",
+        "density": "0.445198",
+        "edges": 788,
+        "mean_degree": "26.2667",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-erdos_dense-03-116840",
+      "n": 60,
+      "seed": 116840,
+      "split": "test"
+    },
+    {
+      "edge_count": 864,
+      "edge_sha256": "5992d704d46fff9461421d1df2940e219f2b60a7494772cc0887cbbabc2634cd",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "12.8438",
+        "density": "0.428571",
+        "edges": 864,
+        "mean_degree": "27.0000",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-erdos_dense-04-116877",
+      "n": 64,
+      "seed": 116877,
+      "split": "test"
+    },
+    {
+      "edge_count": 1035,
+      "edge_sha256": "90a84fb373575282ce3829abb965183d69dc11953b1a48722a6e9bf1c25c5d96",
+      "family": "erdos_dense",
+      "features": {
+        "degree_variance": "17.4818",
+        "density": "0.454346",
+        "edges": 1035,
+        "mean_degree": "30.4412",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-erdos_dense-05-116914",
+      "n": 68,
+      "seed": 116914,
+      "split": "test"
+    },
+    {
+      "edge_count": 181,
+      "edge_sha256": "2b96474e01bff542bc2a41a9872d580a8a48238c0b688825046e6a10d2a9a638",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.3733",
+        "density": "0.160461",
+        "edges": 181,
+        "mean_degree": "7.5417",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-random_regular-00-124729",
+      "n": 48,
+      "seed": 124729,
+      "split": "train"
+    },
+    {
+      "edge_count": 202,
+      "edge_sha256": "47a2bf689b0d7fc0da4f817f16eaed72b4b03b3af1f13888e280b0da68e15126",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.3314",
+        "density": "0.152338",
+        "edges": 202,
+        "mean_degree": "7.7692",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-random_regular-01-124766",
+      "n": 52,
+      "seed": 124766,
+      "split": "train"
+    },
+    {
+      "edge_count": 219,
+      "edge_sha256": "34a07d78d832104fecb51ef65283001775ff801ee66bc68bf106834daa3457e3",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.1467",
+        "density": "0.142208",
+        "edges": 219,
+        "mean_degree": "7.8214",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-random_regular-02-124803",
+      "n": 56,
+      "seed": 124803,
+      "split": "train"
+    },
+    {
+      "edge_count": 235,
+      "edge_sha256": "f25da94b62c7a76042aacfc68a2a0a5b91bde65f201b9675474fc5d5a7a284ff",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.1389",
+        "density": "0.132768",
+        "edges": 235,
+        "mean_degree": "7.8333",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-random_regular-03-124840",
+      "n": 60,
+      "seed": 124840,
+      "split": "train"
+    },
+    {
+      "edge_count": 249,
+      "edge_sha256": "2934d50627b2040ecaf946fee0bc73a2d165acb474d4d8c6227a7b68659bec00",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.2021",
+        "density": "0.123512",
+        "edges": 249,
+        "mean_degree": "7.7812",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-random_regular-04-124877",
+      "n": 64,
+      "seed": 124877,
+      "split": "train"
+    },
+    {
+      "edge_count": 262,
+      "edge_sha256": "2f8aa1642bcfca4b2f404a19f7b6f356879dd19bc8b14413f0c98bed2ff54ae3",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.2958",
+        "density": "0.115013",
+        "edges": 262,
+        "mean_degree": "7.7059",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-random_regular-05-124914",
+      "n": 68,
+      "seed": 124914,
+      "split": "train"
+    },
+    {
+      "edge_count": 277,
+      "edge_sha256": "3eb8e49e4880a608ddd55d2f12a441999b0ab810a2ebcd653e5eb9af0cb601f9",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.2400",
+        "density": "0.108372",
+        "edges": 277,
+        "mean_degree": "7.6944",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-random_regular-06-124951",
+      "n": 72,
+      "seed": 124951,
+      "split": "train"
+    },
+    {
+      "edge_count": 182,
+      "edge_sha256": "b777d39a0245fb3cb6ead2aa7938fcb18b77fec9a2aa35e78fb55fd3e5510e24",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.4097",
+        "density": "0.161348",
+        "edges": 182,
+        "mean_degree": "7.5833",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-random_regular-07-124988",
+      "n": 48,
+      "seed": 124988,
+      "split": "train"
+    },
+    {
+      "edge_count": 187,
+      "edge_sha256": "b2a9b33387fff40ee8db46f58f81d946e6c371e1df53e31242edc8cf21311325",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.1649",
+        "density": "0.165780",
+        "edges": 187,
+        "mean_degree": "7.7917",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-random_regular-00-125729",
+      "n": 48,
+      "seed": 125729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 203,
+      "edge_sha256": "7cd6f050d3fe90af9c5f38031726612ad15452e834936a8914f860d1afa3671e",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.3861",
+        "density": "0.153092",
+        "edges": 203,
+        "mean_degree": "7.8077",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-random_regular-01-125766",
+      "n": 52,
+      "seed": 125766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 217,
+      "edge_sha256": "6dcaddb2a9c450dddcbce8704cc14f7934f58bfa2e89429594c194dfb31dc8c3",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.2232",
+        "density": "0.140909",
+        "edges": 217,
+        "mean_degree": "7.7500",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-random_regular-02-125803",
+      "n": 56,
+      "seed": 125803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 233,
+      "edge_sha256": "1786c12b786460addaa0963eec1cdf53391d71c2d2abc272b9b9bd3a507d9101",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.1789",
+        "density": "0.131638",
+        "edges": 233,
+        "mean_degree": "7.7667",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-random_regular-03-125840",
+      "n": 60,
+      "seed": 125840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 183,
+      "edge_sha256": "7d520839c05fd7cd611b76ab42d04472d3a2de23d91785b0b57f79b144843228",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.3177",
+        "density": "0.162234",
+        "edges": 183,
+        "mean_degree": "7.6250",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-random_regular-00-126729",
+      "n": 48,
+      "seed": 126729,
+      "split": "test"
+    },
+    {
+      "edge_count": 197,
+      "edge_sha256": "fa67991f21a33a6612c7ac6182b421d08916ee2105843d0cc556b1abbbb985a4",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.3210",
+        "density": "0.148567",
+        "edges": 197,
+        "mean_degree": "7.5769",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-random_regular-01-126766",
+      "n": 52,
+      "seed": 126766,
+      "split": "test"
+    },
+    {
+      "edge_count": 216,
+      "edge_sha256": "dc222ba654939baf8a8557e072efacea438ff532cff500fb42c5119455681397",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.2755",
+        "density": "0.140260",
+        "edges": 216,
+        "mean_degree": "7.7143",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-random_regular-02-126803",
+      "n": 56,
+      "seed": 126803,
+      "split": "test"
+    },
+    {
+      "edge_count": 235,
+      "edge_sha256": "ffa424ec501283a46659e61af5cc492b64123175b041e72a7e99d011449f8b54",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.2722",
+        "density": "0.132768",
+        "edges": 235,
+        "mean_degree": "7.8333",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-random_regular-03-126840",
+      "n": 60,
+      "seed": 126840,
+      "split": "test"
+    },
+    {
+      "edge_count": 249,
+      "edge_sha256": "738a5bfa9adac1a5b931beb496e014e034a661e84210a7c50d0449260ad5ed75",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.1709",
+        "density": "0.123512",
+        "edges": 249,
+        "mean_degree": "7.7812",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-random_regular-04-126877",
+      "n": 64,
+      "seed": 126877,
+      "split": "test"
+    },
+    {
+      "edge_count": 264,
+      "edge_sha256": "2bccb7aeac1f94847bfdd3ad6681bac004d7ee5a96be95d72f4fb12eaf1fdcaa",
+      "family": "random_regular",
+      "features": {
+        "degree_variance": "0.1799",
+        "density": "0.115891",
+        "edges": 264,
+        "mean_degree": "7.7647",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-random_regular-05-126914",
+      "n": 68,
+      "seed": 126914,
+      "split": "test"
+    },
+    {
+      "edge_count": 178,
+      "edge_sha256": "7fdda727c188e00d2dbe4ed002d74de5062bf473fa2a68077c14f85f3ef96445",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "3.6181",
+        "density": "0.157801",
+        "edges": 178,
+        "mean_degree": "7.4167",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-noisy_bipartite-00-134729",
+      "n": 48,
+      "seed": 134729,
+      "split": "train"
+    },
+    {
+      "edge_count": 213,
+      "edge_sha256": "3b2090fb4fe93dfeb290ec87e0721b56296e56206d94c0d1100ccdad7b8f77ce",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "4.5399",
+        "density": "0.160633",
+        "edges": 213,
+        "mean_degree": "8.1923",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-noisy_bipartite-01-134766",
+      "n": 52,
+      "seed": 134766,
+      "split": "train"
+    },
+    {
+      "edge_count": 220,
+      "edge_sha256": "1cffb5a1ad6180a9698b3a63b63750a2c6b99f4a132fc87fcf17333bc141d2b0",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "4.6939",
+        "density": "0.142857",
+        "edges": 220,
+        "mean_degree": "7.8571",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-noisy_bipartite-02-134803",
+      "n": 56,
+      "seed": 134803,
+      "split": "train"
+    },
+    {
+      "edge_count": 280,
+      "edge_sha256": "7aa88d65afaaaa2b0560d41d2e1c80ab160367fbd01ef0b7a03abdfe3dee939e",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "6.3556",
+        "density": "0.158192",
+        "edges": 280,
+        "mean_degree": "9.3333",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-noisy_bipartite-03-134840",
+      "n": 60,
+      "seed": 134840,
+      "split": "train"
+    },
+    {
+      "edge_count": 300,
+      "edge_sha256": "bbc9f222388c3cf151824e7317ece4ab1a9f500bb143f36093b087fab7e82494",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "5.5156",
+        "density": "0.148810",
+        "edges": 300,
+        "mean_degree": "9.3750",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-noisy_bipartite-04-134877",
+      "n": 64,
+      "seed": 134877,
+      "split": "train"
+    },
+    {
+      "edge_count": 329,
+      "edge_sha256": "5f5df5b1e319609b99e2aed7185e3bab5072542a07d2e0d00f08bfed8fc36c17",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "6.5718",
+        "density": "0.144425",
+        "edges": 329,
+        "mean_degree": "9.6765",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-noisy_bipartite-05-134914",
+      "n": 68,
+      "seed": 134914,
+      "split": "train"
+    },
+    {
+      "edge_count": 367,
+      "edge_sha256": "289e2024746f13a2eec74aac63c2c0145b6c924d604d234580a601ef1991e66d",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "8.5455",
+        "density": "0.143584",
+        "edges": 367,
+        "mean_degree": "10.1944",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-noisy_bipartite-06-134951",
+      "n": 72,
+      "seed": 134951,
+      "split": "train"
+    },
+    {
+      "edge_count": 188,
+      "edge_sha256": "de54aa56adc2684c9c1a200f655a9a1b0ab9751ffee37264d75ab8fa29e77c62",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "4.3056",
+        "density": "0.166667",
+        "edges": 188,
+        "mean_degree": "7.8333",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-noisy_bipartite-07-134988",
+      "n": 48,
+      "seed": 134988,
+      "split": "train"
+    },
+    {
+      "edge_count": 191,
+      "edge_sha256": "3208a18091ee946c692eaddf49179b5fd571942c70c61c3297fab221280c7b95",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "4.4149",
+        "density": "0.169326",
+        "edges": 191,
+        "mean_degree": "7.9583",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-noisy_bipartite-00-135729",
+      "n": 48,
+      "seed": 135729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 219,
+      "edge_sha256": "9945050a431985a7c8b3c5133e013b04048fa5e49365a864a783e134c36ce4f1",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "4.7441",
+        "density": "0.165158",
+        "edges": 219,
+        "mean_degree": "8.4231",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-noisy_bipartite-01-135766",
+      "n": 52,
+      "seed": 135766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 251,
+      "edge_sha256": "7def958e4764f6077d4b5d4585d2d9549b77ca456f869a8551f040f1f9facc48",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "5.0344",
+        "density": "0.162987",
+        "edges": 251,
+        "mean_degree": "8.9643",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-noisy_bipartite-02-135803",
+      "n": 56,
+      "seed": 135803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 277,
+      "edge_sha256": "a035d9335881b854f3bb41b165d14cabe479122ef1fbf9f2707cbe3f56b85a62",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "5.4456",
+        "density": "0.156497",
+        "edges": 277,
+        "mean_degree": "9.2333",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-noisy_bipartite-03-135840",
+      "n": 60,
+      "seed": 135840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 182,
+      "edge_sha256": "1dc5139fbd80eeafde0831d0aff4fe944670ac792a8c726987944c59d5315e88",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "4.3681",
+        "density": "0.161348",
+        "edges": 182,
+        "mean_degree": "7.5833",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-noisy_bipartite-00-136729",
+      "n": 48,
+      "seed": 136729,
+      "split": "test"
+    },
+    {
+      "edge_count": 194,
+      "edge_sha256": "d42635e7d7d736488160d60f67d3903469c8e1ff8ee21a5b86383313239f02db",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "3.5947",
+        "density": "0.146305",
+        "edges": 194,
+        "mean_degree": "7.4615",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-noisy_bipartite-01-136766",
+      "n": 52,
+      "seed": 136766,
+      "split": "test"
+    },
+    {
+      "edge_count": 250,
+      "edge_sha256": "ea45fc7fd62087de472cb75e311232f6788e922993524b46256b06540303ffe2",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "7.4592",
+        "density": "0.162338",
+        "edges": 250,
+        "mean_degree": "8.9286",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-noisy_bipartite-02-136803",
+      "n": 56,
+      "seed": 136803,
+      "split": "test"
+    },
+    {
+      "edge_count": 289,
+      "edge_sha256": "21a0dd184ed0e84a11c8dc649413ac5346a6274ecfc8cf39b66a5b4c5f204b5c",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "5.9322",
+        "density": "0.163277",
+        "edges": 289,
+        "mean_degree": "9.6333",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-noisy_bipartite-03-136840",
+      "n": 60,
+      "seed": 136840,
+      "split": "test"
+    },
+    {
+      "edge_count": 304,
+      "edge_sha256": "d9257238ba13d5042a84d11b5ba3ce90701d7be3665e5f137e5ace4fe6083dfa",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "5.8125",
+        "density": "0.150794",
+        "edges": 304,
+        "mean_degree": "9.5000",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-noisy_bipartite-04-136877",
+      "n": 64,
+      "seed": 136877,
+      "split": "test"
+    },
+    {
+      "edge_count": 371,
+      "edge_sha256": "91b5741a04f917823e1a96327782a1c80c09b098decc833f725a91576f7c6d9a",
+      "family": "noisy_bipartite",
+      "features": {
+        "degree_variance": "7.5216",
+        "density": "0.162862",
+        "edges": 371,
+        "mean_degree": "10.9118",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-noisy_bipartite-05-136914",
+      "n": 68,
+      "seed": 136914,
+      "split": "test"
+    },
+    {
+      "edge_count": 143,
+      "edge_sha256": "743f9af263f4fa1454a248137d01e2b219277476741c4cd535885c022f021ec0",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "3.4566",
+        "density": "0.126773",
+        "edges": 143,
+        "mean_degree": "5.9583",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-geometric-00-144729",
+      "n": 48,
+      "seed": 144729,
+      "split": "train"
+    },
+    {
+      "edge_count": 171,
+      "edge_sha256": "15834e91f4a3d9d482dc6520cd74ee38a551ec776d749f3989d4e5f72323da59",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "4.3210",
+        "density": "0.128959",
+        "edges": 171,
+        "mean_degree": "6.5769",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-geometric-01-144766",
+      "n": 52,
+      "seed": 144766,
+      "split": "train"
+    },
+    {
+      "edge_count": 191,
+      "edge_sha256": "1dc40f7005a218d43b13c99ffbf28602257707dad1e582152ddc7c6c9a01b43b",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "6.1110",
+        "density": "0.124026",
+        "edges": 191,
+        "mean_degree": "6.8214",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-geometric-02-144803",
+      "n": 56,
+      "seed": 144803,
+      "split": "train"
+    },
+    {
+      "edge_count": 217,
+      "edge_sha256": "372a3d4f9dccfd934bdbcb053eec03d3e13ecffa1755916af92c90394e64bbeb",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "7.6456",
+        "density": "0.122599",
+        "edges": 217,
+        "mean_degree": "7.2333",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-geometric-03-144840",
+      "n": 60,
+      "seed": 144840,
+      "split": "train"
+    },
+    {
+      "edge_count": 275,
+      "edge_sha256": "c7105efc2111a535d12601919f6852bd7817824c14defd59a76d4cfc8518895c",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "9.3662",
+        "density": "0.136409",
+        "edges": 275,
+        "mean_degree": "8.5938",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-geometric-04-144877",
+      "n": 64,
+      "seed": 144877,
+      "split": "train"
+    },
+    {
+      "edge_count": 270,
+      "edge_sha256": "f3e8d4a597d44e8d466f06043c9ae967920bdcb62e247101a1f75192fb058a28",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "4.7318",
+        "density": "0.118525",
+        "edges": 270,
+        "mean_degree": "7.9412",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-geometric-05-144914",
+      "n": 68,
+      "seed": 144914,
+      "split": "train"
+    },
+    {
+      "edge_count": 292,
+      "edge_sha256": "87572afdd56da20cc1e0c03deba8e06ef4880d25d3a95743f3c33de87dee2128",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "10.7099",
+        "density": "0.114241",
+        "edges": 292,
+        "mean_degree": "8.1111",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-geometric-06-144951",
+      "n": 72,
+      "seed": 144951,
+      "split": "train"
+    },
+    {
+      "edge_count": 152,
+      "edge_sha256": "c7f3fa00d78e4bff9acb8b2e1f28ec3e74d435c20142844132e743ee76fd7546",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "4.0972",
+        "density": "0.134752",
+        "edges": 152,
+        "mean_degree": "6.3333",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-geometric-07-144988",
+      "n": 48,
+      "seed": 144988,
+      "split": "train"
+    },
+    {
+      "edge_count": 148,
+      "edge_sha256": "97086cd21464924d51f1f22d32e5139032ea9cff1f022617f4053a3d188e1c58",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "5.7639",
+        "density": "0.131206",
+        "edges": 148,
+        "mean_degree": "6.1667",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-geometric-00-145729",
+      "n": 48,
+      "seed": 145729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 192,
+      "edge_sha256": "3aef7d3d4ced84c3acaeea3698901658c7f86091ad00111aae048977ca1f5ef3",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "8.0444",
+        "density": "0.144796",
+        "edges": 192,
+        "mean_degree": "7.3846",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-geometric-01-145766",
+      "n": 52,
+      "seed": 145766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 194,
+      "edge_sha256": "a8573444c9be38298be990c6f4b8bb7cb811fdd29ae6c1f28e0964505e32a861",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "4.1378",
+        "density": "0.125974",
+        "edges": 194,
+        "mean_degree": "6.9286",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-geometric-02-145803",
+      "n": 56,
+      "seed": 145803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 233,
+      "edge_sha256": "5cfb53373c1d90c2fcc473c55cf9bd210d0f062ab98dcce724f5091954f93d84",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "7.5789",
+        "density": "0.131638",
+        "edges": 233,
+        "mean_degree": "7.7667",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-geometric-03-145840",
+      "n": 60,
+      "seed": 145840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 141,
+      "edge_sha256": "7ea1a1b6cb008edf9a771e18243ed90a152ab3057c2a6d173ed4d3cb6eadecb7",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "3.9427",
+        "density": "0.125000",
+        "edges": 141,
+        "mean_degree": "5.8750",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-geometric-00-146729",
+      "n": 48,
+      "seed": 146729,
+      "split": "test"
+    },
+    {
+      "edge_count": 176,
+      "edge_sha256": "c1527f4cffeae9666f5217a18b4261ea93510be606bc8ecfa86b24e0b33eec60",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "3.8698",
+        "density": "0.132730",
+        "edges": 176,
+        "mean_degree": "6.7692",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-geometric-01-146766",
+      "n": 52,
+      "seed": 146766,
+      "split": "test"
+    },
+    {
+      "edge_count": 193,
+      "edge_sha256": "a51e2d5db6d6e015b88b2b852c2d5cba4591499463c16c21fa189b49d06d0763",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "6.2028",
+        "density": "0.125325",
+        "edges": 193,
+        "mean_degree": "6.8929",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-geometric-02-146803",
+      "n": 56,
+      "seed": 146803,
+      "split": "test"
+    },
+    {
+      "edge_count": 235,
+      "edge_sha256": "c603b6c0e12ca2386e2fb37ced4dc77e07d7dd7e65ff89f3793b1e789a0898f0",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "7.2389",
+        "density": "0.132768",
+        "edges": 235,
+        "mean_degree": "7.8333",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-geometric-03-146840",
+      "n": 60,
+      "seed": 146840,
+      "split": "test"
+    },
+    {
+      "edge_count": 234,
+      "edge_sha256": "5535bdd5d38bad5d2daedd991aeae5f126f7ffe0092a42df0bd0176e12180134",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "3.7773",
+        "density": "0.116071",
+        "edges": 234,
+        "mean_degree": "7.3125",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-geometric-04-146877",
+      "n": 64,
+      "seed": 146877,
+      "split": "test"
+    },
+    {
+      "edge_count": 257,
+      "edge_sha256": "6f7df4869ce46f8a25961686606955241887654d52b9c7ea33d22c9dd7a22c49",
+      "family": "geometric",
+      "features": {
+        "degree_variance": "5.9230",
+        "density": "0.112818",
+        "edges": 257,
+        "mean_degree": "7.5588",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-geometric-05-146914",
+      "n": 68,
+      "seed": 146914,
+      "split": "test"
+    },
+    {
+      "edge_count": 308,
+      "edge_sha256": "79bd76c86b6265ea5d680778dd2d80e48bc6b3f8fff79c2016af229829cccb06",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "39.8889",
+        "density": "0.273050",
+        "edges": 308,
+        "mean_degree": "12.8333",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-barbell-00-154729",
+      "n": 48,
+      "seed": 154729,
+      "split": "train"
+    },
+    {
+      "edge_count": 346,
+      "edge_sha256": "8513d1638e79b0510013e27d629fd9147f7219b03da81ea208188655c461d3b0",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "47.3284",
+        "density": "0.260935",
+        "edges": 346,
+        "mean_degree": "13.3077",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-barbell-01-154766",
+      "n": 52,
+      "seed": 154766,
+      "split": "train"
+    },
+    {
+      "edge_count": 385,
+      "edge_sha256": "d602553a4a75cd06df51095a2403bde42005aae82d843474601c1a84d1a6474e",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "54.4018",
+        "density": "0.250000",
+        "edges": 385,
+        "mean_degree": "13.7500",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-barbell-02-154803",
+      "n": 56,
+      "seed": 154803,
+      "split": "train"
+    },
+    {
+      "edge_count": 466,
+      "edge_sha256": "1c84c1a64412aefceb4e210d35b88f56f140b9483b61e4ad7165b3b4c2761cd6",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "67.4489",
+        "density": "0.263277",
+        "edges": 466,
+        "mean_degree": "15.5333",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-barbell-03-154840",
+      "n": 60,
+      "seed": 154840,
+      "split": "train"
+    },
+    {
+      "edge_count": 517,
+      "edge_sha256": "46352a799505d86502840f915bbdee157d656be1302661923ec663591ca6f2f1",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "80.1631",
+        "density": "0.256448",
+        "edges": 517,
+        "mean_degree": "16.1562",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-barbell-04-154877",
+      "n": 64,
+      "seed": 154877,
+      "split": "train"
+    },
+    {
+      "edge_count": 560,
+      "edge_sha256": "8660919dde84d0ea09dc9974d9963f25fe5d04e7dcd7a5abbce4a01bec186a89",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "88.1903",
+        "density": "0.245830",
+        "edges": 560,
+        "mean_degree": "16.4706",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-barbell-05-154914",
+      "n": 68,
+      "seed": 154914,
+      "split": "train"
+    },
+    {
+      "edge_count": 655,
+      "edge_sha256": "6cfa3c4a893bec10db9e670c72bf88de750d3bc1fb893dca24576a42af4a605f",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "104.1566",
+        "density": "0.256260",
+        "edges": 655,
+        "mean_degree": "18.1944",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-barbell-06-154951",
+      "n": 72,
+      "seed": 154951,
+      "split": "train"
+    },
+    {
+      "edge_count": 308,
+      "edge_sha256": "4dbf9df0178e7763204ab763464a7e01b174e63950e95c3c647b44dbd5c5200c",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "43.5139",
+        "density": "0.273050",
+        "edges": 308,
+        "mean_degree": "12.8333",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-barbell-07-154988",
+      "n": 48,
+      "seed": 154988,
+      "split": "train"
+    },
+    {
+      "edge_count": 309,
+      "edge_sha256": "98f29b35cc206f08515082029be3d94724b10db188fde42e716abe4bcf9a47ea",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "41.5260",
+        "density": "0.273936",
+        "edges": 309,
+        "mean_degree": "12.8750",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-barbell-00-155729",
+      "n": 48,
+      "seed": 155729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 351,
+      "edge_sha256": "8598628801ab7f2463e833e55fcb8e9f3a7bc6a9ef759d169f596b03a992fd5b",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "48.5192",
+        "density": "0.264706",
+        "edges": 351,
+        "mean_degree": "13.5000",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-barbell-01-155766",
+      "n": 52,
+      "seed": 155766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 380,
+      "edge_sha256": "e4e8546974f53586e3547d25c06bb835ce5783c9d6654235d2b603d5a6c14eaa",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "53.6378",
+        "density": "0.246753",
+        "edges": 380,
+        "mean_degree": "13.5714",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-barbell-02-155803",
+      "n": 56,
+      "seed": 155803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 466,
+      "edge_sha256": "6579087636b8c875da1483fbe7fdcb2d85b713962d2d36a3c5f640a8c3cecd59",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "68.3489",
+        "density": "0.263277",
+        "edges": 466,
+        "mean_degree": "15.5333",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-barbell-03-155840",
+      "n": 60,
+      "seed": 155840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 304,
+      "edge_sha256": "e388f4e25f1ec9e669b8edc65153421d3c8c60de23fdbfa6728eaced6283ec05",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "40.2222",
+        "density": "0.269504",
+        "edges": 304,
+        "mean_degree": "12.6667",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-barbell-00-156729",
+      "n": 48,
+      "seed": 156729,
+      "split": "test"
+    },
+    {
+      "edge_count": 343,
+      "edge_sha256": "8796de2338f7327e12cb871db9530b4754805afdf24ef36ef6e0075d90fb19c6",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "47.6553",
+        "density": "0.258673",
+        "edges": 343,
+        "mean_degree": "13.1923",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-barbell-01-156766",
+      "n": 52,
+      "seed": 156766,
+      "split": "test"
+    },
+    {
+      "edge_count": 390,
+      "edge_sha256": "1209d76685b3849425cb1f686b72770af52161e93f0609be550ed142eb5152f6",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "59.3520",
+        "density": "0.253247",
+        "edges": 390,
+        "mean_degree": "13.9286",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-barbell-02-156803",
+      "n": 56,
+      "seed": 156803,
+      "split": "test"
+    },
+    {
+      "edge_count": 470,
+      "edge_sha256": "c62e2e079edfd999eb40ae721493c25dbcdf88c9f376881229ffdfba9dcf002b",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "71.3556",
+        "density": "0.265537",
+        "edges": 470,
+        "mean_degree": "15.6667",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-barbell-03-156840",
+      "n": 60,
+      "seed": 156840,
+      "split": "test"
+    },
+    {
+      "edge_count": 514,
+      "edge_sha256": "542711ee60f8a07caba5e2623156009d59605e7ed647a1a34f1163fb38245c2f",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "77.5898",
+        "density": "0.254960",
+        "edges": 514,
+        "mean_degree": "16.0625",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-barbell-04-156877",
+      "n": 64,
+      "seed": 156877,
+      "split": "test"
+    },
+    {
+      "edge_count": 560,
+      "edge_sha256": "ec18356b20d7657150ea5e6419ff76ffff976876f56571cb98c0bfc07ac6b3d6",
+      "family": "barbell",
+      "features": {
+        "degree_variance": "88.0138",
+        "density": "0.245830",
+        "edges": 560,
+        "mean_degree": "16.4706",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-barbell-05-156914",
+      "n": 68,
+      "seed": 156914,
+      "split": "test"
+    },
+    {
+      "edge_count": 177,
+      "edge_sha256": "96c439b824113c391cbf20baf0d839411ebb09d89b1b73b1460e79117c3db080",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "14.9844",
+        "density": "0.156915",
+        "edges": 177,
+        "mean_degree": "7.3750",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-scale_free-00-164729",
+      "n": 48,
+      "seed": 164729,
+      "split": "train"
+    },
+    {
+      "edge_count": 197,
+      "edge_sha256": "f25c75efd3c3f02e14c55356fe4739f61624dd16d8daedb419cf4691c3d332d3",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "15.3979",
+        "density": "0.148567",
+        "edges": 197,
+        "mean_degree": "7.5769",
+        "vertices": 52
+      },
+      "graph_id": "mc-train-scale_free-01-164766",
+      "n": 52,
+      "seed": 164766,
+      "split": "train"
+    },
+    {
+      "edge_count": 212,
+      "edge_sha256": "c7aa56c6d1e7251d91530016e3ad38fbf39210bc12faf658536db4508cdcbbcd",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "15.9949",
+        "density": "0.137662",
+        "edges": 212,
+        "mean_degree": "7.5714",
+        "vertices": 56
+      },
+      "graph_id": "mc-train-scale_free-02-164803",
+      "n": 56,
+      "seed": 164803,
+      "split": "train"
+    },
+    {
+      "edge_count": 228,
+      "edge_sha256": "b9881122c066bcb5ca30c17ff67d06f4f8bb806adba2c596bbb47e1e759b13be",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "15.1733",
+        "density": "0.128814",
+        "edges": 228,
+        "mean_degree": "7.6000",
+        "vertices": 60
+      },
+      "graph_id": "mc-train-scale_free-03-164840",
+      "n": 60,
+      "seed": 164840,
+      "split": "train"
+    },
+    {
+      "edge_count": 240,
+      "edge_sha256": "8dfa7d7ed2c079c9c83b9b8ff9d6fa8bdc821165750ceb9152618bcfa25deae1",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "17.8750",
+        "density": "0.119048",
+        "edges": 240,
+        "mean_degree": "7.5000",
+        "vertices": 64
+      },
+      "graph_id": "mc-train-scale_free-04-164877",
+      "n": 64,
+      "seed": 164877,
+      "split": "train"
+    },
+    {
+      "edge_count": 262,
+      "edge_sha256": "85315228b37cf10b6475886687a9d06e459ba669aeafc3597190046c30820812",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "16.3841",
+        "density": "0.115013",
+        "edges": 262,
+        "mean_degree": "7.7059",
+        "vertices": 68
+      },
+      "graph_id": "mc-train-scale_free-05-164914",
+      "n": 68,
+      "seed": 164914,
+      "split": "train"
+    },
+    {
+      "edge_count": 275,
+      "edge_sha256": "e9842e42f8281db7caad21aea9013564038626be97988c376cc6e2e24bbf7a07",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "17.7029",
+        "density": "0.107590",
+        "edges": 275,
+        "mean_degree": "7.6389",
+        "vertices": 72
+      },
+      "graph_id": "mc-train-scale_free-06-164951",
+      "n": 72,
+      "seed": 164951,
+      "split": "train"
+    },
+    {
+      "edge_count": 177,
+      "edge_sha256": "1db827db2040a515b41f82fda7d1072fa2a5baef1be87b73eb1271361f6f90ae",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "14.3177",
+        "density": "0.156915",
+        "edges": 177,
+        "mean_degree": "7.3750",
+        "vertices": 48
+      },
+      "graph_id": "mc-train-scale_free-07-164988",
+      "n": 48,
+      "seed": 164988,
+      "split": "train"
+    },
+    {
+      "edge_count": 181,
+      "edge_sha256": "7f585f418d4bb792b86f1e09284a244b635c3af90670b42cc41add2dcaa09724",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "14.6649",
+        "density": "0.160461",
+        "edges": 181,
+        "mean_degree": "7.5417",
+        "vertices": 48
+      },
+      "graph_id": "mc-validation-scale_free-00-165729",
+      "n": 48,
+      "seed": 165729,
+      "split": "validation"
+    },
+    {
+      "edge_count": 197,
+      "edge_sha256": "c1de1efff06facb57bdcc2f36f3a87db391daf7bedc858109c13320a85645b05",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "17.2441",
+        "density": "0.148567",
+        "edges": 197,
+        "mean_degree": "7.5769",
+        "vertices": 52
+      },
+      "graph_id": "mc-validation-scale_free-01-165766",
+      "n": 52,
+      "seed": 165766,
+      "split": "validation"
+    },
+    {
+      "edge_count": 212,
+      "edge_sha256": "22cb131eab044d0dac9b904658bf677c3d6a8c44a5db251a8545cd3f7d907311",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "15.6378",
+        "density": "0.137662",
+        "edges": 212,
+        "mean_degree": "7.5714",
+        "vertices": 56
+      },
+      "graph_id": "mc-validation-scale_free-02-165803",
+      "n": 56,
+      "seed": 165803,
+      "split": "validation"
+    },
+    {
+      "edge_count": 230,
+      "edge_sha256": "8bd9547475fb409df412d7a93a520686c5f11c6f25c82dd2983878696d4da2ee",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "16.1556",
+        "density": "0.129944",
+        "edges": 230,
+        "mean_degree": "7.6667",
+        "vertices": 60
+      },
+      "graph_id": "mc-validation-scale_free-03-165840",
+      "n": 60,
+      "seed": 165840,
+      "split": "validation"
+    },
+    {
+      "edge_count": 177,
+      "edge_sha256": "98b1f0ed17a4f09de51439570fce6bc56981f43a395325140a5776f32917ee21",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "17.2344",
+        "density": "0.156915",
+        "edges": 177,
+        "mean_degree": "7.3750",
+        "vertices": 48
+      },
+      "graph_id": "mc-test-scale_free-00-166729",
+      "n": 48,
+      "seed": 166729,
+      "split": "test"
+    },
+    {
+      "edge_count": 197,
+      "edge_sha256": "fb9937ccb6920495410fb6ae72f43ca34195d6332200dd218e2c679e17d47d79",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "20.7825",
+        "density": "0.148567",
+        "edges": 197,
+        "mean_degree": "7.5769",
+        "vertices": 52
+      },
+      "graph_id": "mc-test-scale_free-01-166766",
+      "n": 52,
+      "seed": 166766,
+      "split": "test"
+    },
+    {
+      "edge_count": 214,
+      "edge_sha256": "7a4501911dcc6a3b6be2c66495c94118361addae0f932678c54b96c134f8b370",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "14.5153",
+        "density": "0.138961",
+        "edges": 214,
+        "mean_degree": "7.6429",
+        "vertices": 56
+      },
+      "graph_id": "mc-test-scale_free-02-166803",
+      "n": 56,
+      "seed": 166803,
+      "split": "test"
+    },
+    {
+      "edge_count": 228,
+      "edge_sha256": "b37bd6bbea60c0b186b15e9463071b59e8f96b9096e46ed46f742a53ef0ea846",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "15.6067",
+        "density": "0.128814",
+        "edges": 228,
+        "mean_degree": "7.6000",
+        "vertices": 60
+      },
+      "graph_id": "mc-test-scale_free-03-166840",
+      "n": 60,
+      "seed": 166840,
+      "split": "test"
+    },
+    {
+      "edge_count": 243,
+      "edge_sha256": "336baf4801a51c93d7b119fbc3068493ed99d683f928c6e928ef2a341b68feee",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "16.6787",
+        "density": "0.120536",
+        "edges": 243,
+        "mean_degree": "7.5938",
+        "vertices": 64
+      },
+      "graph_id": "mc-test-scale_free-04-166877",
+      "n": 64,
+      "seed": 166877,
+      "split": "test"
+    },
+    {
+      "edge_count": 262,
+      "edge_sha256": "e774f4a684a02ad255f2108d854ce236c42a785efab3592f9f7867d6ae360ca1",
+      "family": "scale_free",
+      "features": {
+        "degree_variance": "17.3841",
+        "density": "0.115013",
+        "edges": 262,
+        "mean_degree": "7.7059",
+        "vertices": 68
+      },
+      "graph_id": "mc-test-scale_free-05-166914",
+      "n": 68,
+      "seed": 166914,
+      "split": "test"
+    }
+  ],
+  "schema": "maxcut-instances/v1"
+}

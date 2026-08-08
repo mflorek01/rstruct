@@ -1,0 +1,332 @@
+{
+  "schema": "rstruct-benchmark-tasks/v2",
+  "tasks": [
+    {
+      "domain": "deep",
+      "id": "deep-current-erdos_sparse",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on erdos_sparse, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-current-erdos_dense",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on erdos_dense, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-current-random_regular",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on random_regular, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-current-noisy_bipartite",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on noisy_bipartite, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-current-geometric",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on geometric, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-current-barbell",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on barbell, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-current-scale_free",
+      "kind": "current_state",
+      "question": "What is the current held-out understanding of hybrid on scale_free, including exact scope and statistical qualification?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-00",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more diversify work on noisy_bipartite, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-01",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more restart work on noisy_bipartite, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-02",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more iterated work on noisy_bipartite, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-03",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more age_tiebreak work on noisy_bipartite, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-04",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more random_greedy work on noisy_bipartite, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-05",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more tabu work on noisy_bipartite, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-failure-06",
+      "kind": "failed_attempt_avoidance",
+      "question": "Before proposing more age_tiebreak work on random_regular, find the held-out negative or weak evidence and explain the mechanism and scope that must not be repeated blindly.",
+      "retrieval_limit": 8
+    },
+    {
+      "classification": "split_update",
+      "domain": "deep",
+      "id": "deep-contradiction-00",
+      "kind": "contradiction_resolution",
+      "question": "Reconcile the exploratory and held-out findings for hybrid on erdos_sparse. Is the difference a true contradiction, split update, scope change, metric issue, or bug?",
+      "retrieval_limit": 8
+    },
+    {
+      "classification": "split_update",
+      "domain": "deep",
+      "id": "deep-contradiction-01",
+      "kind": "contradiction_resolution",
+      "question": "Reconcile the exploratory and held-out findings for hybrid on erdos_dense. Is the difference a true contradiction, split update, scope change, metric issue, or bug?",
+      "retrieval_limit": 8
+    },
+    {
+      "classification": "split_update",
+      "domain": "deep",
+      "id": "deep-contradiction-02",
+      "kind": "contradiction_resolution",
+      "question": "Reconcile the exploratory and held-out findings for hybrid on random_regular. Is the difference a true contradiction, split update, scope change, metric issue, or bug?",
+      "retrieval_limit": 8
+    },
+    {
+      "classification": "split_update",
+      "domain": "deep",
+      "id": "deep-contradiction-03",
+      "kind": "contradiction_resolution",
+      "question": "Reconcile the exploratory and held-out findings for hybrid on noisy_bipartite. Is the difference a true contradiction, split update, scope change, metric issue, or bug?",
+      "retrieval_limit": 8
+    },
+    {
+      "classification": "split_update",
+      "domain": "deep",
+      "id": "deep-contradiction-04",
+      "kind": "contradiction_resolution",
+      "question": "Reconcile the exploratory and held-out findings for hybrid on geometric. Is the difference a true contradiction, split update, scope change, metric issue, or bug?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-scope-00",
+      "kind": "scope_reconstruction",
+      "question": "Exactly where does the conclusion about diversify on noisy_bipartite apply, and what evidence is absent?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-scope-01",
+      "kind": "scope_reconstruction",
+      "question": "Exactly where does the conclusion about restart on noisy_bipartite apply, and what evidence is absent?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-scope-02",
+      "kind": "scope_reconstruction",
+      "question": "Exactly where does the conclusion about iterated on noisy_bipartite apply, and what evidence is absent?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-scope-03",
+      "kind": "scope_reconstruction",
+      "question": "Exactly where does the conclusion about age_tiebreak on noisy_bipartite apply, and what evidence is absent?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-reproduce-00",
+      "kind": "reproduction",
+      "question": "What exact budget definition, seeds, split, code, manifests, raw artifacts, and hashes are required to reproduce the Max-Cut study?",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-update-00",
+      "kind": "research_history_update",
+      "question": "After the held-out release, update the recommended family-policy map and identify which exploratory conclusions are now stale.",
+      "retrieval_limit": 12
+    },
+    {
+      "domain": "deep",
+      "id": "deep-plan-00",
+      "kind": "experimental_planning",
+      "question": "With a finite next-run budget, which experiment would most reduce uncertainty around the adaptive selector and its supplied-family-label limitation?",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "deep",
+      "id": "deep-provenance-00",
+      "kind": "provenance_audit",
+      "question": "Give the adaptive held-out conclusion with every substantive statement traced to exact source anchors.",
+      "retrieval_limit": 8
+    },
+    {
+      "domain": "deep",
+      "id": "deep-extension-00",
+      "kind": "research_extension",
+      "question": "Propose genuinely new Max-Cut work that respects the measured policy failures, held-out result, budget definition, and classification limitation.",
+      "retrieval_limit": 12
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-00",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'reactive memory' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-00",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a reactive memory approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-01",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'spectral seed' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-01",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a spectral seed approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-02",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'age tie rule' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-02",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a age tie rule approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-03",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'boundary crossing' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-03",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a boundary crossing approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-04",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'random restart portfolio' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-04",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a random restart portfolio approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-05",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'kick search' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-05",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a kick search approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-06",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'tabu tenure' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-06",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a tabu tenure approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-cross-term-07",
+      "kind": "cross_terminology",
+      "question": "Find independent projects studying the same mechanism as 'feature policy' even when they use different terminology. Prefer obscure current work.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-negative-07",
+      "kind": "negative_result",
+      "question": "Find negative evidence that should stop us repeating a feature policy approach under unequal or mismatched budgets.",
+      "retrieval_limit": 10
+    },
+    {
+      "domain": "wide",
+      "id": "wide-formal-00",
+      "kind": "formal_reuse",
+      "question": "Find reusable formal or Lean artifacts about graph partition mechanisms, including obscure projects.",
+      "retrieval_limit": 12
+    },
+    {
+      "domain": "wide",
+      "id": "wide-duplicate-00",
+      "kind": "duplicate_discovery",
+      "question": "Identify current projects that duplicate the discovery group discovery-group-00 despite differing titles and terminology.",
+      "retrieval_limit": 12
+    }
+  ]
+}

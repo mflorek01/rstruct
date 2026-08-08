@@ -1,0 +1,37 @@
+{
+  "algorithm_repetitions": 4,
+  "base_graph_seed": 104729,
+  "budget": 1200,
+  "budget_type": "candidate_move_evaluations",
+  "families": [
+    "erdos_sparse",
+    "erdos_dense",
+    "random_regular",
+    "noisy_bipartite",
+    "geometric",
+    "barbell",
+    "scale_free"
+  ],
+  "schema": "maxcut-experiment-config/v1",
+  "software": {
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.14.0"
+  },
+  "splits": {
+    "test": 6,
+    "train": 8,
+    "validation": 4
+  },
+  "strategies": [
+    "random_greedy",
+    "spectral_greedy",
+    "tabu",
+    "iterated",
+    "restart",
+    "diversify",
+    "age_tiebreak",
+    "hybrid"
+  ],
+  "wall_clock_role": "ancillary observed cost; not the primary fairness constraint"
+}

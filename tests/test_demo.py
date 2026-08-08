@@ -12,7 +12,7 @@ from rstruct.store import Store
 
 class DemoTests(unittest.TestCase):
     def _ingest_demo(self, store: Store) -> None:
-        bundle = json.loads((ROOT / "demo" / "erdos_straus.rstruct.json").read_text(encoding="utf-8"))
+        bundle = json.loads((ROOT / "historical" / "erdos-straus-demo" / "erdos_straus.rstruct.json").read_text(encoding="utf-8"))
         for group in ("nodes", "relations", "attestations"):
             for item in bundle[group]:
                 store.append(item, actor="demo-loader")

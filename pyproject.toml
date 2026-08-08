@@ -13,6 +13,7 @@ rstruct = "rstruct.cli:main"
 rstruct-server = "rstruct.server:main"
 rstruct-mcp = "rstruct.mcp:main"
 rstruct-bench = "rstruct.bench:main"
+rstruct-experiment = "rstruct.experiment.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

@@ -1,0 +1,76 @@
+{
+  "benchmark_version": "minimum-infrastructure-v1.2",
+  "equivalence": {
+    "atomic_errors": [],
+    "corpus_equal": true,
+    "passed": true
+  },
+  "frozen_at": "2026-08-08T19:51:35Z",
+  "inputs": {
+    "benchmark/api_agent.py": {
+      "bytes": 5140,
+      "sha256": "f50d95e3c21a543c0fc482252bee7be591f7299afb83dfafa082f904151921b1"
+    },
+    "benchmark/gold.json": {
+      "bytes": 7802,
+      "sha256": "afba824bfce2d97a099bfb78e3950858f5e3b6c187ee9202ca8d38c2e9c49acf"
+    },
+    "benchmark/preregistered.json": {
+      "bytes": 1330,
+      "sha256": "ef77072e040bfdbef1871ac47a316d0659fa69d942520504757cbb1523d93b57"
+    },
+    "benchmark/tasks.json": {
+      "bytes": 14026,
+      "sha256": "ddcb9d256a30adeaedef2e8a478aa39600eb994b6bdbda22763ed66afb1c2ccf"
+    },
+    "conditions/A/manifest.json": {
+      "bytes": 262949,
+      "sha256": "74bf7f6bc3ab2b9ff14b5510e6c225234cae525c41892b5ee864fac48babe39f"
+    },
+    "conditions/B/manifest.json": {
+      "bytes": 262949,
+      "sha256": "0a903fcb82c01a54f3b0f76e717e33d6c7264e4b66020cdb3043c28a53c98453"
+    },
+    "conditions/B/registry.jsonl": {
+      "bytes": 4315674,
+      "sha256": "be0646b67c4f5c29bf5071630b48ef3cddf2c2ee19a7997b6389ede1122a2358"
+    },
+    "conditions/C/atomic.jsonl": {
+      "bytes": 333569,
+      "sha256": "9e4cf2ef1df641bfdc59a2c524174c332f4e1cbfd946e8486e10729327e15d58"
+    },
+    "conditions/C/manifest.json": {
+      "bytes": 262949,
+      "sha256": "f3b92edd765513e12585f0a7afb2bef2b2fcbf806aba46dd22147049252d1465"
+    },
+    "conditions/C/registry.jsonl": {
+      "bytes": 4315674,
+      "sha256": "be0646b67c4f5c29bf5071630b48ef3cddf2c2ee19a7997b6389ede1122a2358"
+    },
+    "src/rstruct/experiment/benchmarking.py": {
+      "bytes": 19609,
+      "sha256": "0e70a8eb4f33542ae2881aed31afa132c357962d4c8a6e14f600b55b6db2ba12"
+    },
+    "src/rstruct/experiment/cli.py": {
+      "bytes": 2737,
+      "sha256": "85e40280619ab79fddedf7e7ac5e1805e442bf2ce22d51e94cbd2d0fb7c57529"
+    },
+    "src/rstruct/experiment/corpus.py": {
+      "bytes": 19326,
+      "sha256": "a26992d291556890fdb42f12fbd6e96dd550c79c091ae64d9d92418cc47a86ee"
+    },
+    "src/rstruct/experiment/discovery.py": {
+      "bytes": 9090,
+      "sha256": "e481b312168f8a79bbc2c5b80aadd724820ec81154d54e54a50d614917fcd1c6"
+    },
+    "src/rstruct/experiment/maxcut.py": {
+      "bytes": 15832,
+      "sha256": "dd9be2adf7484a34541bf31b8b2456fb5cdb92a8850a6ab95c2d4a3b071a3d9b"
+    },
+    "src/rstruct/experiment/representations.py": {
+      "bytes": 15549,
+      "sha256": "ecb2afd3ed1849f0a1a0b787627cd4936d1637f65d3205341b0db491b26df8f5"
+    }
+  },
+  "schema": "rstruct-benchmark-freeze/v2"
+}

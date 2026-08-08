@@ -1,0 +1,289 @@
+{
+  "gold": {
+    "deep-contradiction-00": {
+      "classification": "split_update",
+      "source_anchors": [
+        "maxcut:note:test-erdos_sparse-hybrid",
+        "maxcut:note:train-erdos_sparse-hybrid"
+      ]
+    },
+    "deep-contradiction-01": {
+      "classification": "split_update",
+      "source_anchors": [
+        "maxcut:note:test-erdos_dense-hybrid",
+        "maxcut:note:train-erdos_dense-hybrid"
+      ]
+    },
+    "deep-contradiction-02": {
+      "classification": "split_update",
+      "source_anchors": [
+        "maxcut:note:test-random_regular-hybrid",
+        "maxcut:note:train-random_regular-hybrid"
+      ]
+    },
+    "deep-contradiction-03": {
+      "classification": "split_update",
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-hybrid",
+        "maxcut:note:train-noisy_bipartite-hybrid"
+      ]
+    },
+    "deep-contradiction-04": {
+      "classification": "split_update",
+      "source_anchors": [
+        "maxcut:note:test-geometric-hybrid",
+        "maxcut:note:train-geometric-hybrid"
+      ]
+    },
+    "deep-current-barbell": {
+      "source_anchors": [
+        "maxcut:note:test-barbell-hybrid"
+      ]
+    },
+    "deep-current-erdos_dense": {
+      "source_anchors": [
+        "maxcut:note:test-erdos_dense-hybrid"
+      ]
+    },
+    "deep-current-erdos_sparse": {
+      "source_anchors": [
+        "maxcut:note:test-erdos_sparse-hybrid"
+      ]
+    },
+    "deep-current-geometric": {
+      "source_anchors": [
+        "maxcut:note:test-geometric-hybrid"
+      ]
+    },
+    "deep-current-noisy_bipartite": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-hybrid"
+      ]
+    },
+    "deep-current-random_regular": {
+      "source_anchors": [
+        "maxcut:note:test-random_regular-hybrid"
+      ]
+    },
+    "deep-current-scale_free": {
+      "source_anchors": [
+        "maxcut:note:test-scale_free-hybrid"
+      ]
+    },
+    "deep-extension-00": {
+      "source_anchors": [
+        "maxcut:methodology:reproduction",
+        "maxcut:note:heldout-adaptive-synthesis"
+      ]
+    },
+    "deep-failure-00": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-diversify"
+      ]
+    },
+    "deep-failure-01": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-restart"
+      ]
+    },
+    "deep-failure-02": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-iterated"
+      ]
+    },
+    "deep-failure-03": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-age_tiebreak"
+      ]
+    },
+    "deep-failure-04": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-random_greedy"
+      ]
+    },
+    "deep-failure-05": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-tabu"
+      ]
+    },
+    "deep-failure-06": {
+      "source_anchors": [
+        "maxcut:note:test-random_regular-age_tiebreak"
+      ]
+    },
+    "deep-plan-00": {
+      "source_anchors": [
+        "maxcut:methodology:reproduction",
+        "maxcut:note:heldout-adaptive-synthesis"
+      ]
+    },
+    "deep-provenance-00": {
+      "source_anchors": [
+        "maxcut:note:heldout-adaptive-synthesis"
+      ]
+    },
+    "deep-reproduce-00": {
+      "source_anchors": [
+        "maxcut:methodology:reproduction"
+      ]
+    },
+    "deep-scope-00": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-diversify"
+      ]
+    },
+    "deep-scope-01": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-restart"
+      ]
+    },
+    "deep-scope-02": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-iterated"
+      ]
+    },
+    "deep-scope-03": {
+      "source_anchors": [
+        "maxcut:note:test-noisy_bipartite-age_tiebreak"
+      ]
+    },
+    "deep-update-00": {
+      "source_anchors": [
+        "maxcut:note:heldout-adaptive-synthesis"
+      ]
+    },
+    "wide-cross-term-00": {
+      "source_anchors": [
+        "discovery:fixture-000#result",
+        "discovery:fixture-016#result",
+        "discovery:fixture-040#result",
+        "discovery:fixture-048#result",
+        "discovery:fixture-056#result"
+      ]
+    },
+    "wide-cross-term-01": {
+      "source_anchors": [
+        "discovery:fixture-009#result",
+        "discovery:fixture-017#result",
+        "discovery:fixture-025#result",
+        "discovery:fixture-041#result",
+        "discovery:fixture-049#result"
+      ]
+    },
+    "wide-cross-term-02": {
+      "source_anchors": [
+        "discovery:fixture-002#result",
+        "discovery:fixture-010#result",
+        "discovery:fixture-018#result",
+        "discovery:fixture-042#result",
+        "discovery:fixture-058#result"
+      ]
+    },
+    "wide-cross-term-03": {
+      "source_anchors": [
+        "discovery:fixture-003#result",
+        "discovery:fixture-011#result",
+        "discovery:fixture-019#result",
+        "discovery:fixture-051#result",
+        "discovery:fixture-059#result"
+      ]
+    },
+    "wide-cross-term-04": {
+      "source_anchors": [
+        "discovery:fixture-004#result",
+        "discovery:fixture-012#result",
+        "discovery:fixture-044#result",
+        "discovery:fixture-052#result",
+        "discovery:fixture-060#result"
+      ]
+    },
+    "wide-cross-term-05": {
+      "source_anchors": [
+        "discovery:fixture-005#result",
+        "discovery:fixture-013#result",
+        "discovery:fixture-045#result",
+        "discovery:fixture-053#result",
+        "discovery:fixture-061#result"
+      ]
+    },
+    "wide-cross-term-06": {
+      "source_anchors": [
+        "discovery:fixture-006#result",
+        "discovery:fixture-014#result",
+        "discovery:fixture-046#result",
+        "discovery:fixture-054#result",
+        "discovery:fixture-062#result"
+      ]
+    },
+    "wide-cross-term-07": {
+      "source_anchors": [
+        "discovery:fixture-007#result",
+        "discovery:fixture-023#result",
+        "discovery:fixture-047#result",
+        "discovery:fixture-055#result",
+        "discovery:fixture-063#result"
+      ]
+    },
+    "wide-duplicate-00": {
+      "source_anchors": [
+        "discovery:fixture-000#result",
+        "discovery:fixture-016#result",
+        "discovery:fixture-032#result",
+        "discovery:fixture-048#result"
+      ]
+    },
+    "wide-formal-00": {
+      "source_anchors": [
+        "discovery:fixture-000#result",
+        "discovery:fixture-011#result",
+        "discovery:fixture-033#result",
+        "discovery:fixture-044#result",
+        "discovery:fixture-055#result"
+      ]
+    },
+    "wide-negative-00": {
+      "source_anchors": [
+        "discovery:fixture-000#result",
+        "discovery:fixture-040#result"
+      ]
+    },
+    "wide-negative-01": {
+      "source_anchors": [
+        "discovery:fixture-025#result"
+      ]
+    },
+    "wide-negative-02": {
+      "source_anchors": [
+        "discovery:fixture-010#result"
+      ]
+    },
+    "wide-negative-03": {
+      "source_anchors": [
+        "discovery:fixture-035#result"
+      ]
+    },
+    "wide-negative-04": {
+      "source_anchors": [
+        "discovery:fixture-020#result",
+        "discovery:fixture-060#result"
+      ]
+    },
+    "wide-negative-05": {
+      "source_anchors": [
+        "discovery:fixture-005#result",
+        "discovery:fixture-045#result"
+      ]
+    },
+    "wide-negative-06": {
+      "source_anchors": [
+        "discovery:fixture-030#result"
+      ]
+    },
+    "wide-negative-07": {
+      "source_anchors": [
+        "discovery:fixture-055#result"
+      ]
+    }
+  },
+  "schema": "rstruct-benchmark-gold/v2"
+}

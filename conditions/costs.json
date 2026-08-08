@@ -1,0 +1,39 @@
+{
+  "conditions": {
+    "A": {
+      "build_seconds": "0.798142",
+      "corpus_bytes": 3259014,
+      "documents": 492,
+      "extraction_method": "none",
+      "extraction_model_tokens": 0,
+      "human_corrections": 0,
+      "index_bytes": 0,
+      "objects": 0,
+      "relations": 0
+    },
+    "B": {
+      "build_seconds": "0.824629",
+      "corpus_bytes": 3259014,
+      "documents": 492,
+      "extraction_method": "none",
+      "extraction_model_tokens": 0,
+      "human_corrections": 0,
+      "index_bytes": 4315674,
+      "objects": 0,
+      "relations": 0
+    },
+    "C": {
+      "build_seconds": "0.876569",
+      "corpus_bytes": 3259014,
+      "documents": 492,
+      "extraction_method": "deterministic source-anchor metadata projection",
+      "extraction_model_tokens": 0,
+      "human_corrections": 0,
+      "index_bytes": 4649243,
+      "objects": 170,
+      "relations": 455
+    }
+  },
+  "schema": "representation-costs/v1",
+  "total_build_seconds": "4.683026"
+}
