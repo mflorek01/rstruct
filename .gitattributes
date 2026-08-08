@@ -5,3 +5,12 @@
 *.py text eol=lf
 *.toml text eol=lf
 *.lean text eol=lf
+
+# These five preregistered manifests were frozen byte-for-byte with CRLF by the
+# Windows build. Store them as data so a clone does not silently rewrite their
+# recorded digests.
+benchmark/gold.json -text
+benchmark/tasks.json -text
+conditions/A/manifest.json -text
+conditions/B/manifest.json -text
+conditions/C/manifest.json -text
