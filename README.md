@@ -1,183 +1,119 @@
-# RSTRUCT
+# RSTRUCT: the minimum-infrastructure experiment
 
-**Research Structure** — an experimental, open protocol for publishing the
-evolving state of research as machine-readable, versioned objects.
+This repository asks a deliberately adversarial question:
 
-RSTRUCT is a local-first prototype. It tests one proposition: an AI should be
-able to retrieve the exact claims, assumptions, dependencies, failed attempts,
-challenges, and attestations relevant to a research task without reconstructing
-that structure from papers and chat logs.
+> What is the minimum infrastructure required for effective large-scale AI
+> research coordination?
 
-This repository is not a journal replacement or a production service. It is a
-vertical slice containing:
+It does **not** assume that RSTRUCT's original atomic research graph should
+survive. Git already provides durable revision history, branching, publishing,
+review, exact source references, releases, and a natural home for prose, code,
+proofs, data, and experiment outputs. The experiment measures whether anything
+else earns its lifecycle cost.
 
-- the RSTRUCT v0.1 object and event model;
-- deterministic canonical serialization and content-derived version IDs;
-- an append-only SQLite registry with rebuildable projections;
-- a CLI, HTTP API, and read-first MCP adapter;
-- a human browser view of one mathematical research graph;
-- an AI-generated mathematics trace used as a demo corpus; and
-- a preregistered document-versus-protocol benchmark outline.
+## The three conditions
 
-## Mental model
+All conditions expose the same source-anchored research facts and use the same
+agent contract, tasks, budgets, and scorer.
 
-| Layer | Meaning | Canonical? |
+| Condition | Research substrate | Additional machinery |
 | --- | --- | --- |
-| Event | Something proposed, revised, challenged, checked, or published | Yes |
-| Node | Current or historical semantic object reconstructed from events | Projection |
-| Release | Immutable, portable snapshot of a coherent subgraph | Yes |
-| View | Website, report, agent context packet, or paper | No |
+| **A — Git/narrative** | Ordinary Markdown, code, outputs, releases, and Git history | Strong conventional file navigation and lexical search |
+| **B — thin registry** | Exactly the same artifacts | Project metadata, aliases, revision-aware references, FTS/BM25-style lexical retrieval, and deterministic semantic/concept retrieval |
+| **C — atomic** | Exactly the same artifacts and B index | Claims, attempts, challenges, scope, provenance, dependencies, and lifecycle/supersession objects |
 
-The event log and published release bundles are authoritative. SQLite tables,
-search results, graph views, and reports can be rebuilt.
+Condition C is allowed to improve retrieval, but not to introduce facts absent
+from the narrative source. Tests audit that invariant. The structured layer is
+generated from stable source anchors and its build/update cost is recorded.
 
-## Quick start
+The likely answer is not constrained to A, B, or C. Ablations test B plus only
+failed attempts, status/supersession, scope, challenges, provenance, or
+dependencies.
 
-RSTRUCT uses only the Python standard library and supports Python 3.11 or later.
+## What is under test
+
+Two complementary benchmarks are used:
+
+1. **Deep continuity:** reconstruct, audit, reproduce, update, and extend a
+   substantial Max-Cut heuristic research program without repeating known
+   failures or losing scope qualifications.
+2. **Wide discovery:** find obscure, cross-terminology, negative, duplicate,
+   complementary, and superseded work across hundreds of independent project
+   records.
+
+Answer quality is measured together with retrieved bytes/tokens, tool calls,
+latency, index construction, atomic extraction, storage, corrections, and
+update effort. A small accuracy gain does not justify a large maintenance tax.
+
+## Reproduce
+
+Python 3.11+ and the standard library are sufficient.
 
 ```powershell
-cd rstruct
 python -m pip install -e .
-python -m rstruct.cli init .rstruct/rstruct.db
-python -m rstruct.cli validate demo/erdos_straus.rstruct.json
-python -m rstruct.cli ingest .rstruct/rstruct.db demo/erdos_straus.rstruct.json
-python -m rstruct.cli serve .rstruct/rstruct.db --port 8765
-```
-
-Then open <http://127.0.0.1:8765/>.
-
-Useful queries:
-
-```powershell
-python -m rstruct.cli list .rstruct/rstruct.db --type claim
-python -m rstruct.cli context .rstruct/rstruct.db --question "Erdos-Straus" --budget 8
-python -m rstruct.cli lifecycle .rstruct/rstruct.db rstruct:claim:explicit-residue-families
-python -m rstruct.cli release .rstruct/rstruct.db --root rstruct:question:erdos-straus --output demo/release.json
-```
-
-Run the tests:
-
-```powershell
+python -m rstruct.experiment.cli build
+python -m rstruct.experiment.cli verify
+python -m rstruct.experiment.cli freeze
+python -m rstruct.experiment.cli run --runner retrieval
 python -m unittest discover -s tests -v
 ```
 
-## MCP adapter
+`build` deterministically generates graph instances, runs thousands of real
+Max-Cut trials, writes the Git-native research record, derives B and C from it,
+and records construction costs. `freeze` refuses to overwrite a frozen design
+unless `--force` is explicitly supplied. `run` verifies all frozen hashes
+before scoring.
 
-The stdio adapter exposes read-first tools for context resolution, exact object
-retrieval, dependency traversal, prior-attempt search, and frontier queries:
-
-```powershell
-python -m rstruct.mcp .rstruct/rstruct.db
-```
-
-The repository ships a [.mcp.json](.mcp.json), so Claude Code opened in this
-folder can query the local store directly (approve the `rstruct` server when
-prompted). For Claude Desktop, add to `claude_desktop_config.json`:
-
-```json
-{"mcpServers": {"rstruct": {"command": "python", "args": ["-m", "rstruct.mcp", "C:/projects/rstruct/.rstruct/rstruct.db"]}}}
-```
-
-MCP is an access adapter, not the durable protocol. The same operations are
-available through the CLI and HTTP API.
-
-## Connect a git repository
-
-Any git clone (including a GitHub checkout) can join the research graph as a
-described source with digest-verified, commit-exact references:
+For the preregistered agent comparison, pass one command for every condition:
 
 ```powershell
-python -m rstruct.cli git-connect .rstruct/rstruct.db --repo ..\my-experiments
-python -m rstruct.cli git-freeze .rstruct/rstruct.db --repo ..\my-experiments --path results/output.csv --rev HEAD --evidence-for rstruct:claim:my-claim
-python -m rstruct.cli git-verify .rstruct/rstruct.db rstruct:artifact:git-results-output.csv-<sha12> --repo ..\my-experiments
+python -m rstruct.experiment.cli run --runner agent --agent "YOUR_AGENT_COMMAND"
 ```
 
-`git-freeze` records the exact commit, the sha256 of the committed blob, and a
-fetch attestation pinned to the artifact's exact version. `git-verify`
-re-fetches and appends a passing or failing attestation — divergence becomes
-evidence, not an error. See [docs/CONNECTORS.md](docs/CONNECTORS.md).
+The command receives one isolated task as JSON on stdin and returns the common
+schema documented in [docs/AGENT-INTERFACE.md](docs/AGENT-INTERFACE.md).
+External-model results are never synthesized when no model is configured.
 
-## Import Lean proofs
+## Repository map
 
-A Lean 4 file becomes claims, formal derivations, and kernel attestations:
+- `docs/ARCHITECTURES.md` — shared components and exact A/B/C differences.
+- `benchmark/PREREGISTRATION.md` — frozen design, leakage controls, metrics,
+  analysis, ablations, and decision rules.
+- `research/maxcut/` — generated scientific record, raw runs, notes, analyses,
+  and research releases.
+- `discovery/` — real public-project records plus controlled discovery fixtures.
+- `conditions/` — representation manifests and generated indexes.
+- `src/rstruct/experiment/` — generators, solvers, retrieval, isolation, scorer,
+  cost accounting, and report builder.
+- `historical/` — the original protocol demo and first benchmark, unchanged as
+  historical evidence.
 
-```powershell
-python -m rstruct.cli lean-import .rstruct/rstruct.db --file demo/lean/ErdosStraus.lean --question rstruct:question:erdos-straus
-```
+The original canonical serialization, release, exact-pinning, lifecycle, Git,
+Lean, HTTP, and MCP code remains available under `src/rstruct/`. It is reused
+where it helps the comparison; it is no longer the repository's presumed
+architecture.
 
-Each theorem becomes a profiled claim whose natural-language statement comes
-from its doc comment; its proof becomes a `formal` derivation; the source is
-digest-pinned (through the git connector when committed); and every
-declaration gets a `formal_kernel` attestation pinned to its exact version,
-recording the Lean toolchain and library revisions. A proof admitted by
-`sorry` is never recorded as verified — it attests `inconclusive` and stays
-out of a `formal_kernel` evidence floor. Without a toolchain installed, every
-verdict is `inconclusive` rather than assumed. See [docs/LEAN.md](docs/LEAN.md).
+## What would falsify each value proposition?
 
-## Benchmark
+- **A is sufficient** if B and C fail to produce repeatable, practically
+  meaningful gains after total lifecycle cost is included.
+- **The registry is unnecessary** if B does not materially improve wide
+  discovery, particularly cross-terminology and obscure-result recall.
+- **Atomicity is unnecessary** if C does not materially improve deep
+  continuity over a strong B, or if a small B+ ablation captures nearly all of
+  the gain.
+- **Full C is justified** only if its gains are large, repeatable, robust across
+  task classes and model repetitions, and worth extraction/update/query cost.
 
-The preregistered document-versus-protocol benchmark has a runnable harness:
+Failure is a valid result. The final report must recommend stopping RSTRUCT if
+the evidence supports that conclusion.
 
-```powershell
-python -m rstruct.bench run                # mechanical baseline (harness floor)
-python -m rstruct.bench run --agent "..."  # plug the same LLM agent into both conditions
-python -m rstruct.bench freeze             # record corpus digests; preregistration
-```
+## Historical benchmark
 
-Reports land in `benchmark/results/`. Mechanical-baseline runs validate the
-harness and scoring; the preregistered comparison requires the same LLM agent
-in both conditions (`--agent` receives one task as JSON on stdin and must print
-`{"answers": [...], "context_tokens": N}`).
+The 2026-08-06 document-versus-RSTRUCT run is preserved in
+`historical/benchmark-v0.1/`. Its document corpus was only about 492 tokens,
+its conditions used different answer representations and scoring rules, and it
+had one sample per cell. It is evidence about a failed instrument, not evidence
+that A or C wins. Its narrow observation—that typed challenges and explicit
+scope may help—remains a preregistered hypothesis to retest.
 
-`demo/erdos_straus.release.json` is a generated portable release containing the
-immutable manifest and every referenced node, relation, and attestation. It can
-be ingested into an empty store with the ordinary `ingest` command.
-
-## Correctness guarantees (v0.2)
-
-- **Exact-version pinning.** Relations and attestations may be authored with
-  logical IDs, but ingestion pins them to exact versions (recording the
-  logical ID in `*_logical` fields). An attestation of version 1 can never
-  silently appear to verify version 2.
-- **Lifecycle semantics.** `revise_node`, `supersede_node`/`supersedes`,
-  `retract_node`/`retracts`, `open_challenge`, and `respond_to_challenge`
-  project into a derived per-version lifecycle (`active`, `revised`,
-  `superseded`, `retracted`; challenges track `open`/`responded`). Logical IDs
-  resolve to the latest active version; retracted material never satisfies an
-  evidence floor. Query it with `rstruct lifecycle <db> <id>` or
-  `GET /api/objects/<id>/lifecycle`.
-- **Atomic ingestion.** A bundle is validated, pinned, and reference-checked
-  (including release closure) before any event is appended, in one
-  transaction; failure leaves the store untouched.
-- **Deterministic releases.** Release ID lists are deduplicated and sorted
-  before hashing, so semantically identical releases share one `release_id`.
-- **Schema conformance.** The published JSON Schemas, runtime validator, and
-  profiles are held together by `tests/test_conformance.py`.
-- **Guarded writes.** HTTP writes are off by default; `--allow-writes` enables
-  them behind a bearer token, and the server sends no CORS headers.
-
-## Domain profiles and connected substrates
-
-- [docs/PROFILE-MATH.md](docs/PROFILE-MATH.md) — `rstruct-math/v0.1`, an
-  opt-in structure for mathematical claims, derivations, and attempts, enforced
-  by validation when a node declares `metadata.profile`.
-- [docs/LEAN.md](docs/LEAN.md) — the Lean 4 adapter: what it adds over "Lean
-  files in a Git repository", and the rule that a `sorry` is never recorded as
-  verified.
-- [docs/CONNECTORS.md](docs/CONNECTORS.md) — the design for bringing GitHub
-  repositories, databases (Supabase/Postgres), Airtable bases, and document
-  stores into the research substrate with owner-managed access grants and
-  exact-revision references.
-
-## Deliberate prototype limits
-
-- Local trusted writes; no production authentication or moderation.
-- No arbitrary artifact execution.
-- No federation, signatures, or hosted registry yet.
-- Search is lexical plus graph traversal; semantic retrieval is a future index.
-- JSON-LD and RO-Crate mappings are specified conceptually but not fully emitted.
-- Attestations record evidence; RSTRUCT does not calculate a universal truth or
-  reputation score.
-
-See [SPEC.md](SPEC.md) for protocol decisions and
-[benchmark/README.md](benchmark/README.md) for the evaluation plan.
